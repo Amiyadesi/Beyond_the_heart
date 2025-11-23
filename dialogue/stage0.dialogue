@@ -1,0 +1,42 @@
+~ start
+if DialogHandler.current_npc.current_count == 0:
+	博士: 最后的梦清者，你是否清醒？
+	我: ......已清醒，请安排任务。
+	博士: 任务一，熟练基础能力的操作。
+	do DialogHandler.dialog_end.emit("1")
+	=> END
+elif DialogHandler.current_npc.current_count == 1:
+	我: 任务一已完成.
+	博士: 任务二，熟练错误核心的能力。
+	博士: 去吧，我们最后的希望。
+	博士: 最后打开门户后就去吧。
+	do DialogHandler.dialog_end.emit("1")
+	=> END
+else:
+	我: [wave amp=25 freq=5]啦啦啦啦啦啦啦啦[/wave]
+	我: [shake rate=20 level=10]今天正是个好日子啊好日子啊[/shake]
+	我: 这是第{{DialogHandler.current_npc.current_count}}此对话哈哈
+	do DialogHandler.dialog_end.emit("1")
+	=> END
+
+~ stage0
+我: 任务一已完成.
+博士: 任务二，熟练错误核心的能力。
+博士: 去吧，我们最后的希望。
+博士: 最后打开门户后就去吧。
+do GameEvents.dialogue_end("1")
+=> END
+
+~ stage0_1
+我: 任务二[next=auto]已完成.
+梦魇之主: 看来这就是你们最后的实验成果了吗？
+梦魇之主: 确实是强大的力量。
+梦魇之主: 但是空有强大的力量，而没有与之匹配的心的话。
+梦魇之主: 还是不能战胜我的。
+博士: 梦清者，快跑！这家伙不是现在的你能够战胜的。[next=auto]
+do Global.current_scene.hurt()
+梦魇之主: ...失去了力量，才能更好的领悟“心”。
+梦魇之主: 去找回你的力量吧，我会在最后等着你的[next=auto]...我也在寻找其他方法。
+do GameEvents.dialogue_end("1")
+=> END
+

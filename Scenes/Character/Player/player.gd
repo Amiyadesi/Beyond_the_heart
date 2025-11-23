@@ -1,0 +1,140 @@
+extends Character
+class_name Player
+
+enum State {
+	MOVE,
+	JUMP,
+	FALL,
+	DASH,
+}
+
+@export var bridge_bag:Array[PackedScene]
+@export var state_machine:StateMachine
+@onready var sprite_2d: Sprite2D = $Body/Sprite2D
+@onready var input_handler: InputHandler = %InputHandler
+@onready var interact_area: Area2D = $Body/InterActArea
+
+
+var process_cout: int = 0
+var last_input_position:Vector2
+var in_build:bool:
+	set(v):
+		in_build = v
+		if v:
+			GameEvent.player_in_build.emit()
+		else:
+			GameEvent.player_out_build.emit()
+var fake_value:float:
+		set(v):
+			Engine.time_scale = v
+var can_interact:bool
+var can_pre_build: bool
+var current_npc:Npc
+
+func _ready() -> void:
+	input_handler.interact_pressed.connect(on_interact_pressed)
+	input_handler.pre_build_pressed.connect(on_pre_build_pressed)
+	
+	
+	
+	
+	DialogHandler.dialog_start.connect(set_paused.bind(true).unbind(1))
+	DialogHandler.dialog_end.connect(set_paused.bind(false).unbind(1))
+	Global.player = self
+	
+	interact_area.body_entered.connect(func(_body): 
+		can_interact = true
+		current_npc = _body
+		)
+	interact_area.body_exited.connect(func(_body): 
+		can_interact = false
+		current_npc = null
+		)
+	
+	current_energy = max_energy
+
+	
+	state_machine.add_state("move", PlayerStateMove.new())
+	state_machine.add_state("jump", PlayerStateJump.new())
+	state_machine.add_state("fall", PlayerStateFall.new())
+	state_machine.add_state("dash", PlayerStateDash.new())
+
+	state_machine.start("move")
+	
+	await get_parent().ready
+	energy_change.emit(current_energy/max_energy)
+
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	process_cout += 1
+	if process_cout % 2 == 0:
+		create_canying()
+	if is_on_floor():
+		can_dash = true
+
+
+
+
+
+
+func set_attack(bo: bool):
+	input_handler.set_ability("attack",bo)
+
+func set_dash(bo: bool):
+	input_handler.set_ability("dash",bo)
+
+func set_move(bo: bool):
+	input_handler.set_ability("move",bo)
+
+func set_jump(bo: bool):
+	input_handler.set_ability("jump",bo)
+
+func set_recover(bo: bool):
+	input_handler.set_ability("recover",bo)
+
+func on_interact_pressed() -> void:
+	if can_interact:
+		current_npc.action()
+
+func on_pre_build_pressed() -> void:
+	var tween = create_tween()
+	tween.set_ignore_time_scale()
+	if in_build:
+		tween.tween_property(self,"fake_value",1,0.5).from(0.1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+		in_build = false
+	else:
+		tween.tween_property(self,"fake_value",0.1,0.5).from(1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+		in_build = true
+		
+
+
+func set_paused(bo: bool):
+	super.set_paused(bo)
+	can_interact = false
+	$AnimationPlayer.process_mode = Node.PROCESS_MODE_DISABLED if bo else Node.PROCESS_MODE_INHERIT
+
+func create_canying() -> void:
+	if is_dash:
+		var c = Canying.instantiate()
+		c.global_position = global_position - Vector2(0, 70)
+		var properties := [
+			"texture",
+			"hframes",
+			"vframes",
+			"frame",
+			"scale",
+		]
+		
+		for i in properties:
+			c.set(i, sprite_2d.get(i))
+		if heading == Vector2.LEFT:
+			c.scale.x *= -1  
+		
+		get_parent().add_child(c)
+
+
+func _on_bounce_filed_area_entered(area: Area2D) -> void:
+	velocity.y *= -1
+	set_dash(true)

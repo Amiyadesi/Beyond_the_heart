@@ -1,0 +1,2 @@
+extends BaseBridge
+class_name BounceBridge

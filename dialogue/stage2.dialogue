@@ -1,0 +1,62 @@
+~ start
+if Global.load_time[Global.current_stage.to_int()] < 1 and not GameEvents.is_load_game:
+	我: 上一个梦还挺顺利的，毕竟是一个小孩。
+	我: 这次的梦希望也顺利一些吧。
+	我: 能力缺失的感觉还是不好受啊......
+	我: 也只能多多磨合发挥了。
+do GameEvents.dialogue_end("1")
+=> END
+
+
+
+~ stage2_1
+if not Global.is_first_talk_2
+	set Global.is_first_talk_2 = true
+	我: [next=auto]你好，我是梦醒者的最新梦清者
+	梦主：勇者: 这沟槽的现代社会，老子受够了！
+	梦主：勇者: 我已经十分清醒了，我宁愿呆在这个野外里！
+	我: [next=auto]所以这就是你不愿清醒的理由吗？但是为了人类。
+	梦主：勇者: 你们这群高高在上的家伙，怎么会懂得我们底层的痛苦！
+	梦主：勇者: 只有在这个梦中，我才会是高高在上的勇者！
+	梦主：勇者: 我怎么可能跟你们回到那无聊的现实去当可有可无的螺丝钉！
+	我: ...抱歉[next=auto]，但是你就没有现实的牵挂吗?
+	梦主：勇者: ...真是扫兴，又是这种说辞。
+	梦主：勇者: 我已经为他人考虑过多了！现在我只想考虑我自己！
+	梦主：勇者: 你如果一定想要让我醒来...
+	梦主：勇者: 就先把那些怪物消灭，然后再消灭那只蜗牛吧。
+	do GameEvents.push_quest.emit("2", "stage2")
+else
+	if not Global.player_skill[6]
+		梦主：勇者: 连这些怪物都杀不完的家伙。
+		梦主：勇者: 还想苏醒我？可笑。
+	else
+		 => stage2_1_1
+do GameEvents.dialogue_end("1")
+=> END
+
+
+
+
+
+
+~ stage2_1_1
+我: 现在的我应该可以使用二段跳和冲刺了[wait=1]。[next=auto]
+梦主：勇者: 看来那些没用的废物也是终于被你消灭完了。
+梦主：勇者: 正好，梦魇大人赐予了我全新的形态，就让我在这里终结你！
+do MusicPlayer.play_bgm(load("res://assets/Mp3/PerituneMaterial_Gothic_Dark_loop_intro.mp3"))
+do Global.current_scene.boss_start()
+梦主：勇者: 黑暗化作吾身，梦影铸就刀刃[wait=2]。[next=auto]
+梦主：勇者: 永梦之力萦绕于我！变身[wait=2]！[next=auto]
+梦魇化勇者: 梦魇剑，参上！
+do GameEvents.dialogue_end("1")
+do Global.current_scene.contin()
+=> END
+
+~ stage2_2
+梦魇化勇者: 可恶！对不起，梦魇大人，我还是失败了。
+梦魇化勇者: 可我是不会醒的[wait=1]！[next=auto]
+梦魇化勇者: 梦魇大人！请收下我的力量吧！一定要将世界陷入永梦啊！
+do GameEvents.dialogue_end("2")
+=> END
+
+

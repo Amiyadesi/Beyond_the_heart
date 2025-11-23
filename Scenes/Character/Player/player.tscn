@@ -1,0 +1,164 @@
+[gd_scene load_steps=22 format=3 uid="uid://br43ptpui8ikh"]
+
+[ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
+[ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
+[ext_resource type="PackedScene" uid="uid://d1ot4iwo3y46x" path="res://conpoments/health_component.tscn" id="3_ekltf"]
+[ext_resource type="PackedScene" uid="uid://ce1rlkmp4unsb" path="res://conpoments/hit_flash_component.tscn" id="4_c3tau"]
+[ext_resource type="Script" uid="uid://cb4txrlsypewr" path="res://Scenes/Character/Player/input/input_handler.gd" id="4_jxdki"]
+[ext_resource type="PackedScene" uid="uid://bgimvqxglgxcv" path="res://conpoments/canying_component.tscn" id="4_sd2li"]
+[ext_resource type="PackedScene" uid="uid://xyuo71ffcdx5" path="res://conpoments/hurtbox_component.tscn" id="5_isq0l"]
+[ext_resource type="Texture2D" uid="uid://2yvm3w1ut61" path="res://assets/Sprite-0003-Sheet.png" id="7_b5mud"]
+[ext_resource type="Script" uid="uid://uwejqu23s34n" path="res://state/state_machine.gd" id="8_b5mud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qjpqm"]
+size = Vector2(10, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhwix"]
+radius = 37.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y3ynm"]
+radius = 45.0
+height = 148.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_txux2"]
+radius = 6.0
+height = 20.0
+
+[sub_resource type="Animation" id="Animation_n37qj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_2qpe4"]
+resource_name = "dash"
+
+[sub_resource type="Animation" id="Animation_b5mud"]
+resource_name = "dash_charge"
+
+[sub_resource type="Animation" id="Animation_fwhmb"]
+resource_name = "fall"
+
+[sub_resource type="Animation" id="Animation_jxdki"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_46k1n"]
+resource_name = "jump"
+
+[sub_resource type="Animation" id="Animation_sd2li"]
+resource_name = "move"
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2qpe4"]
+_data = {
+&"RESET": SubResource("Animation_n37qj"),
+&"dash": SubResource("Animation_2qpe4"),
+&"dash_charge": SubResource("Animation_b5mud"),
+&"fall": SubResource("Animation_fwhmb"),
+&"idle": SubResource("Animation_jxdki"),
+&"jump": SubResource("Animation_46k1n"),
+&"move": SubResource("Animation_sd2li")
+}
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("state_machine")]
+collision_layer = 2
+script = ExtResource("1_txux2")
+bridge_bag = Array[PackedScene]([ExtResource("2_y3ynm"), ExtResource("2_y3ynm"), ExtResource("2_y3ynm"), ExtResource("2_y3ynm")])
+state_machine = NodePath("StateMachine")
+jump_speed = 410.0
+gravity = 980.0
+speed = 320.0
+acceleation = 4096.0
+dash_speed = 1620.0
+max_energy = 4.0
+Canying = ExtResource("4_sd2li")
+
+[node name="Conpoments" type="Node" parent="."]
+
+[node name="HitFlashComponent" parent="Conpoments" node_paths=PackedStringArray("healrh_component", "sprite") instance=ExtResource("4_c3tau")]
+healrh_component = NodePath("../../Body/HealthComponent")
+sprite = NodePath("../../Body/Sprite2D")
+
+[node name="Body" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -69)
+
+[node name="HurtboxComponent" parent="Body" node_paths=PackedStringArray("health_component") instance=ExtResource("5_isq0l")]
+scale = Vector2(6.45503, 6.45503)
+health_component = NodePath("../HealthComponent")
+
+[node name="HurtboxCollsition" type="CollisionShape2D" parent="Body/HurtboxComponent"]
+unique_name_in_owner = true
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_qjpqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Body"]
+scale = Vector2(1.0328048, 1.0328048)
+texture = ExtResource("7_b5mud")
+hframes = 8
+region_rect = Rect2(16, 16, 96, 96)
+
+[node name="HealthComponent" parent="Body" instance=ExtResource("3_ekltf")]
+unique_name_in_owner = true
+scale = Vector2(6.45503, 6.45503)
+max_health = 200.0
+
+[node name="InterActArea" type="Area2D" parent="Body"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/InterActArea"]
+position = Vector2(71, 7)
+shape = SubResource("CircleShape2D_bhwix")
+debug_color = Color(0.76871234, 0.44037437, 0.2027891, 0.41960785)
+
+[node name="BounceFiled" type="Area2D" parent="Body"]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BounceFiled"]
+shape = SubResource("CapsuleShape2D_y3ynm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -66.00001)
+scale = Vector2(6.45503, 6.45503)
+shape = SubResource("CapsuleShape2D_txux2")
+
+[node name="InputHandler" type="Node" parent="." node_paths=PackedStringArray("character")]
+unique_name_in_owner = true
+script = ExtResource("4_jxdki")
+character = NodePath("..")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("character", "animation_player")]
+script = ExtResource("8_b5mud")
+character = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2qpe4")
+}
+
+[connection signal="area_entered" from="Body/BounceFiled" to="." method="_on_bounce_filed_area_entered"]

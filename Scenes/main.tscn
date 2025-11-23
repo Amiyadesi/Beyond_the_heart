@@ -1,0 +1,131 @@
+[gd_scene load_steps=17 format=3 uid="uid://dsekjwh6ip5pc"]
+
+[ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dkig6wtuhkv4l" path="res://Scenes/divider_line.tscn" id="2_bo1nx"]
+[ext_resource type="Resource" uid="uid://df1tk1wcybqwn" path="res://dialogue/stage0.dialogue" id="4_6bp64"]
+[ext_resource type="Texture2D" uid="uid://cptjb58b56ipm" path="res://addons/vision_cone_2d/icon.png" id="5_344ge"]
+[ext_resource type="Script" uid="uid://ey4w23h8n0qk" path="res://Scenes/sub_viewport.gd" id="7_hptm8"]
+[ext_resource type="Script" path="res://addons/audio_manager/audio_manager.gd" id="8_344ge"]
+[ext_resource type="Script" uid="uid://cxg45a8cavanl" path="res://Scenes/camera_2d.gd" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://t447cl6igoq" path="res://Scenes/viewport_texture.gd" id="9_hptm8"]
+[ext_resource type="Script" uid="uid://cnntl68qsan3g" path="res://Scenes/line_manager.gd" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://x2qfafdigxee" path="res://conpoments/animate_line.gd" id="12_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://ckub1o5e2viuh" path="res://Scenes/UI/ui.tscn" id="13_fdnlq"]
+[ext_resource type="Script" uid="uid://c0t73qhci726b" path="res://Scenes/fake_texture.gd" id="14_jkdf5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7u77a"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_344ge"]
+viewport_path = NodePath("CanvasLayer/SubViewportContainer/SubViewport")
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_jjvhh")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("8_344ge")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(6, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_7u77a")
+
+[node name="Player" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(240, 480)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+offset = Vector2(320, 0)
+limit_bottom = 720
+
+[node name="Npc" parent="." instance=ExtResource("2_8gbba")]
+position = Vector2(1696, 426)
+npc_id = "1"
+dialogue_resource = ExtResource("4_6bp64")
+custom_scale = Vector2(1, 1)
+dia_texture = ExtResource("5_344ge")
+max_talk = 4
+
+[node name="FackBridge" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(80, 80)
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 1
+script = ExtResource("14_jkdf5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+offset_left = 1468.0
+offset_top = 1390.0
+offset_right = 2108.0
+offset_bottom = 2110.0
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(630, 720)
+render_target_update_mode = 4
+script = ExtResource("7_hptm8")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+position = Vector2(1696, 426)
+limit_bottom = 720
+script = ExtResource("8_ynf5e")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_left = 650.0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = SubResource("ViewportTexture_344ge")
+script = ExtResource("9_hptm8")
+
+[node name="DividerLine" parent="CanvasLayer" instance=ExtResource("2_bo1nx")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1177, 759)
+texture = ExtResource("5_344ge")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(936, 768)
+texture = ExtResource("5_344ge")
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+position = Vector2(1369, 366)
+texture = ExtResource("5_344ge")
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+position = Vector2(1128, 375)
+texture = ExtResource("5_344ge")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(706, 764)
+texture = ExtResource("5_344ge")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(1425, 772)
+texture = ExtResource("5_344ge")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(1680, 776)
+texture = ExtResource("5_344ge")
+
+[node name="BuildLines" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="LineManager" type="Node2D" parent="BuildLines"]
+script = ExtResource("11_6iyac")
+
+[node name="Line2D" type="Line2D" parent="BuildLines/LineManager"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+script = ExtResource("12_fdnlq")
+
+[node name="UI" parent="." instance=ExtResource("13_fdnlq")]
+
+[connection signal="hidden" from="CanvasLayer/DividerLine" to="." method="_on_divider_line_hidden"]
+[connection signal="position_change" from="CanvasLayer/DividerLine" to="CanvasLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]
+[connection signal="position_change" from="CanvasLayer/DividerLine" to="CanvasLayer/TextureRect" method="_on_divider_line_position_change"]

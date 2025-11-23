@@ -1,0 +1,122 @@
+extends State
+class_name PlayerStateMove
+
+# 重构后的玩家移动状态 - 简化逻辑，分离关注点
+
+const COYOTE_TIME: float = 0.15  # 使用秒而非毫秒
+const MIN_JUMP_TIME: float = 0.1  # 最小跳跃时间
+
+var coyote_timer: float = 0.0
+var is_falling: bool = false
+var input_handler: InputHandler
+var jump_press_time: float = 0
+
+func enter(_data: Dictionary = {}) -> void:
+	animation.play("idle")
+	
+	# 获取输入处理器
+	input_handler = character.get_node("InputHandler") as InputHandler
+	if input_handler:
+		input_handler.movement_input.connect(_on_movement_input)
+		input_handler.jump_released.connect(_on_jump_released)
+		input_handler.dash_pressed.connect(_on_dash_pressed)
+
+func exit() -> void:
+	# 断开信号连接
+	if input_handler:
+		if input_handler.movement_input.is_connected(_on_movement_input):
+			input_handler.movement_input.disconnect(_on_movement_input)
+		if input_handler.jump_released.is_connected(_on_jump_released):
+			input_handler.jump_released.disconnect(_on_jump_released)
+		if input_handler.dash_pressed.is_connected(_on_dash_pressed):
+			input_handler.dash_pressed.disconnect(_on_dash_pressed)
+	jump_press_time = 0
+
+func update(delta: float) -> void:
+	_update_coyote_time(delta)
+	_check_fall_transition()
+	_update_animation()
+	if input_handler.is_jump_being_held() && _can_jump():
+		jump_press_time += delta
+		if jump_press_time > MIN_JUMP_TIME:
+			character.velocity.y = -character.jump_speed
+			input_handler.consume_buffered_input("jump")
+			change_state("jump")
+
+func physics_update(_delta: float) -> void:
+	# 物理更新在这里处理，但移动逻辑由输入处理器驱动
+	pass
+
+# 处理移动输入
+func _on_movement_input(direction: Vector2) -> void:
+	if not character.can_move:
+		return
+	
+	var target_velocity = direction.x * character.speed
+	character.velocity.x = move_toward(
+		character.velocity.x, 
+		target_velocity, 
+		character.acceleation * get_physics_process_delta_time()
+	)
+
+# 处理跳跃按下
+
+
+# 处理跳跃释放
+func _on_jump_released() -> void:
+	character.velocity.y = -character.jump_speed
+	input_handler.consume_buffered_input("jump")
+	change_state("jump")
+	
+
+# 处理冲刺按下
+func _on_dash_pressed() -> void:
+	if character.can_dash:
+		change_state("dash")
+
+# 更新土狼时间
+func _update_coyote_time(delta: float) -> void:
+	if character.is_on_floor():
+		coyote_timer = COYOTE_TIME
+		is_falling = false
+	else:
+		coyote_timer = max(0.0, coyote_timer - delta)
+		if character.velocity.y > 0:
+			is_falling = true
+
+# 检查是否应该转换到下落状态
+func _check_fall_transition() -> void:
+	if is_falling and coyote_timer <= 0.0:
+		change_state("fall")
+
+# 检查是否可以跳跃
+func _can_jump() -> bool:
+	return coyote_timer > 0.0 or input_handler.has_buffered_input("jump")
+
+
+
+# 更新动画
+func _update_animation() -> void:
+	if not animation:
+		return
+	
+	if character.velocity.is_equal_approx(Vector2.ZERO):
+		animation.play("idle")
+	else:
+		animation.play("move")
+
+## 获取状态数据
+#func get_state_data() -> Dictionary:
+	#return {
+		#"coyote_timer": coyote_timer,
+		#"is_falling": is_falling,
+		#"can_jump": _can_jump()
+	#}
+#
+## 调试信息
+#func get_debug_info() -> String:
+	#return "Move State - Coyote: %.2f, Falling: %s, Velocity: %s" % [
+		#coyote_timer, 
+		#is_falling, 
+		#character.velocity
+	#]

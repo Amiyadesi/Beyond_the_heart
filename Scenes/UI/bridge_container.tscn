@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfcde46dgan04"]
+
+[ext_resource type="Script" uid="uid://bi8y2ijbgxc8l" path="res://Scenes/UI/bridge_container.gd" id="1_5t70f"]
+[ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="2_8fj7o"]
+[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://tres/card_cooldown.tres" id="3_81o76"]
+
+[node name="BridgeContainer" type="HBoxContainer"]
+modulate = Color(1, 1, 1, 0.6)
+theme_override_constants/separation = 8
+script = ExtResource("1_5t70f")
+
+[node name="CardImage" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(23, 23)
+layout_mode = 2
+texture = ExtResource("2_8fj7o")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="CooldownVisual" type="ColorRect" parent="CardImage"]
+material = ExtResource("3_81o76")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.437)
+
+[node name="ColorSpecialVisual" type="ColorRect" parent="CardImage"]
+layout_mode = 0
+offset_right = 23.0
+offset_bottom = 23.0
