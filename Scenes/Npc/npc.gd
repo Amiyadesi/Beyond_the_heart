@@ -4,6 +4,7 @@ class_name Npc
 signal npc_in_screen
 
 const Balloon = preload("res://dialogue/balloon.tscn")
+const DissolveShader = preload("res://tres/card_dissolve.tres")
 
 @export var npc_id: String
 @export var dialogue_resource: DialogueResource
@@ -23,6 +24,7 @@ var current_count: int
 
 
 func _ready() -> void:
+	sprite_2d.material = DissolveShader.duplicate()
 	DialogHandler.dialog_end.connect(on_dialogue_end)
 
 func action() -> void :
@@ -57,6 +59,6 @@ func on_dialogue_end(cur_id: String) -> void:
 
 func exit() -> void:
 	var tween = create_tween()
-	tween.tween_property(sprite_2d.material, "shader_parameter/progress", 1.2,0.3).from(-1)\
+	tween.tween_property(sprite_2d.material, "shader_parameter/progress", 1.4,0.3).from(-1.3)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_callback(queue_free)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://br43ptpui8ikh"]
+[gd_scene load_steps=21 format=3 uid="uid://br43ptpui8ikh"]
 
 [ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
 [ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
@@ -15,10 +15,6 @@ size = Vector2(10, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhwix"]
 radius = 37.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y3ynm"]
-radius = 45.0
-height = 148.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_txux2"]
 radius = 6.0
@@ -134,13 +130,6 @@ position = Vector2(71, 7)
 shape = SubResource("CircleShape2D_bhwix")
 debug_color = Color(0.76871234, 0.44037437, 0.2027891, 0.41960785)
 
-[node name="BounceFiled" type="Area2D" parent="Body"]
-collision_layer = 0
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BounceFiled"]
-shape = SubResource("CapsuleShape2D_y3ynm")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -66.00001)
 scale = Vector2(6.45503, 6.45503)
@@ -160,5 +149,3 @@ animation_player = NodePath("../AnimationPlayer")
 libraries = {
 &"": SubResource("AnimationLibrary_2qpe4")
 }
-
-[connection signal="area_entered" from="Body/BounceFiled" to="." method="_on_bounce_filed_area_entered"]

@@ -83,6 +83,7 @@ func set_attack(bo: bool):
 	input_handler.set_ability("attack",bo)
 
 func set_dash(bo: bool):
+	can_dash = bo
 	input_handler.set_ability("dash",bo)
 
 func set_move(bo: bool):
@@ -102,11 +103,13 @@ func on_pre_build_pressed() -> void:
 	var tween = create_tween()
 	tween.set_ignore_time_scale()
 	if in_build:
-		tween.tween_property(self,"fake_value",1,0.5).from(0.1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(self,"fake_value",1,0.5).from(0.05).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 		in_build = false
+		set_paused(false)
 	else:
-		tween.tween_property(self,"fake_value",0.1,0.5).from(1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(self,"fake_value",0.05,0.5).from(1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 		in_build = true
+		set_paused(true)
 		
 
 
@@ -133,8 +136,3 @@ func create_canying() -> void:
 			c.scale.x *= -1  
 		
 		get_parent().add_child(c)
-
-
-func _on_bounce_filed_area_entered(area: Area2D) -> void:
-	velocity.y *= -1
-	set_dash(true)

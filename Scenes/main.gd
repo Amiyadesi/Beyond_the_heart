@@ -48,9 +48,15 @@ func _process(delta: float) -> void:
 		current_npc.npc_in_screen.emit()
 		subviewport_texture.visible = false
 	if start_build:
-		mouse_cell_pos = Vector2(Vector2i(get_global_mouse_position()/BRIDGE_SIZE))
-		fack_bridge.global_position = (BRIDGE_SIZE * mouse_cell_pos) + Global.player.global_position -\
-		Vector2(int(round(Global.player.global_position.x/80)),Global.player.global_position.y/80) * 80
+		if !is_seven:
+			mouse_cell_pos = Vector2(Vector2i(get_global_mouse_position()/BRIDGE_SIZE))
+			fack_bridge.global_position = (BRIDGE_SIZE * mouse_cell_pos) + Global.player.global_position -\
+			Vector2(int(round(Global.player.global_position.x/80)),Global.player.global_position.y/80) * 80
+		else:
+			mouse_cell_pos = Vector2(Vector2i((get_global_mouse_position()+ Vector2(36,0))/BRIDGE_SIZE))
+			fack_bridge.global_position = (BRIDGE_SIZE * mouse_cell_pos) + Global.player.global_position -\
+			Vector2(int(round(Global.player.global_position.x/80)),Global.player.global_position.y/80) * 80\
+			- Vector2(41,0)
 		fack_bridge.texture = ui.get_select_bridge().get_texture()
 		
 

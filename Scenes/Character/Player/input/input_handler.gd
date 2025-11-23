@@ -29,6 +29,7 @@ var can_dash: bool = true
 var can_jump: bool = true
 var can_pre_build: bool = true
 
+
 # 能力限制计时器
 var ability_timers: Dictionary = {}
 var debug_mode: bool = false
@@ -87,6 +88,9 @@ func _handle_action_input() -> void:
 	if Input.is_action_just_released("dash") && can_dash:
 		is_dash_held = false
 		dash_released.emit()
+	
+	if Input.is_action_just_pressed("interact"):
+		interact_pressed.emit()
 	
 	# 攻击输入
 	if Input.is_action_just_pressed("pre_build") and can_pre_build:

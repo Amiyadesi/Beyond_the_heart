@@ -6,7 +6,7 @@
 
 [resource]
 shader = ExtResource("1_oqib5")
-shader_parameter/progress = -2.07
+shader_parameter/progress = 1.9449999999999998
 shader_parameter/noiseForce = 0.2
 shader_parameter/noiseTexture = SubResource("NoiseTexture2D_oqib5")
 shader_parameter/burnColor = Color(0.99215686, 0.99215686, 0.3529412, 1)
