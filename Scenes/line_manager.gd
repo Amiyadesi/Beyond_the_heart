@@ -1,6 +1,6 @@
 extends Node2D
 
-const BLOCK_SIZE := 80.0
+const BLOCK_SIZE := 60.0
 
 @onready var teample: Line2D = $Line2D
 
@@ -9,12 +9,12 @@ var ver_lines:Array
 
 func _ready() -> void:
 	var rect = get_viewport_rect()
-	for i in range(1,rect.size.x/BLOCK_SIZE):
+	for i in range(-rect.size.x/BLOCK_SIZE,10*rect.size.x/BLOCK_SIZE):
 		var line2d = teample.duplicate(DUPLICATE_SCRIPTS)
 		line2d.global_position.x += BLOCK_SIZE*i
 		ver_lines.append(line2d)
 		add_child(line2d)
-	for i in range(1,rect.size.y/BLOCK_SIZE):
+	for i in range(-rect.size.y/BLOCK_SIZE,10*rect.size.y/BLOCK_SIZE):
 		var line2d = teample.duplicate(DUPLICATE_SCRIPTS)
 		line2d.global_position.y += BLOCK_SIZE*i
 		hor_lines.append(line2d)

@@ -17,6 +17,7 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="CooldownVisual" type="ColorRect" parent="CardImage"]
+visible = false
 material = ExtResource("3_81o76")
 layout_mode = 1
 anchors_preset = 15

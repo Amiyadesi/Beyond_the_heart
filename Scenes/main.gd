@@ -2,7 +2,7 @@ extends Node2D
 
 var current_npc:Npc
 
-const BRIDGE_SIZE :int= 80
+const BRIDGE_SIZE :int= 60
 
 @onready var camera_2d: Camera2D = $Player/Camera2D
 @onready var divider_line: DividerLine = $CanvasLayer/DividerLine
@@ -48,15 +48,8 @@ func _process(delta: float) -> void:
 		current_npc.npc_in_screen.emit()
 		subviewport_texture.visible = false
 	if start_build:
-		if !is_seven:
-			mouse_cell_pos = Vector2(Vector2i(get_global_mouse_position()/BRIDGE_SIZE))
-			fack_bridge.global_position = (BRIDGE_SIZE * mouse_cell_pos) + Global.player.global_position -\
-			Vector2(int(round(Global.player.global_position.x/80)),Global.player.global_position.y/80) * 80
-		else:
-			mouse_cell_pos = Vector2(Vector2i((get_global_mouse_position()+ Vector2(36,0))/BRIDGE_SIZE))
-			fack_bridge.global_position = (BRIDGE_SIZE * mouse_cell_pos) + Global.player.global_position -\
-			Vector2(int(round(Global.player.global_position.x/80)),Global.player.global_position.y/80) * 80\
-			- Vector2(41,0)
+		mouse_cell_pos = Vector2i(get_global_mouse_position()/BRIDGE_SIZE)
+		fack_bridge.global_position = mouse_cell_pos*BRIDGE_SIZE+Vector2(0,50)
 		fack_bridge.texture = ui.get_select_bridge().get_texture()
 		
 
@@ -66,15 +59,12 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("2"):
 		divider_half()
 	if start_build:
-		if event is InputEventMouseButton:
-			if event.pressed && Global.player.current_energy > 0:
+		if event.is_action_pressed("build"):
+			if Global.player.current_energy > 0:
 				Global.player.current_energy -= 1
-				var mouse_pos = event.position
-				mouse_cell_pos = Vector2i(mouse_pos / BRIDGE_SIZE)
 				var bridge = ui.get_select_bridge().duplicate(DUPLICATE_SCRIPTS)
 				bridge.global_position = fack_bridge.global_position
 				add_child(bridge)
-	
 
 func divider_half() -> void:
 	divider_line.change_position()

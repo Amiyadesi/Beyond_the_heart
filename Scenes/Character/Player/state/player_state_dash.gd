@@ -42,7 +42,7 @@ func exit() -> void:
 	# 清理状态
 	character.low_gravity = false
 	character.is_dash = false
-	character.velocity *= 0.125  # 减速
+	
 	
 	# 清理计时器
 	if charge_timer:
@@ -125,6 +125,9 @@ func _execute_dash() -> void:
 
 # 冲刺结束
 func _on_dash_timeout() -> void:
+	if character.velocity.y != 0:
+		change_state("fall")
+		return
 	change_state("move")
 
 # 检查转换条件

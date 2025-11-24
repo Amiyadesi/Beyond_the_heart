@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://3gxrouvolcn7"]
+
+[ext_resource type="Script" uid="uid://dm8ni43m0nbfv" path="res://Scenes/Bridges/base_bridge.gd" id="1_ylio4"]
+[ext_resource type="Texture2D" uid="uid://bf5y0bhycjt4g" path="res://assets/transition_pattern/1.png" id="2_2jnnc"]
+[ext_resource type="Texture2D" uid="uid://c3wvqftdcbr1r" path="res://assets/transition_pattern/7.png" id="2_bm4ti"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jnnc"]
+size = Vector2(80, 10)
+
+[node name="Bridge" type="StaticBody2D"]
+script = ExtResource("1_ylio4")
+texture = ExtResource("2_2jnnc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(40, 5)
+shape = SubResource("RectangleShape2D_2jnnc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(40, 5)
+texture = ExtResource("2_bm4ti")
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 10)

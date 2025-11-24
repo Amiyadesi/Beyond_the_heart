@@ -27,6 +27,7 @@ func _ready() -> void:
 func set_bridge(bridge:BaseBridge) -> void:
 	current_bridge = bridge
 	bridge_image.texture = bridge.get_texture()
+	color_special_visual.material = CardSpecialBalatro.duplicate()
 	change_visual_by_type(bridge)
 
 
@@ -50,19 +51,6 @@ func shake() -> void:
 	tween.tween_property(bridge_image,"rotation", 0,0.1)
 
 func change_visual_by_type(bridge:BaseBridge) -> void:
-	#if bridge.bridge_type == BaseBridge.CardType.SPECIAL:
-		#var visual_shader = CardSpecialBalatro.duplicate()
-		#visual_shader.set_shader_parameter("offset", Mathf.create_randf_vector2_offset(10))
-		#cooldown_visual.color = Color.GOLD
-		#cooldown_visual.material.set_shader_parameter("burnColor", Color.GOLD)
-		#color_special_visual.material = visual_shader
-		#color_special_visual.color.a = 1
-		#return
-	#elif bridge.bridge_type == BaseBridge.CardType.NORMAL:
-		#var ranged_bridge = bridge as RangedCardResource
-		#if !ranged_bridge.special_effects.is_empty():
-			#pass
-	
 	cooldown_visual.color = Color.WHITE
 	cooldown_visual.material.set_shader_parameter("burnColor", Color.WHITE)
 	color_special_visual.color.a = 0

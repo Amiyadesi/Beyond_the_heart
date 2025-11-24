@@ -20,7 +20,8 @@ func enter(_data: Dictionary = {}) -> void:
 	# 重置预跳跃状态
 	prejump_timer = 0.0
 	has_prejump_input = false
-	
+	if character.velocity.y < 0:
+		character.velocity.y *= 0.6
 	animation.play("fall")
 
 func exit() -> void:

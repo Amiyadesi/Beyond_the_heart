@@ -1,14 +1,14 @@
 extends Line2D
 
-const SCREEN_X := 1280
-const SCREEN_Y := 720
+const SCREEN_X := 12800
+const SCREEN_Y := 7200
 
 var fake_value:Vector2:
 	set(v):
 		fake_value = v
 		points[1] = v
-
-func set_verline_animation(bo:bool,sec:float = 0.3) -> void:
+		points[0] = -1*v
+func set_verline_animation(bo:bool,sec:float = 0.5) -> void:
 	var tween = create_tween()
 	tween.set_ignore_time_scale(true)
 	if bo:
@@ -19,7 +19,7 @@ func set_verline_animation(bo:bool,sec:float = 0.3) -> void:
 		.set_trans(Tween.TRANS_CUBIC)
 		
 
-func set_horline_animation(bo:bool,sec:float = 0.3) -> void:
+func set_horline_animation(bo:bool,sec:float = 0.5) -> void:
 	var tween = create_tween()
 	tween.set_ignore_time_scale(true)
 	if bo:

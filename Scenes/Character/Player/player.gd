@@ -10,6 +10,8 @@ enum State {
 
 @export var bridge_bag:Array[PackedScene]
 @export var state_machine:StateMachine
+@export var push_strength:float = 20
+
 @onready var sprite_2d: Sprite2D = $Body/Sprite2D
 @onready var input_handler: InputHandler = %InputHandler
 @onready var interact_area: Area2D = $Body/InterActArea
@@ -24,17 +26,17 @@ var in_build:bool:
 			GameEvent.player_in_build.emit()
 		else:
 			GameEvent.player_out_build.emit()
-var fake_value:float:
-		set(v):
-			Engine.time_scale = v
+
 var can_interact:bool
 var can_pre_build: bool
 var current_npc:Npc
 
 func _ready() -> void:
+	wall_min_slide_angle = 0
+	floor_max_angle = 0
+	platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
 	input_handler.interact_pressed.connect(on_interact_pressed)
 	input_handler.pre_build_pressed.connect(on_pre_build_pressed)
-	
 	
 	
 	
@@ -74,9 +76,20 @@ func _process(delta: float) -> void:
 	if is_on_floor():
 		can_dash = true
 
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	
+	#push_blocks()
 
-
-
+func push_blocks():
+	var collision:KinematicCollision2D = get_last_slide_collision()
+	if collision:
+		
+		var collider_node = collision.get_collider()
+		
+		if collider_node.is_in_group("pushable"):
+			collider_node.apply_central_force(heading* push_strength * (velocity.length()/speed))
+			
 
 
 func set_attack(bo: bool):
@@ -100,16 +113,14 @@ func on_interact_pressed() -> void:
 		current_npc.action()
 
 func on_pre_build_pressed() -> void:
-	var tween = create_tween()
-	tween.set_ignore_time_scale()
 	if in_build:
-		tween.tween_property(self,"fake_value",1,0.5).from(0.05).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-		in_build = false
+		Engine.time_scale = 1
 		set_paused(false)
+		in_build = false
 	else:
-		tween.tween_property(self,"fake_value",0.05,0.5).from(1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-		in_build = true
+		Engine.time_scale = 0.03
 		set_paused(true)
+		in_build = true
 		
 
 

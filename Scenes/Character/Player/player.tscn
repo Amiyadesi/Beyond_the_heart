@@ -1,14 +1,18 @@
-[gd_scene load_steps=21 format=3 uid="uid://br43ptpui8ikh"]
+[gd_scene load_steps=26 format=3 uid="uid://br43ptpui8ikh"]
 
 [ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
 [ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
+[ext_resource type="PackedScene" uid="uid://3gxrouvolcn7" path="res://Scenes/Bridges/bridge.tscn" id="3_2o3ha"]
 [ext_resource type="PackedScene" uid="uid://d1ot4iwo3y46x" path="res://conpoments/health_component.tscn" id="3_ekltf"]
+[ext_resource type="PackedScene" uid="uid://b3jrij1x2hg5n" path="res://Scenes/Bridges/weak_bridge.tscn" id="4_40nu8"]
 [ext_resource type="PackedScene" uid="uid://ce1rlkmp4unsb" path="res://conpoments/hit_flash_component.tscn" id="4_c3tau"]
 [ext_resource type="Script" uid="uid://cb4txrlsypewr" path="res://Scenes/Character/Player/input/input_handler.gd" id="4_jxdki"]
 [ext_resource type="PackedScene" uid="uid://bgimvqxglgxcv" path="res://conpoments/canying_component.tscn" id="4_sd2li"]
 [ext_resource type="PackedScene" uid="uid://xyuo71ffcdx5" path="res://conpoments/hurtbox_component.tscn" id="5_isq0l"]
+[ext_resource type="PackedScene" uid="uid://crb1kffot5bhh" path="res://Scenes/Bridges/fly_bridge.tscn" id="5_lyrwg"]
 [ext_resource type="Texture2D" uid="uid://2yvm3w1ut61" path="res://assets/Sprite-0003-Sheet.png" id="7_b5mud"]
 [ext_resource type="Script" uid="uid://uwejqu23s34n" path="res://state/state_machine.gd" id="8_b5mud"]
+[ext_resource type="PackedScene" uid="uid://oi20uf5uaitw" path="res://conpoments/bounce_conpment.tscn" id="8_g3bbl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjpqm"]
 size = Vector2(10, 16)
@@ -16,9 +20,12 @@ size = Vector2(10, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhwix"]
 radius = 37.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_txux2"]
-radius = 6.0
-height = 20.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o3ha"]
+size = Vector2(78, 16.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_40nu8"]
+radius = 6.274176
+height = 20.069668
 
 [sub_resource type="Animation" id="Animation_n37qj"]
 length = 0.001
@@ -81,13 +88,14 @@ _data = {
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("state_machine")]
 collision_layer = 2
 script = ExtResource("1_txux2")
-bridge_bag = Array[PackedScene]([ExtResource("2_y3ynm"), ExtResource("2_y3ynm"), ExtResource("2_y3ynm"), ExtResource("2_y3ynm")])
+bridge_bag = Array[PackedScene]([ExtResource("2_y3ynm"), ExtResource("3_2o3ha"), ExtResource("4_40nu8"), ExtResource("5_lyrwg")])
 state_machine = NodePath("StateMachine")
-jump_speed = 410.0
+push_strength = 3000.0
+jump_speed = 400.0
 gravity = 980.0
-speed = 320.0
+speed = 250.0
 acceleation = 4096.0
-dash_speed = 1620.0
+dash_speed = 600.0
 max_energy = 4.0
 Canying = ExtResource("4_sd2li")
 
@@ -130,10 +138,17 @@ position = Vector2(71, 7)
 shape = SubResource("CircleShape2D_bhwix")
 debug_color = Color(0.76871234, 0.44037437, 0.2027891, 0.41960785)
 
+[node name="BounceConpment" parent="Body" instance=ExtResource("8_g3bbl")]
+position = Vector2(-1, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BounceConpment"]
+position = Vector2(1, 66)
+shape = SubResource("RectangleShape2D_2o3ha")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -66.00001)
+position = Vector2(0.5000019, -65.775154)
 scale = Vector2(6.45503, 6.45503)
-shape = SubResource("CapsuleShape2D_txux2")
+shape = SubResource("CapsuleShape2D_40nu8")
 
 [node name="InputHandler" type="Node" parent="." node_paths=PackedStringArray("character")]
 unique_name_in_owner = true

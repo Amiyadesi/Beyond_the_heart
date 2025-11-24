@@ -11,7 +11,8 @@ func enter(_data: Dictionary = {}) -> void:
 	if input_handler:
 		input_handler.movement_input.connect(_on_movement_input)
 		input_handler.dash_pressed.connect(_on_dash_pressed)
-		
+	
+	
 	animation.play("jump")
 
 func exit() -> void:

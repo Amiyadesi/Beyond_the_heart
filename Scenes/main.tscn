@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dsekjwh6ip5pc"]
+[gd_scene load_steps=20 format=3 uid="uid://dsekjwh6ip5pc"]
 
 [ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/main.gd" id="1_jjvhh"]
@@ -14,11 +14,16 @@
 [ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="12_wsu2k"]
 [ext_resource type="PackedScene" uid="uid://ckub1o5e2viuh" path="res://Scenes/UI/ui.tscn" id="13_fdnlq"]
 [ext_resource type="Script" uid="uid://c0t73qhci726b" path="res://Scenes/fake_texture.gd" id="14_jkdf5"]
+[ext_resource type="PackedScene" uid="uid://dpqqwge6nvs80" path="res://Scenes/Bridges/ball.tscn" id="15_wsu2k"]
+[ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Bridges/dash_generate.tscn" id="16_k12tt"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7u77a"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_344ge"]
 viewport_path = NodePath("CanvasLayer/SubViewportContainer/SubViewport")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k12tt"]
+size = Vector2(60, 60)
 
 [node name="main" type="Node2D"]
 script = ExtResource("1_jjvhh")
@@ -46,14 +51,6 @@ dialogue_resource = ExtResource("4_6bp64")
 custom_scale = Vector2(1, 1)
 dia_texture = ExtResource("12_wsu2k")
 max_talk = 4
-
-[node name="FackBridge" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(80, 80)
-offset_right = 80.0
-offset_bottom = 80.0
-expand_mode = 1
-stretch_mode = 1
-script = ExtResource("14_jkdf5")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 3
@@ -113,18 +110,149 @@ texture = ExtResource("12_wsu2k")
 position = Vector2(1360, 240)
 texture = ExtResource("12_wsu2k")
 
-[node name="BuildLines" type="CanvasLayer" parent="."]
-layer = 2
-
-[node name="LineManager" type="Node2D" parent="BuildLines"]
+[node name="LineManager" type="Node2D" parent="."]
 script = ExtResource("11_6iyac")
 
-[node name="Line2D" type="Line2D" parent="BuildLines/LineManager"]
+[node name="Line2D" type="Line2D" parent="LineManager"]
 points = PackedVector2Array(0, 0, 0, 0)
 width = 1.0
 script = ExtResource("12_fdnlq")
 
+[node name="FackBridge" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(60, 10)
+offset_right = 60.0
+offset_bottom = 10.0
+texture = ExtResource("12_wsu2k")
+expand_mode = 1
+script = ExtResource("14_jkdf5")
+
 [node name="UI" parent="." instance=ExtResource("13_fdnlq")]
+
+[node name="Ball" parent="." instance=ExtResource("15_wsu2k")]
+position = Vector2(0, 300)
+constant_force = Vector2(1, 0)
+
+[node name="DashGenerate" parent="." instance=ExtResource("16_k12tt")]
+position = Vector2(450, 320)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(480, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(480, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D10" type="StaticBody2D" parent="."]
+position = Vector2(420, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D10"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D11" type="StaticBody2D" parent="."]
+position = Vector2(360, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D11"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D12" type="StaticBody2D" parent="."]
+position = Vector2(300, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D12"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D13" type="StaticBody2D" parent="."]
+position = Vector2(240, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D13"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D14" type="StaticBody2D" parent="."]
+position = Vector2(180, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D14"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D15" type="StaticBody2D" parent="."]
+position = Vector2(120, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D15"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D16" type="StaticBody2D" parent="."]
+position = Vector2(60, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D16"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D17" type="StaticBody2D" parent="."]
+position = Vector2(0, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D17"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D18" type="StaticBody2D" parent="."]
+position = Vector2(480, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D18"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D19" type="StaticBody2D" parent="."]
+position = Vector2(540, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D19"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+position = Vector2(480, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="."]
+position = Vector2(480, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="."]
+position = Vector2(480, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="."]
+position = Vector2(480, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D9" type="StaticBody2D" parent="."]
+position = Vector2(480, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
 
 [connection signal="hidden" from="CanvasLayer/DividerLine" to="." method="_on_divider_line_hidden"]
 [connection signal="position_change" from="CanvasLayer/DividerLine" to="CanvasLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]

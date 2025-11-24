@@ -1,16 +1,14 @@
-[gd_scene load_steps=6 format=3 uid="uid://d2rbvicytbhk"]
+[gd_scene load_steps=5 format=3 uid="uid://d2rbvicytbhk"]
 
 [ext_resource type="Script" uid="uid://d31k64wcuk4sx" path="res://Scenes/Bridges/bounce_bridge.gd" id="1_c1m0n"]
 [ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="1_xxl00"]
 [ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://tres/card_cooldown.tres" id="3_r5e24"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5ejh"]
-size = Vector2(80, 20)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xxl00"]
-size = Vector2(80, 12)
+size = Vector2(60, 10)
 
-[node name="StaticBody2D" type="AnimatableBody2D"]
+[node name="StaticBody2D" type="StaticBody2D"]
+collision_layer = 9
 script = ExtResource("1_c1m0n")
 texture = ExtResource("1_xxl00")
 
@@ -21,15 +19,6 @@ texture = ExtResource("1_xxl00")
 region_enabled = true
 region_rect = Rect2(20, 20, 80, 20)
 
-[node name="Area2D" type="Area2D" parent="."]
-position = Vector2(2, -10)
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(40, 0)
-shape = SubResource("RectangleShape2D_y5ejh")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(40, 6)
+position = Vector2(30, 5)
 shape = SubResource("RectangleShape2D_xxl00")

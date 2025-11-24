@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://oi20uf5uaitw"]
+
+[ext_resource type="Script" uid="uid://dcxgi7yl37id1" path="res://conpoments/bounce_conpment.gd" id="1_ae58j"]
+
+[node name="BounceConpment" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_ae58j")
