@@ -105,14 +105,14 @@ func _update_animation() -> void:
 	else:
 		animation.play("move")
 
-## 获取状态数据
-#func get_state_data() -> Dictionary:
-	#return {
-		#"coyote_timer": coyote_timer,
-		#"is_falling": is_falling,
-		#"can_jump": _can_jump()
-	#}
-#
+# 获取状态数据
+func get_state_data() -> Dictionary:
+	return {
+		"coyote_timer": coyote_timer,
+		"is_falling": is_falling,
+		"can_jump": _can_jump()
+	}
+
 ## 调试信息
 #func get_debug_info() -> String:
 	#return "Move State - Coyote: %.2f, Falling: %s, Velocity: %s" % [

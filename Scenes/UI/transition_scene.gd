@@ -3,6 +3,7 @@ extends Control
 
 const Shader_Patterns:String = "res://assets/transition_pattern/"
 
+signal transition_end(next_scene:Node2D)
 
 var next_scene_path:String = ""
 @onready var texture_progress_bar: TextureProgressBar = %TextureProgressBar
@@ -13,7 +14,8 @@ var latest_proccess:float = 0
 
 var _png_cache := {}
 var is_show_prograss:bool 
-
+var is_stage_transition:bool
+var not_emit:bool = true
 
 func _enter_tree() -> void:
 	_preload_pngs()
@@ -59,9 +61,15 @@ func _process(delta: float) -> void:
 		latest_proccess = new_process
 	
 	texture_progress_bar.value = lerp(texture_progress_bar.value, latest_proccess, delta * 3)
-		
+	
 	if loaded_status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
 		texture_progress_bar.value = 100.0
 		var next_scene = ResourceLoader.load_threaded_get(next_scene_path)
-		await animation_player.animation_finished
+		if animation_player.is_playing():
+			await animation_player.animation_finished
+		if is_stage_transition && not_emit:
+			not_emit = false
+			transition_end.emit(next_scene)
+			set_process(false)
+			return
 		get_tree().change_scene_to_packed(next_scene)

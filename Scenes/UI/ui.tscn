@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=4 uid="uid://ckub1o5e2viuh"]
 
 [ext_resource type="Script" uid="uid://bixsc2y2oxbsg" path="res://Scenes/UI/ui.gd" id="1_6m8c5"]
-[ext_resource type="Shader" uid="uid://djqbe5l8whxcq" path="res://shader/drop_shadow.gdshader" id="2_l325p"]
+[ext_resource type="Shader" uid="uid://djqbe5l8whxcq" path="res://resources/shader/drop_shadow.gdshader" id="2_l325p"]
 [ext_resource type="PackedScene" uid="uid://d1pgbj7duy606" path="res://Scenes/UI/character_container.tscn" id="2_t5iif"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rylrl"]

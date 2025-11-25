@@ -13,7 +13,7 @@ func enter(_data: Dictionary = {}) -> void:
 		input_handler.dash_pressed.connect(_on_dash_pressed)
 	
 	
-	animation.play("jump")
+	animation.play("pre_jump")
 
 func exit() -> void:
 	# 断开信号连接
@@ -53,13 +53,13 @@ func _check_fall_transition() -> void:
 	if character.velocity.y > 0:
 		change_state("fall")
 
-## 获取状态数据
-#func get_state_data() -> Dictionary:
-	#return {
-		#"velocity": character.velocity,
-		#"is_ascending": character.velocity.y < 0
-	#}
-#
+# 获取状态数据
+func get_state_data() -> Dictionary:
+	return {
+		"velocity": character.velocity,
+		"is_ascending": character.velocity.y < 0
+	}
+
 ## 调试信息
 #func get_debug_info() -> String:
 	#return "Jump State - Velocity: %s, Ascending: %s" % [

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://v2nbujru06no"]
 
 [ext_resource type="Script" uid="uid://cvqq6fgmjgvd7" path="res://Scenes/Npc/npc.gd" id="1_hpw7y"]
-[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://tres/card_cooldown.tres" id="2_o15aj"]
+[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://resources/tres/card_cooldown.tres" id="2_o15aj"]
 [ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="3_o15aj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r2kpr"]

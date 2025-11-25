@@ -10,4 +10,3 @@ func on_body_entered(body: Node2D) -> void:
 		if owner.state_machine.current_state_name == "dash":
 			owner.state_machine.change_state("fall")
 		owner.set_dash(true)
-	body.count +=1

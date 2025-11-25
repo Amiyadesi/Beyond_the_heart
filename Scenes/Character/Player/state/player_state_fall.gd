@@ -20,8 +20,7 @@ func enter(_data: Dictionary = {}) -> void:
 	# 重置预跳跃状态
 	prejump_timer = 0.0
 	has_prejump_input = false
-	if character.velocity.y < 0:
-		character.velocity.y *= 0.6
+	
 	animation.play("fall")
 
 func exit() -> void:
@@ -83,17 +82,19 @@ func _update_prejump(delta: float) -> void:
 # 检查着陆
 func _check_landing() -> void:
 	if character.is_on_floor() and character.velocity.y >= 0:
+		animation.play("land")
+		await animation.animation_finished
 		change_state("move")
 
-## 获取状态数据
-#func get_state_data() -> Dictionary:
-	#return {
-		#"velocity": character.velocity,
-		#"has_prejump": has_prejump_input,
-		#"prejump_timer": prejump_timer,
-		#"is_falling": character.velocity.y > 0
-	#}
-#
+# 获取状态数据
+func get_state_data() -> Dictionary:
+	return {
+		"velocity": character.velocity,
+		"has_prejump": has_prejump_input,
+		"prejump_timer": prejump_timer,
+		"is_falling": character.velocity.y > 0
+	}
+
 ## 调试信息
 #func get_debug_info() -> String:
 	#return "Fall State - Velocity: %s, PreJump: %s (%.2f)" % [

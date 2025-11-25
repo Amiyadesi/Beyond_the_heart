@@ -6,4 +6,4 @@ signal dialog_end(id:String)
 
 ## 对话变量
 var current_npc:Npc
-var current_scene
+var current_stage:Node2D

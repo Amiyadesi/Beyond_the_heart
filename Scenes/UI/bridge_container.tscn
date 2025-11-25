@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi8y2ijbgxc8l" path="res://Scenes/UI/bridge_container.gd" id="1_5t70f"]
 [ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="2_8fj7o"]
-[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://tres/card_cooldown.tres" id="3_81o76"]
+[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://resources/tres/card_cooldown.tres" id="3_81o76"]
 
 [node name="BridgeContainer" type="HBoxContainer"]
 modulate = Color(1, 1, 1, 0.6)

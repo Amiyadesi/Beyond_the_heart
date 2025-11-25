@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3 uid="uid://ebnppf2p4kgg"]
 
-[ext_resource type="Script" uid="uid://cpj5s4uitambj" path="res://scenes/Main/transition_scene.gd" id="1_bctt4"]
-[ext_resource type="Texture2D" uid="uid://kjtasnmms8ee" path="res://assets/06.png" id="2_nxbhf"]
-[ext_resource type="Shader" path="res://resources/shader/Dissolve2d.gdshader" id="2_ypvt8"]
+[ext_resource type="Script" uid="uid://cpj5s4uitambj" path="res://Scenes/UI/transition_scene.gd" id="1_bctt4"]
+[ext_resource type="Texture2D" uid="uid://cesu6xhuwxp5g" path="res://assets/06.png" id="2_nxbhf"]
+[ext_resource type="Shader" uid="uid://chcykq7efljfq" path="res://resources/shader/Dissolve2d.gdshader" id="2_ypvt8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s4jdv"]
 shader = ExtResource("2_ypvt8")
@@ -95,13 +95,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -121.0
-offset_top = 98.0
-offset_right = -79.0
-offset_bottom = 105.0
+offset_left = 95.00006
+offset_top = 267.00006
+offset_right = 137.00006
+offset_bottom = 274.00006
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(10, 5)
+scale = Vector2(12.008933, 6.0044665)
 value = 5.0
 rounded = true
 texture_under = SubResource("AtlasTexture_ypvt8")

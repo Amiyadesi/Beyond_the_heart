@@ -120,12 +120,18 @@ func _execute_dash() -> void:
 	# 开始冲刺计时器
 	dash_timer.start()
 	
-	
-	animation.play("dash")
+	if dash_direction.y < 0:
+		animation.play("dash_up")
+	elif dash_direction.y > 0:
+		animation.play("dash_down")
+	else:
+		animation.play("dash_front")
 
 # 冲刺结束
 func _on_dash_timeout() -> void:
 	if character.velocity.y != 0:
+		if character.velocity.y < 0:
+			character.velocity.y *= 0.6
 		change_state("fall")
 		return
 	change_state("move")
@@ -135,16 +141,16 @@ func can_transition_to(target_state: String) -> bool:
 	# 冲刺过程中不允许其他转换
 	return true
 
-## 获取状态数据
-#func get_state_data() -> Dictionary:
-	#return {
-		#"is_charging": is_charging,
-		#"is_dashing": is_dashing,
-		#"dash_direction": dash_direction,
-		#"charge_time_left": charge_timer.time_left if charge_timer else 0.0,
-		#"dash_time_left": dash_timer.time_left if dash_timer else 0.0
-	#}
-#
+# 获取状态数据
+func get_state_data() -> Dictionary:
+	return {
+		"is_charging": is_charging,
+		"is_dashing": is_dashing,
+		"dash_direction": dash_direction,
+		"charge_time_left": charge_timer.time_left if charge_timer else 0.0,
+		"dash_time_left": dash_timer.time_left if dash_timer else 0.0
+	}
+
 ## 调试信息
 #func get_debug_info() -> String:
 	#var phase = "charging" if is_charging else ("dashing" if is_dashing else "ending")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="KaYingBei"
-run/main_scene="uid://dsekjwh6ip5pc"
+run/main_scene="uid://ddso5ahhkhihv"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,7 +21,7 @@ Global="*res://utils/global.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 GuiTransitions="*res://addons/simple-gui-transitions/singleton.gd"
 DialogHandler="*res://utils/dialog_handler.gd"
-GameEvent="*res://utils/game_event.gd"
+GameEvents="*res://utils/game_events.gd"
 
 [debug]
 
@@ -42,7 +42,15 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/audio_manager/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/simple-gui-transitions/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/simple-gui-transitions/plugin.cfg")
+
+[global_group]
+
+Can_Save=""
+
+[gui]
+
+theme/custom="uid://cgyyou5obo2l"
 
 [gui_transitions]
 
@@ -98,7 +106,7 @@ jump={
 }
 dash={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(340, 27),"global_position":Vector2(354, 100),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
 , Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":76,"key_label":0,"unicode":108,"location":0,"echo":false,"script":null)
 ]
 }
@@ -119,7 +127,7 @@ interact={
 }
 pre_build={
 "deadzone": 0.2,
-"events": [null, Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(277, 10),"global_position":Vector2(291, 83),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
+"events": [null, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":113,"location":0,"echo":false,"script":null)
 ]
 }
 3={

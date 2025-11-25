@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=4 uid="uid://c1wf20mil3wed"]
+
+[ext_resource type="Texture2D" uid="uid://c8xqfvnagqyed" path="res://assets/tiles/Tiles.png" id="1_w08sq"]
+[ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="2_yxja1"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rsq67"]
+texture = ExtResource("1_w08sq")
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, -4, 6, -6.39893, 3.2074907, -8, -8, 8, -8)
+1:0/size_in_atlas = Vector2i(1, 2)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, 8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/size_in_atlas = Vector2i(1, 2)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, 8)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/size_in_atlas = Vector2i(1, 2)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, 8)
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/size_in_atlas = Vector2i(1, 2)
+4:0/0 = 0
+4:0/0/texture_origin = Vector2i(0, 8)
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 6, 4, 4, 6, -8, 8)
+0:5/size_in_atlas = Vector2i(1, 2)
+0:5/0 = 0
+0:5/0/texture_origin = Vector2i(0, 8)
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -4, -6, -6.39893, -3.2074907, -8, 8, 8, 8)
+1:5/size_in_atlas = Vector2i(1, 2)
+1:5/0 = 0
+1:5/0/texture_origin = Vector2i(0, 8)
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/size_in_atlas = Vector2i(1, 2)
+2:5/0 = 0
+2:5/0/texture_origin = Vector2i(0, 8)
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/size_in_atlas = Vector2i(1, 2)
+3:5/0 = 0
+3:5/0/texture_origin = Vector2i(0, 8)
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/size_in_atlas = Vector2i(1, 2)
+4:5/0 = 0
+4:5/0/texture_origin = Vector2i(0, 8)
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 4, -6, 6.39893, -3.2074907, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_npwjs"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_rsq67")
+
+[node name="BaseStage" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(3.75, 3.75)
+tile_map_data = PackedByteArray("AAAAAAsAAQACAAUAAAD//wsAAQACAAUAAAD+/wsAAQACAAUAAAD9/wsAAQACAAUAAAD8/wsAAQACAAUAAAD7/wsAAQACAAUAAAD6/wsAAQACAAUAAAD5/wsAAQACAAUAAAD4/wsAAQACAAUAAAABAAsAAQACAAUAAAACAAsAAQACAAUAAAADAAsAAQACAAUAAAAEAAsAAQACAAUAAAAFAAsAAQACAAUAAAAGAAsAAQACAAUAAAAHAAsAAQACAAUAAAAIAAsAAQACAAUAAAAJAAsAAQACAAUAAAAKAAsAAQACAAUAAAALAAsAAQACAAUAAAAMAAsAAQACAAUAAAAOAAoAAQACAAUAAAAPAAoAAQACAAUAAAAQAAoAAQACAAUAAAARAAoAAQACAAUAAAAWAAoAAQACAAUAAAAXAAoAAQACAAUAAAAYAAoAAQACAAUAAAAgAAoAAQACAAUAAAAgAAkAAQACAAUAAAAgAAgAAQAAAAUAAAAhAAgAAQACAAUAAAAiAAgAAQACAAUAAAAjAAgAAQACAAUAAAAkAAgAAQACAAUAAAAlAAgAAQACAAUAAAAmAAgAAQACAAUAAAAnAAgAAQAEAAUAAAAgAAUAAQAAAAAAAAAhAAUAAQACAAUAAAAiAAUAAQACAAUAAAAjAAUAAQACAAUAAAAkAAUAAQACAAUAAAAlAAUAAQACAAUAAAAmAAUAAQACAAUAAAAnAAUAAQAEAAAAAAAnAAQAAQACAAUAAAAnAAMAAQAEAAUAAAAmAAMAAQACAAUAAAAlAAMAAQACAAUAAAAkAAMAAQACAAUAAAAjAAMAAQACAAUAAAAiAAMAAQACAAUAAAAhAAMAAQACAAUAAAAgAAMAAQAAAAAAAAAmAAAAAQACAAUAAAAlAAAAAQACAAUAAAAkAAAAAQACAAUAAAAjAAAAAQACAAUAAAAiAAAAAQACAAUAAAAhAAAAAQACAAUAAAAgAAAAAQACAAUAAAAnAAkAAQACAAUAAAAnAAoAAQACAAUAAAApAAoAAQACAAUAAAApAAkAAQACAAUAAAApAAgAAQACAAUAAAApAAcAAQACAAUAAAApAAYAAQACAAUAAAApAAUAAQACAAUAAAApAAQAAQAAAAUAAAAqAAQAAQACAAUAAAArAAQAAQACAAUAAAAsAAQAAQACAAUAAAAtAAQAAQACAAUAAAAuAAQAAQACAAUAAAAqAAEAAQAAAAAAAAArAAEAAQACAAUAAAAsAAEAAQACAAUAAAAtAAEAAQACAAUAAAAuAAEAAQACAAUAAAAvAAEAAQACAAUAAAAvAAQAAQACAAUAAAAwAAQAAQACAAUAAAAwAAEAAQACAAUAAAAmAAEAAQACAAAAAAAyAAkAAQACAAAAAAAzAAkAAQACAAAAAAA0AAkAAQACAAAAAAA1AAkAAQACAAAAAAA2AAkAAQACAAAAAAA3AAkAAQACAAAAAAA4AAkAAQACAAAAAAA5AAkAAQACAAAAAAA6AAkAAQACAAAAAAA7AAkAAQACAAAAAAA8AAkAAQACAAAAAAA9AAkAAQACAAAAAAA+AAkAAQACAAAAAAA/AAkAAQACAAAAAABAAAgAAQACAAAAAABBAAgAAQACAAAAAABCAAgAAQACAAAAAABDAAgAAQACAAAAAABEAAgAAQACAAAAAABFAAgAAQACAAAAAAA=")
+tile_set = SubResource("TileSet_npwjs")
+
+[node name="Npc" parent="." instance=ExtResource("2_yxja1")]
+position = Vector2(4020, 300)
+npc_id = "2"
+custom_scale = Vector2(1, 1)

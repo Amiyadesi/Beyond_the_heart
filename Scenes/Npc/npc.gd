@@ -2,16 +2,25 @@ extends CharacterBody2D
 class_name Npc
 
 signal npc_in_screen
+signal npc_emotion_changed(current_emotion:Emotion)
 
 const Balloon = preload("res://dialogue/balloon.tscn")
-const DissolveShader = preload("res://tres/card_dissolve.tres")
+const DissolveShader = preload("uid://chwuwneagkr2n")
+
+## 情绪
+enum Emotion{
+	CALM, ## 平静
+	DEPRESSED, ## 抑郁
+	MANIA, ## 躁狂
+	HOPE, ## 希望
+}
 
 @export var npc_id: String
 @export var dialogue_resource: DialogueResource
 @export var dialogue_start: String = "start"
 @export var sprite_frames: SpriteFrames
 @export var custom_scale: Vector2
-@export var dia_texture: Texture2D
+@export var current_emotion:Emotion
 @export var max_talk: int
 @export var is_once: bool
 
@@ -33,7 +42,7 @@ func action() -> void :
 	DialogHandler.current_npc = self
 	if get_tree().current_scene != null:
 		get_tree().current_scene.add_child(balloon)
-		balloon.start(dialogue_resource, dialogue_start, [dia_texture])
+		balloon.start(dialogue_resource, dialogue_start)
 
 
 func _process(delta: float) -> void :
@@ -49,6 +58,10 @@ func set_heading() -> void :
 			body.scale.x = custom_scale.x
 		elif direction.x < 0:
 			body.scale.x = - custom_scale.x
+
+func change_emotion(emo: Emotion) -> void:
+	current_emotion = emo
+	npc_emotion_changed.emit(emo)
 
 func on_dialogue_end(cur_id: String) -> void:
 	if cur_id == npc_id && is_once:

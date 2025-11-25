@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d31k64wcuk4sx" path="res://Scenes/Bridges/bounce_bridge.gd" id="1_c1m0n"]
 [ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="1_xxl00"]
-[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://tres/card_cooldown.tres" id="3_r5e24"]
+[ext_resource type="Material" uid="uid://dr6rghucd20i3" path="res://resources/tres/card_cooldown.tres" id="3_r5e24"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xxl00"]
 size = Vector2(60, 10)

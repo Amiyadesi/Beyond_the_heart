@@ -10,6 +10,7 @@ enum State {
 
 @export var bridge_bag:Array[PackedScene]
 @export var state_machine:StateMachine
+@export var build_time_scale:float
 @export var push_strength:float = 20
 
 @onready var sprite_2d: Sprite2D = $Body/Sprite2D
@@ -17,23 +18,21 @@ enum State {
 @onready var interact_area: Area2D = $Body/InterActArea
 
 
-var process_cout: int = 0
 var last_input_position:Vector2
 var in_build:bool:
 	set(v):
 		in_build = v
 		if v:
-			GameEvent.player_in_build.emit()
+			GameEvents.player_in_build.emit()
 		else:
-			GameEvent.player_out_build.emit()
+			GameEvents.player_out_build.emit()
 
 var can_interact:bool
-var can_pre_build: bool
+var can_pre_build: bool = true
 var current_npc:Npc
 
 func _ready() -> void:
-	wall_min_slide_angle = 0
-	floor_max_angle = 0
+	Global.player = self
 	platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
 	input_handler.interact_pressed.connect(on_interact_pressed)
 	input_handler.pre_build_pressed.connect(on_pre_build_pressed)
@@ -42,7 +41,9 @@ func _ready() -> void:
 	
 	DialogHandler.dialog_start.connect(set_paused.bind(true).unbind(1))
 	DialogHandler.dialog_end.connect(set_paused.bind(false).unbind(1))
-	Global.player = self
+	DialogHandler.dialog_start.connect(func(): can_pre_build = false)
+	DialogHandler.dialog_end.connect(func(): can_pre_build = true)
+	
 	
 	interact_area.body_entered.connect(func(_body): 
 		can_interact = true
@@ -70,8 +71,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
-	process_cout += 1
-	if process_cout % 2 == 0:
+	if Engine.get_process_frames() % 2 == 0:
 		create_canying()
 	if is_on_floor():
 		can_dash = true
@@ -113,14 +113,15 @@ func on_interact_pressed() -> void:
 		current_npc.action()
 
 func on_pre_build_pressed() -> void:
-	if in_build:
-		Engine.time_scale = 1
-		set_paused(false)
-		in_build = false
-	else:
-		Engine.time_scale = 0.03
-		set_paused(true)
-		in_build = true
+	if can_pre_build:
+		if in_build:
+			Engine.time_scale = 1
+			set_paused(false)
+			in_build = false
+		else:
+			Engine.time_scale = build_time_scale
+			set_paused(true)
+			in_build = true
 		
 
 
@@ -132,7 +133,7 @@ func set_paused(bo: bool):
 func create_canying() -> void:
 	if is_dash:
 		var c = Canying.instantiate()
-		c.global_position = global_position - Vector2(0, 70)
+		c.global_position = global_position - Vector2(0, 60)
 		var properties := [
 			"texture",
 			"hframes",
@@ -147,3 +148,11 @@ func create_canying() -> void:
 			c.scale.x *= -1  
 		
 		get_parent().add_child(c)
+
+func on_save_game(save_data:SavedData) -> void:
+	save_data.position = global_position
+	save_data.current_energy = current_energy
+
+func die() -> void:
+	GameEvents.player_died.emit()
+	

@@ -28,7 +28,6 @@ func _on_set_character(new_character:Player) -> void:
 	
 	character = new_character
 	new_character.energy_change.connect(_on_character_energy_change)
-	new_character.health_component.health_changed.connect(_on_character_health_changed)
 	new_character.input_handler.bridge_switch.connect(on_bridge_switched)
 
 	_on_character_bridge_changed(0)
@@ -36,19 +35,11 @@ func _on_set_character(new_character:Player) -> void:
 
 func reset() -> void:
 	character.energy_change.disconnect(_on_character_energy_change)
-	character.health_component.health_changed.disconnect(_on_character_health_changed)
 	character_image = null
 	
 
 
-	
-func _on_character_health_changed(cur_percent:float) -> void:
-	var tween := create_tween()
-	tween.set_parallel()
-	tween.tween_property(health_bar,"value",cur_percent,0.2)\
-	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(under_health_bar,"value",cur_percent,0.2).set_delay(0.1)\
-	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+
 
 func _on_character_energy_change(cur_percent:float) -> void:
 	energy_bar.value = cur_percent
@@ -80,9 +71,21 @@ func _on_character_bridge_changed(cur_index:int) -> void:
 	h_circular_container.selected_index = cur_index
 	
 func on_bridge_switched(index:int) -> void:
-	h_circular_container.selected_index = index
+	Global.main.current_npc.change_emotion(index as Npc.Emotion)
 
-
+func change_with_emotion(emo:Npc.Emotion) -> void:
+	for i in h_circular_container.get_children():
+		i.shake()
+	match emo:
+		Npc.Emotion.CALM:
+			h_circular_container.selected_index = 0
+		Npc.Emotion.DEPRESSED:
+			h_circular_container.selected_index = 1
+		Npc.Emotion.MANIA:
+			h_circular_container.selected_index = 2
+		Npc.Emotion.HOPE:
+			h_circular_container.selected_index = 3
+			
 	
 func _on_character_bridge_use_failed() -> void:
 	var selected_container = h_circular_container.get_selected_child()

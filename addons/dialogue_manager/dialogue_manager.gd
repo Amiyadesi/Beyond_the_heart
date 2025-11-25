@@ -89,6 +89,7 @@ func get_next_dialogue_line(resource: DialogueResource, key: String = "", extra_
 	var line = await _get_next_dialogue_line(resource, key, extra_game_states, mutation_behaviour)
 	if line == null:
 		# End the conversation
+		DialogHandler.dialog_end.emit(DialogHandler.current_npc.npc_id)
 		dialogue_ended.emit(resource)
 	return line
 

@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkig6wtuhkv4l"]
+
+[ext_resource type="Script" uid="uid://d3ow2bsetbhk0" path="res://Scenes/Main/divider_line.gd" id="1_n44fh"]
+[ext_resource type="Texture2D" uid="uid://odx6qwkowlhx" path="res://assets/04.png" id="1_t4lmw"]
+[ext_resource type="Material" uid="uid://chwuwneagkr2n" path="res://resources/tres/card_dissolve.tres" id="1_y3lk4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n44fh"]
+atlas = ExtResource("1_t4lmw")
+region = Rect2(3, 67, 42, 11)
+
+[node name="DividerLine" type="ColorRect"]
+material = ExtResource("1_y3lk4")
+offset_left = 630.0
+offset_right = 650.0
+offset_bottom = 720.0
+color = Color(0.13561687, 0.13561687, 0.13561687, 1)
+script = ExtResource("1_n44fh")
+
+[node name="Direct" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -36.0
+offset_top = 358.0
+offset_right = 52.0
+offset_bottom = 382.0
+pivot_offset = Vector2(44, 12)
+texture = SubResource("AtlasTexture_n44fh")

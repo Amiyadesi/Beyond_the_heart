@@ -14,6 +14,9 @@ func _ready() -> void:
 func get_select_bridge() -> BaseBridge:
 	return player_container.h_circular_container.get_selected_child().current_bridge
 
+func change_with_emotion(emo: Npc.Emotion) -> void:
+	player_container.change_with_emotion(emo)
+
 
 
 

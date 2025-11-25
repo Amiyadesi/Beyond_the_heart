@@ -1,0 +1,321 @@
+[gd_scene load_steps=19 format=3 uid="uid://dsekjwh6ip5pc"]
+
+[ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/Main/main.gd" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://bb87458onlh5t" path="res://Scenes/Main/stage_manager.gd" id="2_b3802"]
+[ext_resource type="PackedScene" uid="uid://dkig6wtuhkv4l" path="res://Scenes/Main/divider_line.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://ey4w23h8n0qk" path="res://Scenes/Main/sub_viewport.gd" id="7_hptm8"]
+[ext_resource type="Script" uid="uid://cxg45a8cavanl" path="res://Scenes/Main/npc_camera.gd" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://t447cl6igoq" path="res://Scenes/Main/viewport_texture.gd" id="9_hptm8"]
+[ext_resource type="Script" uid="uid://cnntl68qsan3g" path="res://Scenes/Main/line_manager.gd" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://x2qfafdigxee" path="res://conpoments/animate_line.gd" id="12_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://c38fogv6l5nt6" path="res://icon.svg" id="12_wsu2k"]
+[ext_resource type="PackedScene" uid="uid://ckub1o5e2viuh" path="res://Scenes/UI/ui.tscn" id="13_fdnlq"]
+[ext_resource type="Script" uid="uid://drfrgix0ue2oh" path="res://Scenes/Main/black_rect.gd" id="13_koken"]
+[ext_resource type="Script" uid="uid://c0t73qhci726b" path="res://Scenes/Main/fake_texture.gd" id="14_jkdf5"]
+[ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Bridges/dash_generate.tscn" id="16_k12tt"]
+[ext_resource type="PackedScene" uid="uid://cmtlg5510rlxw" path="res://Scenes/Character/Enemy/enemy.tscn" id="17_h1bgf"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_344ge"]
+viewport_path = NodePath("SubLayer/SubViewportContainer/SubViewport")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k12tt"]
+size = Vector2(60, 60)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wliom"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_jjvhh")
+
+[node name="StageManager" type="Node2D" parent="."]
+script = ExtResource("2_b3802")
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Player" parent="Entities" instance=ExtResource("1_jjgbg")]
+position = Vector2(0, 660)
+
+[node name="Camera2D" type="Camera2D" parent="Entities/Player"]
+offset = Vector2(320, 0)
+limit_bottom = 720
+
+[node name="Character" parent="Entities" node_paths=PackedStringArray("player") instance=ExtResource("17_h1bgf")]
+position = Vector2(0, 660)
+player = NodePath("../Player")
+delay_seconds = 3.0
+
+[node name="UI" parent="." instance=ExtResource("13_fdnlq")]
+
+[node name="SubLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="SubLayer"]
+offset_left = 1468.0
+offset_top = 1390.0
+offset_right = 2108.0
+offset_bottom = 2110.0
+
+[node name="SubViewport" type="SubViewport" parent="SubLayer/SubViewportContainer"]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(630, 720)
+render_target_update_mode = 4
+script = ExtResource("7_hptm8")
+
+[node name="Camera2D" type="Camera2D" parent="SubLayer/SubViewportContainer/SubViewport"]
+position = Vector2(1696, 426)
+limit_bottom = 720
+script = ExtResource("8_ynf5e")
+
+[node name="TextureRect" type="TextureRect" parent="SubLayer"]
+offset_left = 650.0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = SubResource("ViewportTexture_344ge")
+script = ExtResource("9_hptm8")
+
+[node name="DividerLine" parent="SubLayer" instance=ExtResource("2_bo1nx")]
+
+[node name="TransitionParent" type="Control" parent="SubLayer"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="BlackRect" type="ColorRect" parent="SubLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+script = ExtResource("13_koken")
+
+[node name="LineManager" type="Node2D" parent="."]
+script = ExtResource("11_6iyac")
+
+[node name="Line2D" type="Line2D" parent="LineManager"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+script = ExtResource("12_fdnlq")
+
+[node name="FackBridge" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(60, 10)
+offset_left = -780.0
+offset_top = -420.0
+offset_right = -720.0
+offset_bottom = -410.0
+texture = ExtResource("12_wsu2k")
+expand_mode = 1
+script = ExtResource("14_jkdf5")
+
+[node name="DashGenerate" parent="." instance=ExtResource("16_k12tt")]
+visible = true
+position = Vector2(450, 150)
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D2"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D3"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D22" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D22"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D23" type="StaticBody2D" parent="Node2D"]
+position = Vector2(900, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D23"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D24" type="StaticBody2D" parent="Node2D"]
+position = Vector2(960, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D24"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Node2D"]
+position = Vector2(900, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D4"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D10" type="StaticBody2D" parent="Node2D"]
+position = Vector2(420, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D10"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D11" type="StaticBody2D" parent="Node2D"]
+position = Vector2(360, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D11"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D12" type="StaticBody2D" parent="Node2D"]
+position = Vector2(300, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D12"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D13" type="StaticBody2D" parent="Node2D"]
+position = Vector2(240, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D13"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D14" type="StaticBody2D" parent="Node2D"]
+position = Vector2(180, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D14"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D15" type="StaticBody2D" parent="Node2D"]
+position = Vector2(120, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D15"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D16" type="StaticBody2D" parent="Node2D"]
+position = Vector2(60, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D16"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D17" type="StaticBody2D" parent="Node2D"]
+position = Vector2(0, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D17"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D18" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D18"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D19" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D19"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D20" type="StaticBody2D" parent="Node2D"]
+position = Vector2(540, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D20"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D21" type="StaticBody2D" parent="Node2D"]
+position = Vector2(600, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D21"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D5"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D6"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D7"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D8"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="StaticBody2D9" type="StaticBody2D" parent="Node2D"]
+position = Vector2(480, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D9"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_k12tt")
+
+[node name="Node2D2" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D2"]
+position = Vector2(1177, 759)
+texture = ExtResource("12_wsu2k")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D2"]
+position = Vector2(960, 720)
+texture = ExtResource("12_wsu2k")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D2"]
+position = Vector2(720, 720)
+texture = ExtResource("12_wsu2k")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D2"]
+position = Vector2(1120, 480)
+texture = ExtResource("12_wsu2k")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D2"]
+position = Vector2(1360, 720)
+texture = ExtResource("12_wsu2k")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Node2D2"]
+position = Vector2(800, 320)
+texture = ExtResource("12_wsu2k")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Node2D2"]
+position = Vector2(1360, 240)
+texture = ExtResource("12_wsu2k")
+
+[node name="KillZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(0, 720)
+shape = SubResource("WorldBoundaryShape2D_wliom")
+
+[connection signal="hidden" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
+[connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]
+[connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/TextureRect" method="_on_divider_line_position_change"]

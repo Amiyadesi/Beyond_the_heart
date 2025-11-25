@@ -6,6 +6,11 @@ const DIALOGUE_PITCHES = {
 	博士 = 0.8,
 }
 
+const DIALOGUE_TEXTURE = {
+	我 = preload("res://addons/dialogue_manager/assets/icon.svg"),
+	博士 = preload("res://addons/dialogue_manager/assets/banner.png")
+}
+
 
 @export var response_template: Node
 @export var file_suffix: String = ""
@@ -48,7 +53,7 @@ var dialogue_line: DialogueLine:
 		if dialogue_line.character.is_empty():
 			character_portrait.texture = null
 		else:
-			character_portrait.texture = temporary_game_states[0]
+			character_portrait.texture = DIALOGUE_TEXTURE.get(dialogue_line.character, null)
 
 		dialogue_label.modulate.a = 0
 		dialogue_label.custom_minimum_size.x = dialogue_label.get_parent().size.x - 1
@@ -115,7 +120,9 @@ func start(dialogue_resource: DialogueResource, title: String, extra_game_states
 
 func next(next_id: String) -> void :
 	self.dialogue_line = await resource.get_next_dialogue_line(next_id, temporary_game_states)
-	#if dialogue_line.character
+	var texture :Texture2D= DIALOGUE_TEXTURE.get(dialogue_line.character, null)
+	if texture != null:
+		character_portrait.texture = texture
 
 
 

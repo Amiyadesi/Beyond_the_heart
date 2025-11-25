@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://2yvm3w1ut61" path="res://assets/Sprite-0003-Sheet.png" id="2_k08ey"]
 [ext_resource type="PackedScene" uid="uid://dfcde46dgan04" path="res://Scenes/UI/bridge_container.tscn" id="2_nawsw"]
 [ext_resource type="Script" uid="uid://kwumifryx81h" path="res://Scenes/UI/carousel_container/h_circular_container.gd" id="3_t367p"]
-[ext_resource type="Theme" uid="uid://brailn0urxk8h" path="res://tres/character_container.tres" id="4_6gv0b"]
+[ext_resource type="Theme" uid="uid://brailn0urxk8h" path="res://resources/tres/character_container.tres" id="4_6gv0b"]
 [ext_resource type="Texture2D" uid="uid://odx6qwkowlhx" path="res://assets/04.png" id="5_c2qhq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t367p"]

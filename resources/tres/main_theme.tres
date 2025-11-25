@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://cgyyou5obo2l"]
+
+[resource]
+ThanksLable/base_type = &"Label"
+ThanksLable/colors/font_outline_color = Color(1, 1, 0, 1)
+ThanksLable/colors/font_shadow_color = Color(0.0627451, 0.0627451, 0.0627451, 0.68235296)
+ThanksLable/constants/outline_size = 2
+ThanksLable/constants/shadow_offset_x = 5
+ThanksLable/constants/shadow_offset_y = 5
+ThanksLable/constants/shadow_outline_size = 2
+ThanksLable/font_sizes/font_size = 40
