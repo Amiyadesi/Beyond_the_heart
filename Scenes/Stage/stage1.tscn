@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=4 uid="uid://c1wf20mil3wed"]
+[gd_scene load_steps=6 format=4 uid="uid://c1wf20mil3wed"]
 
 [ext_resource type="Texture2D" uid="uid://c8xqfvnagqyed" path="res://assets/tiles/Tiles.png" id="1_w08sq"]
+[ext_resource type="Script" uid="uid://ovxwmwxt47bj" path="res://Scenes/Stage/stage_1.gd" id="1_yxja1"]
 [ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="2_yxja1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rsq67"]
@@ -51,6 +52,7 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_rsq67")
 
 [node name="BaseStage" type="Node2D"]
+script = ExtResource("1_yxja1")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 scale = Vector2(3.75, 3.75)
@@ -58,6 +60,9 @@ tile_map_data = PackedByteArray("AAAAAAsAAQACAAUAAAD//wsAAQACAAUAAAD+/wsAAQACAAU
 tile_set = SubResource("TileSet_npwjs")
 
 [node name="Npc" parent="." instance=ExtResource("2_yxja1")]
-position = Vector2(4020, 300)
+position = Vector2(4026, 423)
 npc_id = "2"
 custom_scale = Vector2(1, 1)
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(0, 660)

@@ -11,7 +11,6 @@ func _ready() -> void:
 	var shape = RectangleShape2D.new()
 	shape.size = BRIDGE_SIZE
 	collision_shape_2d.shape = shape
-	collision_shape_2d.position = BRIDGE_SIZE/2
 
 
 func on_time_out() -> void:

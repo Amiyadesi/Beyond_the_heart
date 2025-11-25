@@ -1,21 +1,32 @@
-[gd_scene load_steps=4 format=3 uid="uid://crb1kffot5bhh"]
+[gd_scene load_steps=5 format=3 uid="uid://crb1kffot5bhh"]
 
 [ext_resource type="Script" uid="uid://cjywelx2vvj5m" path="res://Scenes/Bridges/fly_bridge.gd" id="1_rk85q"]
 [ext_resource type="Texture2D" uid="uid://du5u0fvwab3no" path="res://assets/transition_pattern/6.png" id="1_yhcjh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rk85q"]
-size = Vector2(80, 10)
+size = Vector2(60, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1wbi"]
+size = Vector2(60, 10)
 
 [node name="StaticBody2D" type="StaticBody2D"]
 script = ExtResource("1_rk85q")
 texture = ExtResource("1_yhcjh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(40, 5)
-shape = SubResource("RectangleShape2D_rk85q")
-
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(40, 5)
+position = Vector2(0, 25)
 texture = ExtResource("1_yhcjh")
 region_enabled = true
-region_rect = Rect2(0, 0, 80, 10)
+region_rect = Rect2(0, 0, 60, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_rk85q")
+
+[node name="ColliderArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColliderArea"]
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_v1wbi")

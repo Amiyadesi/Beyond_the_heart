@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://br43ptpui8ikh"]
+[gd_scene load_steps=57 format=3 uid="uid://br43ptpui8ikh"]
 
 [ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
 [ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://xyuo71ffcdx5" path="res://conpoments/hurtbox_component.tscn" id="5_isq0l"]
 [ext_resource type="PackedScene" uid="uid://crb1kffot5bhh" path="res://Scenes/Bridges/fly_bridge.tscn" id="5_lyrwg"]
 [ext_resource type="Script" uid="uid://uwejqu23s34n" path="res://state/state_machine.gd" id="8_b5mud"]
-[ext_resource type="PackedScene" uid="uid://oi20uf5uaitw" path="res://conpoments/bounce_conpment.tscn" id="8_g3bbl"]
 [ext_resource type="Texture2D" uid="uid://3y3n3s3pmwvj" path="res://assets/player/主角待机/zhujue_daiji1.png" id="9_5mjde"]
 [ext_resource type="Texture2D" uid="uid://7skexbx43olb" path="res://assets/player/主角待机/zhujue_daiji2.png" id="14_wa18m"]
 [ext_resource type="Texture2D" uid="uid://ctfigdq62dmwd" path="res://assets/player/主角待机/zhujue_daiji3.png" id="15_ldi5u"]
@@ -48,9 +47,6 @@ size = Vector2(10, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhwix"]
 radius = 37.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o3ha"]
-size = Vector2(41, 16.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_40nu8"]
 radius = 20.0
@@ -325,13 +321,6 @@ collision_mask = 4
 position = Vector2(71, 7)
 shape = SubResource("CircleShape2D_bhwix")
 debug_color = Color(0.76871234, 0.44037437, 0.2027891, 0.41960785)
-
-[node name="BounceConpment" parent="Body" instance=ExtResource("8_g3bbl")]
-position = Vector2(-1, 6)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BounceConpment"]
-position = Vector2(-0.5, 63)
-shape = SubResource("RectangleShape2D_2o3ha")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, -57)

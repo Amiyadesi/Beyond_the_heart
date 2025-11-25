@@ -4,30 +4,30 @@
 [ext_resource type="Texture2D" uid="uid://bf5y0bhycjt4g" path="res://assets/transition_pattern/1.png" id="2_2jnnc"]
 [ext_resource type="Texture2D" uid="uid://c3wvqftdcbr1r" path="res://assets/transition_pattern/7.png" id="2_bm4ti"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jnnc"]
-size = Vector2(80, 10)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm4ti"]
+size = Vector2(60, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jnnc"]
 size = Vector2(60, 10)
 
 [node name="Bridge" type="StaticBody2D"]
 script = ExtResource("1_ylio4")
 texture = ExtResource("2_2jnnc")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(40, 5)
-shape = SubResource("RectangleShape2D_2jnnc")
-
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(40, 5)
+position = Vector2(0, 25)
 texture = ExtResource("2_bm4ti")
 region_enabled = true
-region_rect = Rect2(0, 0, 80, 10)
+region_rect = Rect2(0, 0, 60, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_bm4ti")
 
 [node name="ColliderArea" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ColliderArea"]
-position = Vector2(30, 5)
-shape = SubResource("RectangleShape2D_bm4ti")
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_2jnnc")

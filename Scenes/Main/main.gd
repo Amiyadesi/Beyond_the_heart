@@ -1,7 +1,7 @@
 extends Node2D
 class_name Main
 
-const BRIDGE_SIZE :int= 60
+const BRIDGE_SIZE :Vector2= Vector2(60,60)
 
 @onready var camera_2d: Camera2D = $Entities/Player/Camera2D
 @onready var divider_line: DividerLine = $SubLayer/DividerLine
@@ -55,8 +55,38 @@ func _process(delta: float) -> void:
 		subviewport_texture.visible = false
 	if start_build:
 		mouse_cell_pos = Vector2i(get_global_mouse_position()/BRIDGE_SIZE)
-		fack_bridge.global_position = mouse_cell_pos*BRIDGE_SIZE+Vector2(0,50)
+		var base_pos = mouse_cell_pos*BRIDGE_SIZE.x
+		fack_bridge.global_position = base_pos
 		fack_bridge.texture = ui.get_select_bridge().get_texture()
+		
+		# 计算鼠标在格子内的相对位置，决定旋转角度
+		var cell_center = base_pos + BRIDGE_SIZE / 2.0
+		var diff = get_global_mouse_position() - cell_center
+		var angle = 0.0
+		if abs(diff.x) > abs(diff.y):
+			# 横向主导
+			if diff.x < 0: # 左
+				angle = 90.0
+			else: # 右
+				angle = 270.0
+		else:
+			# 纵向主导
+			if diff.y < 0: # 上
+				angle = 180.0
+			else: # 下
+				angle = 0.0
+		
+		fack_bridge.pivot_offset = Vector2.ZERO
+		fack_bridge.rotation_degrees = angle
+		
+		var offset = Vector2.ZERO
+		if angle == 90.0:
+			offset = Vector2(BRIDGE_SIZE.x, 0)
+		elif angle == 180.0:
+			offset = BRIDGE_SIZE
+		elif angle == 270.0:
+			offset = Vector2(0, BRIDGE_SIZE.y)
+		fack_bridge.global_position = base_pos + offset
 		
 
 func _input(event: InputEvent) -> void:
@@ -69,8 +99,18 @@ func _input(event: InputEvent) -> void:
 			if Global.player.current_energy > 0:
 				Global.player.current_energy -= 1
 				var bridge = ui.get_select_bridge().duplicate(DUPLICATE_SCRIPTS)
-				bridge.global_position = fack_bridge.global_position
+				bridge.global_position = fack_bridge.global_position + BRIDGE_SIZE/2
+				var offset = Vector2.ZERO
+				if fack_bridge.rotation_degrees == 90.0:
+					offset = Vector2(BRIDGE_SIZE.x, 0)
+				elif fack_bridge.rotation_degrees == 180.0:
+					offset = BRIDGE_SIZE
+				elif fack_bridge.rotation_degrees == 270.0:
+					offset = Vector2(0, BRIDGE_SIZE.y)
+				bridge.global_position -= offset
+				bridge.rotation_degrees = fack_bridge.rotation_degrees
 				add_child(bridge)
+				Global.player.on_pre_build_pressed()
 
 func divider_half() -> void:
 	divider_line.change_position()

@@ -43,7 +43,7 @@ func _ready() -> void:
 	DialogHandler.dialog_end.connect(set_paused.bind(false).unbind(1))
 	DialogHandler.dialog_start.connect(func(): can_pre_build = false)
 	DialogHandler.dialog_end.connect(func(): can_pre_build = true)
-	
+	GameEvents.stage_enter.connect(func(): can_pre_build)
 	
 	interact_area.body_entered.connect(func(_body): 
 		can_interact = true
@@ -154,5 +154,10 @@ func on_save_game(save_data:SavedData) -> void:
 	save_data.current_energy = current_energy
 
 func die() -> void:
+	if in_build:
+		on_pre_build_pressed()
+	can_pre_build = false
 	GameEvents.player_died.emit()
+	
+	
 	

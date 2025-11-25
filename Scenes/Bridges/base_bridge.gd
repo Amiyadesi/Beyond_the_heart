@@ -4,6 +4,7 @@ class_name BaseBridge
 const BRIDGE_SIZE := Vector2(60,10)
 
 const DissolveShader = preload("uid://chwuwneagkr2n")
+@onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collider_area: Area2D = $ColliderArea
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @export var texture:Texture2D
@@ -13,7 +14,6 @@ func _ready() -> void:
 	var shape = RectangleShape2D.new()
 	shape.size = BRIDGE_SIZE
 	collision_shape_2d.shape = shape
-	collision_shape_2d.position = BRIDGE_SIZE/2
 	collider_area.body_entered.connect(on_body_entered)
 
 func get_texture() -> Texture2D:
