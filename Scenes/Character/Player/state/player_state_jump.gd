@@ -9,6 +9,7 @@ func enter(_data: Dictionary = {}) -> void:
 	# 获取输入处理器
 	input_handler = character.get_node("InputHandler") as InputHandler
 	if input_handler:
+		input_handler.jump_pressed.connect(_on_jump_pressed)
 		input_handler.movement_input.connect(_on_movement_input)
 		input_handler.dash_pressed.connect(_on_dash_pressed)
 	
@@ -22,6 +23,8 @@ func exit() -> void:
 			input_handler.movement_input.disconnect(_on_movement_input)
 		if input_handler.dash_pressed.is_connected(_on_dash_pressed):
 			input_handler.dash_pressed.disconnect(_on_dash_pressed)
+		if input_handler.jump_pressed.is_connected(_on_jump_pressed):
+			input_handler.jump_pressed.disconnect(_on_jump_pressed)
 
 func update(_delta: float) -> void:
 	_check_fall_transition()
@@ -43,9 +46,17 @@ func _on_movement_input(direction: Vector2) -> void:
 		character.acceleation * get_physics_process_delta_time() * 0.7
 	)
 
+# 跳跃输入
+func _on_jump_pressed() -> void:
+	if _can_jump():
+		character.velocity.y = -character.jump_speed
+		input_handler.consume_buffered_input("jump")
+		character.can_jump = false
+
 # 处理冲刺输入
 func _on_dash_pressed() -> void:
 	if character.can_dash:
+		input_handler.consume_buffered_input("dash")
 		change_state("dash")
 
 # 检查是否应该转换到下落状态
@@ -59,6 +70,9 @@ func get_state_data() -> Dictionary:
 		"velocity": character.velocity,
 		"is_ascending": character.velocity.y < 0
 	}
+
+func _can_jump() -> bool:
+	return character.can_jump && input_handler.has_buffered_input("jump")
 
 ## 调试信息
 #func get_debug_info() -> String:

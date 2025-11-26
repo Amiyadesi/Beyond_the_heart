@@ -1,7 +1,13 @@
 extends Node
 
+
+
 var player:Player
 var main:Main
 
 var current_stage_name:String = ""
-var current_setting
+var current_setting:Dictionary = {
+			"BGM": 0.5, 
+			"SFX": 0.5, 
+			"SIZE": Vector2(1280,720), 
+		}

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddjqg01a5awfu"]
+
+[ext_resource type="Script" uid="uid://dpq5emr1q3vu1" path="res://Scenes/Stage/stage_organ/button.gd" id="1_71kgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epxkb"]
+size = Vector2(60, 10)
+
+[node name="Button" type="Area2D"]
+collision_layer = 0
+collision_mask = 18
+script = ExtResource("1_71kgr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 55)
+shape = SubResource("RectangleShape2D_epxkb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(30, 50)

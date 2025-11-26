@@ -1,11 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=9 format=3 uid="uid://ddso5ahhkhihv"]
 
-[ext_resource type="Script" uid="uid://cepby2cqmqkv0" path="res://Scenes/Menu/main_menu.gd" id="1_o0rrd"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
 [ext_resource type="PackedScene" uid="uid://ebnppf2p4kgg" path="res://Scenes/UI/TransitionScene.tscn" id="2_fssr0"]
+[ext_resource type="Script" uid="uid://cepby2cqmqkv0" path="res://Scenes/Menu/menu.gd" id="2_pn3xf"]
 [ext_resource type="Script" uid="uid://bimelmc1ce1b2" path="res://addons/simple-gui-transitions/transition.gd" id="3_ab7fb"]
 [ext_resource type="Shader" uid="uid://c7qlna4obsec" path="res://resources/shader/noise_bg.gdshader" id="5_ab7fb"]
 [ext_resource type="Script" uid="uid://b8k6uso07vsop" path="res://Scenes/Menu/thanks.gd" id="5_gpijq"]
+[ext_resource type="PackedScene" uid="uid://dyewngv8fjxvk" path="res://Scenes/UI/setting_conpoment.tscn" id="5_pn3xf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gpijq"]
 shader = ExtResource("5_ab7fb")
@@ -33,7 +34,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_o0rrd")
+script = ExtResource("2_pn3xf")
 main_scene = "res://Scenes/Main/main.tscn"
 transition_packed = ExtResource("2_fssr0")
 
@@ -59,41 +60,55 @@ text = "心之彼方"
 [node name="StartButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 559.0
-offset_top = 202.0
-offset_right = 631.0
-offset_bottom = 233.0
+offset_left = 545.0
+offset_top = 156.0
+offset_right = 617.0
+offset_bottom = 187.0
 scale = Vector2(2.4399977, 2.4399977)
 
 [node name="ContinueButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 559.0
-offset_top = 310.0
-offset_right = 631.0
-offset_bottom = 341.0
+offset_left = 545.0
+offset_top = 264.0
+offset_right = 617.0
+offset_bottom = 295.0
 scale = Vector2(2.4399977, 2.4399977)
 text = "继续游戏"
 
 [node name="QuitButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 559.0
-offset_top = 416.0
-offset_right = 631.0
-offset_bottom = 447.0
+offset_left = 545.0
+offset_top = 485.0
+offset_right = 617.0
+offset_bottom = 516.0
 scale = Vector2(2.4399977, 2.4399977)
 text = "退出游戏"
+
+[node name="SettingButton" parent="Menu" instance=ExtResource("2_47vwc")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 545.0
+offset_top = 370.0
+offset_right = 617.0
+offset_bottom = 401.0
+scale = Vector2(2.4399977, 2.4399977)
+text = "设置游戏"
 
 [node name="ThanksButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 560.00006
-offset_top = 531.0
-offset_right = 632.00006
-offset_bottom = 562.0
+offset_left = 546.00006
+offset_top = 589.00006
+offset_right = 618.00006
+offset_bottom = 620.00006
 scale = Vector2(2.4399977, 2.4399977)
 text = "致谢名单"
+
+[node name="SettingConpoment" parent="Menu" instance=ExtResource("5_pn3xf")]
+visible = false
+layout_mode = 1
 
 [node name="Thanks" type="Control" parent="."]
 visible = false

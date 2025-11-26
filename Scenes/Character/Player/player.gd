@@ -39,11 +39,9 @@ func _ready() -> void:
 	
 	
 	
-	DialogHandler.dialog_start.connect(set_paused.bind(true).unbind(1))
-	DialogHandler.dialog_end.connect(set_paused.bind(false).unbind(1))
-	DialogHandler.dialog_start.connect(func(): can_pre_build = false)
-	DialogHandler.dialog_end.connect(func(): can_pre_build = true)
-	GameEvents.stage_enter.connect(func(): can_pre_build)
+	DialogHandler.dialogue_start.connect(on_dialogue_start)
+	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
+	GameEvents.stage_entered.connect(on_stage_entered)
 	
 	interact_area.body_entered.connect(func(_body): 
 		can_interact = true
@@ -73,8 +71,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if Engine.get_process_frames() % 2 == 0:
 		create_canying()
-	if is_on_floor():
-		can_dash = true
+	
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -88,21 +85,22 @@ func push_blocks():
 		var collider_node = collision.get_collider()
 		
 		if collider_node.is_in_group("pushable"):
-			collider_node.apply_central_force(heading* push_strength * (velocity.length()/speed))
+			collider_node.apply_central_force(heading * push_strength * (velocity.length()/speed))
 			
 
 
-func set_attack(bo: bool):
-	input_handler.set_ability("attack",bo)
+
 
 func set_dash(bo: bool):
-	can_dash = bo
+	super.set_dash(bo)
 	input_handler.set_ability("dash",bo)
 
 func set_move(bo: bool):
+	super.set_move(bo)
 	input_handler.set_ability("move",bo)
 
 func set_jump(bo: bool):
+	super.set_jump(bo)
 	input_handler.set_ability("jump",bo)
 
 func set_recover(bo: bool):
@@ -130,6 +128,9 @@ func set_paused(bo: bool):
 	can_interact = false
 	$AnimationPlayer.process_mode = Node.PROCESS_MODE_DISABLED if bo else Node.PROCESS_MODE_INHERIT
 
+func change_dash(direction: Vector2) -> void:
+	state_machine.change_state("dash", {"dash_direction": direction})
+
 func create_canying() -> void:
 	if is_dash:
 		var c = Canying.instantiate()
@@ -149,15 +150,38 @@ func create_canying() -> void:
 		
 		get_parent().add_child(c)
 
-func on_save_game(save_data:SavedData) -> void:
+func on_save_game(save_datas:Array[SavedData]) -> void:
+	var save_data = SavedData.new()
 	save_data.position = global_position
 	save_data.current_energy = current_energy
+	save_data.max_energy = max_energy
+	save_datas.append(save_data)
+
+func on_load_game(save_data:SavedData) -> void:
+	global_position = save_data.position
+	current_energy = save_data.current_energy
+	max_energy = save_data.max_energy
+	
 
 func die() -> void:
 	if in_build:
 		on_pre_build_pressed()
 	can_pre_build = false
 	GameEvents.player_died.emit()
-	
-	
-	
+
+func on_stage_entered() -> void:
+	current_energy = max_energy
+	can_pre_build = true
+
+func freeze() -> void:
+	velocity = Vector2.ZERO
+	set_paused(true)
+
+func on_dialogue_start(_id:String, bo: bool) -> void:
+	if bo:
+		freeze()
+
+
+func on_dialogue_end() -> void:
+	if is_pause:
+		set_paused(false)

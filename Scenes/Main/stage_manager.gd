@@ -69,7 +69,7 @@ func change_stage(stage_name: String) -> void :
 	
 	DialogHandler.current_stage = current_stage
 	add_child(current_stage)
-	GameEvents.stage_enter.emit()
+	GameEvents.stage_entered.emit()
 
 
 	Global.current_stage_name = stage_name
@@ -94,6 +94,6 @@ func next_stage() -> void :
 	else:
 		printerr("Stage not Found", _next_stage)
 
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("3"):
-		#next_stage()
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("relode"):
+		relode_current_stage()

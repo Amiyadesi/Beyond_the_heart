@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyhb2p087x10c"]
+
+[ext_resource type="Script" uid="uid://bitujn075lxi5" path="res://Scenes/Bridges/door.gd" id="1_2nrjp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7spqv"]
+size = Vector2(10, 60)
+
+[node name="Door" type="StaticBody2D"]
+script = ExtResource("1_2nrjp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(55, 30)
+shape = SubResource("RectangleShape2D_7spqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

@@ -1,0 +1,189 @@
+[gd_scene load_steps=7 format=3 uid="uid://dyewngv8fjxvk"]
+
+[ext_resource type="Script" uid="uid://bmbw5iom6jnln" path="res://Scenes/UI/setting_conpoment.gd" id="1_yw523"]
+[ext_resource type="Shader" uid="uid://cq47flgpwnp23" path="res://resources/shader/container.gdshader" id="2_d4j1j"]
+[ext_resource type="Theme" uid="uid://8u7g4ayxit8k" path="res://resources/tres/theme.tres" id="3_d4j1j"]
+[ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="4_2efm4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2efm4"]
+shader = ExtResource("2_d4j1j")
+shader_parameter/speed = 0.145
+shader_parameter/pixelation = 8.0
+shader_parameter/zoom = 3.0
+shader_parameter/gradient_pixelation = 0.0010000000475
+shader_parameter/background_threshold = 0.0
+shader_parameter/color_low_threshold = 0.0
+shader_parameter/color_mid_threshold = 1.0
+shader_parameter/color_low = Color(0.00063600874, 0.0795361, 0.10777617, 1)
+shader_parameter/color_mid = Color(0.6178694, 1, 0.96586186, 1)
+shader_parameter/color_high = Color(0, 0, 0, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_d4j1j"]
+
+[node name="SettingConpoment" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yw523")
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 256
+theme_override_constants/margin_top = 144
+theme_override_constants/margin_right = 256
+theme_override_constants/margin_bottom = 144
+
+[node name="Panel" type="Panel" parent="MarginContainer2"]
+material = SubResource("ShaderMaterial_2efm4")
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 72
+
+[node name="Control" type="Control" parent="MarginContainer2/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/MarginContainer/Control"]
+modulate = Color(0.28544995, 0.5046141, 0.5089514, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -512.0
+offset_top = -72.0
+offset_right = 512.0
+offset_bottom = -17.0
+grow_horizontal = 2
+theme_type_variation = &"ThanksLable"
+theme_override_font_sizes/font_size = 80
+text = "设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Control4" type="Control" parent="MarginContainer2/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25.63)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+text = "音乐"
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("3_d4j1j")
+max_value = 1.0
+step = 0.001
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+text = "音效"
+
+[node name="SFXSlider" type="HSlider" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("3_d4j1j")
+max_value = 1.0
+step = 0.001
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+text = "分辨率"
+
+[node name="720P" type="Button" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_d4j1j")
+theme_type_variation = &"FlatButton"
+theme_override_font_sizes/font_size = 46
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_d4j1j")
+text = "720P"
+
+[node name="1080P" type="Button" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_d4j1j")
+theme_type_variation = &"FlatButton"
+theme_override_font_sizes/font_size = 46
+toggle_mode = true
+button_group = SubResource("ButtonGroup_d4j1j")
+text = "1080P"
+
+[node name="FullScreen" type="Button" parent="MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_d4j1j")
+theme_type_variation = &"FlatButton"
+theme_override_font_sizes/font_size = 46
+toggle_mode = true
+button_group = SubResource("ButtonGroup_d4j1j")
+text = "FullScreen"
+
+[node name="Control3" type="Control" parent="MarginContainer2/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="MarginContainer2/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Return" parent="MarginContainer2/MarginContainer/Control2" instance=ExtResource("4_2efm4")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -39.5
+offset_right = -32.0
+offset_bottom = -8.5
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2.868, 2.868)
+text = "返回菜单"

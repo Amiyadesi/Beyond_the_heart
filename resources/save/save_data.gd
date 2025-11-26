@@ -3,3 +3,4 @@ extends Resource
 
 @export var position: Vector2
 @export var current_energy: float
+@export var max_energy: float

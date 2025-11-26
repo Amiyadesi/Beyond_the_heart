@@ -22,6 +22,7 @@ DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 GuiTransitions="*res://addons/simple-gui-transitions/singleton.gd"
 DialogHandler="*res://utils/dialog_handler.gd"
 GameEvents="*res://utils/game_events.gd"
+SaveManager="*res://utils/save_manager.gd"
 
 [debug]
 
@@ -37,8 +38,7 @@ runtime/state_autoload_shortcuts=["DialogHandler"]
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/always_on_top=true
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/mode="viewport"
 
 [editor_plugins]
 
@@ -145,6 +145,16 @@ build={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(253, 38),"global_position":Vector2(267, 111),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
 ]
 }
+relode={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
+]
+}
+set={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [internationalization]
 
@@ -155,8 +165,8 @@ locale/translations_pot_files=PackedStringArray("res://dialogue/stage0.dialogue"
 2d_physics/layer_1="world"
 2d_physics/layer_2="player"
 2d_physics/layer_3="npc"
-2d_physics/layer_4="bounce"
-2d_physics/layer_5="ball"
+2d_physics/layer_4="bridge"
+2d_physics/layer_5="brick"
 
 [rendering]
 

@@ -18,7 +18,10 @@ func enter(_data: Dictionary = {}) -> void:
 	# 消耗能量
 	#character.current_energy -= character.dash_cost
 	character.velocity = Vector2.ZERO
-	character.low_gravity = true
+	if _data.is_empty():
+		character.low_gravity = true
+	else:
+		character.no_gravity = true
 	character.can_dash = false
 	# 创建计时器
 	_setup_timers()
@@ -26,21 +29,27 @@ func enter(_data: Dictionary = {}) -> void:
 	# 获取输入处理器
 	input_handler = character.get_node("InputHandler") as InputHandler
 	if input_handler:
-		input_handler.movement_input.connect(_on_movement_input)
+		if _data.is_empty():
+			input_handler.movement_input.connect(_on_movement_input)
 		input_handler.dash_released.connect(_on_dash_released)
 	
 	# 开始蓄力阶段
 	is_charging = true
 	is_dashing = false
-	dash_direction = Vector2.ZERO
-	charge_timer.start()
-	
+	dash_direction = Vector2.ZERO if _data.is_empty() else _data.get("dash_direction", character.heading)
+	if _data.is_empty():
+		charge_timer.start()
+	else:
+		_execute_dash()
 
 	animation.play("dash_charge")
 
 func exit() -> void:
 	# 清理状态
-	character.low_gravity = false
+	if character.low_gravity:
+		character.low_gravity = false
+	elif character.no_gravity:
+		character.no_gravity = false
 	character.is_dash = false
 	
 	

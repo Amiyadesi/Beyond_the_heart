@@ -34,11 +34,10 @@ var current_count: int
 
 func _ready() -> void:
 	sprite_2d.material = DissolveShader.duplicate()
-	DialogHandler.dialog_end.connect(on_dialogue_end)
+	DialogHandler.dialogue_end.connect(on_dialogue_end)
 
 func action() -> void :
 	var balloon: Node = Balloon.instantiate()
-	Global.player.set_paused(true)
 	DialogHandler.current_npc = self
 	if get_tree().current_scene != null:
 		get_tree().current_scene.add_child(balloon)

@@ -1,4 +1,5 @@
 ~ start
+do DialogHandler.dialogue_st(DialogHandler.current_npc.npc_id)
 if DialogHandler.current_npc.current_count == 0:
 	博士: 最后的梦清者，你是否清醒？
 	我: ......已清醒，请安排任务。

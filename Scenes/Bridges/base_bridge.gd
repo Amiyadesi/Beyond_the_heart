@@ -11,6 +11,7 @@ const DissolveShader = preload("uid://chwuwneagkr2n")
 
 
 func _ready() -> void:
+	GameEvents.stage_entered.connect(queue_free)
 	var shape = RectangleShape2D.new()
 	shape.size = BRIDGE_SIZE
 	collision_shape_2d.shape = shape

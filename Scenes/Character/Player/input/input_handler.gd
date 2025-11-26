@@ -95,7 +95,7 @@ func _handle_action_input() -> void:
 	# 攻击输入
 	if Input.is_action_just_pressed("pre_build") and can_pre_build:
 		pre_build_pressed.emit()
-		_buffer_input("use_card", true)
+		_buffer_input("pre_build", true)
 #
 	#
 	if Input.is_action_just_pressed("1"):

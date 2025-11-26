@@ -9,5 +9,6 @@ func _ready() -> void:
 
 
 func on_bounce_entered(body:Player) -> void:
-	body.velocity = Vector2.UP.rotated(rotation) * body.dash_speed
+	body.change_dash(Vector2.UP.rotated(rotation)) 
 	body.set_dash(true)
+	body.set_jump(true)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2h5tofdsx74h"]
+
+[ext_resource type="Script" uid="uid://c2srm67xuenck" path="res://Scenes/Stage/stage_organ/brick_generater.gd" id="1_tnkpt"]
+
+[node name="BrickGenerater" type="Node2D"]
+script = ExtResource("1_tnkpt")

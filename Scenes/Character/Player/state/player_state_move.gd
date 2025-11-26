@@ -13,13 +13,13 @@ var jump_press_time: float = 0
 
 func enter(_data: Dictionary = {}) -> void:
 	animation.play("idle")
-	
+	character.can_jump = true
+	character.can_dash = true
 	# 获取输入处理器
 	input_handler = character.get_node("InputHandler") as InputHandler
 	if input_handler:
 		input_handler.movement_input.connect(_on_movement_input)
 		input_handler.jump_released.connect(_on_jump_released)
-		input_handler.dash_pressed.connect(_on_dash_pressed)
 
 func exit() -> void:
 	# 断开信号连接
@@ -28,8 +28,7 @@ func exit() -> void:
 			input_handler.movement_input.disconnect(_on_movement_input)
 		if input_handler.jump_released.is_connected(_on_jump_released):
 			input_handler.jump_released.disconnect(_on_jump_released)
-		if input_handler.dash_pressed.is_connected(_on_dash_pressed):
-			input_handler.dash_pressed.disconnect(_on_dash_pressed)
+
 	jump_press_time = 0
 
 func update(delta: float) -> void:
@@ -39,6 +38,7 @@ func update(delta: float) -> void:
 	if input_handler.is_jump_being_held() && _can_jump():
 		jump_press_time += delta
 		if jump_press_time > MIN_JUMP_TIME:
+			character.can_jump = false
 			character.velocity.y = -character.jump_speed
 			input_handler.consume_buffered_input("jump")
 			change_state("jump")
@@ -64,15 +64,14 @@ func _on_movement_input(direction: Vector2) -> void:
 
 # 处理跳跃释放
 func _on_jump_released() -> void:
+	character.can_jump = false
 	character.velocity.y = -character.jump_speed
 	input_handler.consume_buffered_input("jump")
 	change_state("jump")
 	
 
 # 处理冲刺按下
-func _on_dash_pressed() -> void:
-	if character.can_dash:
-		change_state("dash")
+
 
 # 更新土狼时间
 func _update_coyote_time(delta: float) -> void:
@@ -87,13 +86,15 @@ func _update_coyote_time(delta: float) -> void:
 # 检查是否应该转换到下落状态
 func _check_fall_transition() -> void:
 	if is_falling and coyote_timer <= 0.0:
+		character.can_jump = false
 		change_state("fall")
 
 # 检查是否可以跳跃
 func _can_jump() -> bool:
-	return coyote_timer > 0.0 or input_handler.has_buffered_input("jump")
+	return (coyote_timer > 0.0 or input_handler.has_buffered_input("jump")) && character.can_jump
 
-
+func can_transition_to(_target_state: String) -> bool:
+	return true
 
 # 更新动画
 func _update_animation() -> void:

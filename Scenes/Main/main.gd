@@ -1,9 +1,10 @@
 extends Node2D
 class_name Main
 
+
 const BRIDGE_SIZE :Vector2= Vector2(60,60)
 
-@onready var camera_2d: Camera2D = $Entities/Player/Camera2D
+@onready var camera_2d: Camera2D = $Camera2D
 @onready var divider_line: DividerLine = $SubLayer/DividerLine
 @onready var sub_viewport: SubViewport = $SubLayer/SubViewportContainer/SubViewport
 @onready var camera_2d_2: Camera2D = $SubLayer/SubViewportContainer/SubViewport/Camera2D
@@ -18,6 +19,7 @@ var start_build:bool
 var input_index:int = -1
 var is_emit:bool
 var is_seven:bool
+var is_show_setting:bool
 var cam_pos:Vector2
 var mouse_cell_pos:Vector2
 var start_positon:Vector2
@@ -34,7 +36,8 @@ func _ready() -> void:
 		start_build = false
 		fack_bridge.visible = false
 		)
-	GameEvents.stage_enter.connect(func():
+	GameEvents.stage_entered.connect(func():
+		camera_2d.top_level = false
 		current_npc = get_tree().get_first_node_in_group("npc")
 		current_npc.npc_emotion_changed.connect(on_npc_emotion_changed)
 	)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3 uid="uid://br43ptpui8ikh"]
+[gd_scene load_steps=36 format=3 uid="uid://br43ptpui8ikh"]
 
 [ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
 [ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
@@ -11,36 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://xyuo71ffcdx5" path="res://conpoments/hurtbox_component.tscn" id="5_isq0l"]
 [ext_resource type="PackedScene" uid="uid://crb1kffot5bhh" path="res://Scenes/Bridges/fly_bridge.tscn" id="5_lyrwg"]
 [ext_resource type="Script" uid="uid://uwejqu23s34n" path="res://state/state_machine.gd" id="8_b5mud"]
-[ext_resource type="Texture2D" uid="uid://3y3n3s3pmwvj" path="res://assets/player/主角待机/zhujue_daiji1.png" id="9_5mjde"]
-[ext_resource type="Texture2D" uid="uid://7skexbx43olb" path="res://assets/player/主角待机/zhujue_daiji2.png" id="14_wa18m"]
-[ext_resource type="Texture2D" uid="uid://ctfigdq62dmwd" path="res://assets/player/主角待机/zhujue_daiji3.png" id="15_ldi5u"]
-[ext_resource type="Texture2D" uid="uid://dqtfjs831hqpb" path="res://assets/player/主角待机/zhujue_daiji4.png" id="16_up2qf"]
-[ext_resource type="Texture2D" uid="uid://bpqog5g26kbsv" path="res://assets/player/主角跳跃/zhujue_tiaoyue1.png" id="17_d5ah0"]
-[ext_resource type="Texture2D" uid="uid://bay2b0eiiywm4" path="res://assets/player/主角跳跃/zhujue_tiaoyue2.png" id="18_vm4oo"]
-[ext_resource type="Texture2D" uid="uid://dndx6hs8bu3pd" path="res://assets/player/主角跳跃/zhujue_tiaoyue3.png" id="19_uucg6"]
-[ext_resource type="Texture2D" uid="uid://dtbmk2uypy2im" path="res://assets/player/主角跑步/zhujue_paobu1.png" id="20_j1yga"]
-[ext_resource type="Texture2D" uid="uid://bmfocct5ml5y3" path="res://assets/player/主角跑步/zhujue_paobu2.png" id="21_ps456"]
-[ext_resource type="Texture2D" uid="uid://c7m6omaqs6u17" path="res://assets/player/主角跑步/zhujue_paobu3.png" id="22_ydopf"]
-[ext_resource type="Texture2D" uid="uid://cdmwfk6nwdbhx" path="res://assets/player/主角跑步/zhujue_paobu4.png" id="23_qvi2e"]
-[ext_resource type="Texture2D" uid="uid://cvvbuiiuvn53e" path="res://assets/player/主角跑步/zhujue_paobu5.png" id="24_bgwfe"]
-[ext_resource type="Texture2D" uid="uid://tysx2e60p62s" path="res://assets/player/主角跑步/zhujue_paobu6.png" id="25_bp7r6"]
-[ext_resource type="Texture2D" uid="uid://cmcrwq28c5u8c" path="res://assets/player/主角起跳/zhujue_qitiao1.png" id="26_ffgjr"]
-[ext_resource type="Texture2D" uid="uid://j3gvx1lr1ydl" path="res://assets/player/主角起跳/zhujue_qitiao2.png" id="27_ls30a"]
-[ext_resource type="Texture2D" uid="uid://cbmss7q1tghfn" path="res://assets/player/主角落地/zhujue_luodi1.png" id="28_bbnkv"]
-[ext_resource type="Texture2D" uid="uid://c5st4ust5o7y2" path="res://assets/player/主角落地/zhujue_luodi2.png" id="29_qhbng"]
-[ext_resource type="Texture2D" uid="uid://cscdim58yto8v" path="res://assets/player/主角落地/zhujue_luodi3.png" id="30_ta4w2"]
-[ext_resource type="Texture2D" uid="uid://b3nk7tjtki824" path="res://assets/player/主角冲刺—平行/zhujue_chongci1.png" id="31_0355u"]
-[ext_resource type="Texture2D" uid="uid://dkt78lqn7ky1c" path="res://assets/player/主角冲刺—平行/zhujue_chongci2.png" id="32_xm4hh"]
-[ext_resource type="Texture2D" uid="uid://cpq4b0dxt7hg2" path="res://assets/player/主角冲刺—平行/zhujue_chongci3.png" id="33_wcwgu"]
-[ext_resource type="Texture2D" uid="uid://2pwtxvxkiuav" path="res://assets/player/主角冲刺—斜上/zhujue_chongci2.png" id="34_rqxhm"]
-[ext_resource type="Texture2D" uid="uid://clxm3wnt58ah0" path="res://assets/player/主角冲刺—斜上/zhujue_chongci3.png" id="35_3wste"]
-[ext_resource type="Texture2D" uid="uid://677bk2axhkxi" path="res://assets/player/主角冲刺—斜上/zhujue_chongci4.png" id="36_r6jl1"]
-[ext_resource type="Texture2D" uid="uid://cykroylrb0dno" path="res://assets/player/主角冲刺—斜下/zhujue_chongci1.png" id="37_3egxk"]
-[ext_resource type="Texture2D" uid="uid://cwhtx0xrtwj2f" path="res://assets/player/主角冲刺—斜下/zhujue_chongci2.png" id="38_t28rp"]
-[ext_resource type="Texture2D" uid="uid://bs6xe2gecm3i1" path="res://assets/player/主角冲刺—斜下/zhujue_chongci3.png" id="39_cw5pi"]
-[ext_resource type="Texture2D" uid="uid://b702mvwwlye4q" path="res://assets/player/主角下落/zhujue_xialuo1.png" id="40_0brlg"]
-[ext_resource type="Texture2D" uid="uid://cbx6lsg65s3jx" path="res://assets/player/主角下落/zhujue_xialuo2.png" id="41_h854h"]
-[ext_resource type="Texture2D" uid="uid://ymertwaii3ha" path="res://assets/player/主角下落/zhujue_xialuo3.png" id="42_noion"]
+[ext_resource type="Texture2D" uid="uid://b4xpqhqh0f26l" path="res://assets/player/zhujue_daiji-Sheet.png" id="9_0ibh4"]
+[ext_resource type="Texture2D" uid="uid://bd2lhl38hlvo5" path="res://assets/player/zhujue_luodi-Sheet.png" id="13_4tefb"]
+[ext_resource type="Texture2D" uid="uid://c3rhh771uflgv" path="res://assets/player/zhujue_chongci1-Sheet.png" id="14_hnqeb"]
+[ext_resource type="Texture2D" uid="uid://cco6r8i271afj" path="res://assets/player/zhujue_chongci-Sheet.png" id="15_8okdc"]
+[ext_resource type="Texture2D" uid="uid://b6dmql3snesr" path="res://assets/player/zhujue_chongci2-Sheet.png" id="16_wdcps"]
+[ext_resource type="Texture2D" uid="uid://daqp6mlki0dpd" path="res://assets/player/zhujue_xialuo-Sheet.png" id="17_q2jih"]
+[ext_resource type="Texture2D" uid="uid://cieo2nilhp3n6" path="res://assets/player/zhujue_tiaoyue-Sheet.png" id="18_lmb3p"]
+[ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="19_fp5qo"]
+[ext_resource type="Texture2D" uid="uid://bub61wq61jlrb" path="res://assets/player/zhujue_qitiao-Sheet.png" id="20_egstc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjpqm"]
 size = Vector2(10, 16)
@@ -64,7 +43,31 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("9_5mjde")]
+"values": [ExtResource("9_0ibh4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_5mjde"]
@@ -81,13 +84,38 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("30_ta4w2")]
+"values": [ExtResource("13_4tefb")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
 }
 
 [sub_resource type="Animation" id="Animation_mesr7"]
 resource_name = "dash_down"
 length = 0.3
 loop_mode = 1
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -95,16 +123,41 @@ tracks/0/path = NodePath("Body/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("14_hnqeb")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [ExtResource("37_3egxk"), ExtResource("38_t28rp"), ExtResource("39_cw5pi")]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_b5mud"]
 resource_name = "dash_charge"
 length = 0.3
 loop_mode = 1
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -112,16 +165,41 @@ tracks/0/path = NodePath("Body/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("15_8okdc")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [ExtResource("31_0355u"), ExtResource("32_xm4hh"), ExtResource("33_wcwgu")]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_ybli4"]
 resource_name = "dash_up"
 length = 0.3
 loop_mode = 1
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -129,16 +207,41 @@ tracks/0/path = NodePath("Body/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("16_wdcps")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [ExtResource("34_rqxhm"), ExtResource("35_3wste"), ExtResource("36_r6jl1")]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_4kta5"]
 resource_name = "fall"
 length = 0.3
 loop_mode = 1
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -146,14 +249,163 @@ tracks/0/path = NodePath("Body/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("17_q2jih")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [ExtResource("40_0brlg"), ExtResource("41_h854h"), ExtResource("42_noion")]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_jxdki"]
 resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_0ibh4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_46k1n"]
+resource_name = "jump"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("18_lmb3p")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_fwhmb"]
+resource_name = "fall"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("13_4tefb")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_scso0"]
+resource_name = "move"
 length = 0.8
 loop_mode = 1
 step = 0.1
@@ -164,92 +416,89 @@ tracks/0/path = NodePath("Body/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20000002, 0.39999998, 0.6),
-"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("9_5mjde"), ExtResource("14_wa18m"), ExtResource("15_ldi5u"), ExtResource("16_up2qf")]
+"values": [ExtResource("19_fp5qo")]
 }
-
-[sub_resource type="Animation" id="Animation_46k1n"]
-resource_name = "jump"
-length = 0.3
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body/Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
-"transitions": PackedFloat32Array(1, 1, 1),
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("17_d5ah0"), ExtResource("18_vm4oo"), ExtResource("19_uucg6")]
+"values": [8]
 }
-
-[sub_resource type="Animation" id="Animation_fwhmb"]
-resource_name = "fall"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body/Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
-"transitions": PackedFloat32Array(1, 1, 1),
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("28_bbnkv"), ExtResource("29_qhbng"), ExtResource("30_ta4w2")]
-}
-
-[sub_resource type="Animation" id="Animation_sd2li"]
-resource_name = "move"
-length = 0.6
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body/Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("20_j1yga"), ExtResource("21_ps456"), ExtResource("22_ydopf"), ExtResource("23_qvi2e"), ExtResource("24_bgwfe"), ExtResource("25_bp7r6")]
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
 [sub_resource type="Animation" id="Animation_urylx"]
 resource_name = "pre_jump"
 length = 0.2
 step = 0.1
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/path = NodePath("AnimationPlayer")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("26_ffgjr"), ExtResource("27_ls30a")]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimationPlayer")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [&"jump", -1, 1.0, false],
 "method": &"play"
 }]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("20_egstc")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2qpe4"]
@@ -263,7 +512,7 @@ _data = {
 &"idle": SubResource("Animation_jxdki"),
 &"jump": SubResource("Animation_46k1n"),
 &"land": SubResource("Animation_fwhmb"),
-&"move": SubResource("Animation_sd2li"),
+&"move": SubResource("Animation_scso0"),
 &"pre_jump": SubResource("Animation_urylx")
 }
 
@@ -305,7 +554,8 @@ shape = SubResource("RectangleShape2D_qjpqm")
 [node name="Sprite2D" type="Sprite2D" parent="Body"]
 position = Vector2(-5, 9)
 scale = Vector2(-1.2, 1.2)
-texture = ExtResource("9_5mjde")
+texture = ExtResource("9_0ibh4")
+hframes = 4
 region_rect = Rect2(16, 16, 96, 96)
 
 [node name="HealthComponent" parent="Body" instance=ExtResource("3_ekltf")]

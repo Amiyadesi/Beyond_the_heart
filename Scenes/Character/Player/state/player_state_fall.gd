@@ -25,6 +25,9 @@ func enter(_data: Dictionary = {}) -> void:
 
 func exit() -> void:
 	# 断开信号连接
+	if animation.animation_finished.is_connected(change_state):
+		animation.animation_finished.disconnect(change_state)
+	
 	if input_handler:
 		if input_handler.movement_input.is_connected(_on_movement_input):
 			input_handler.movement_input.disconnect(_on_movement_input)
@@ -56,6 +59,11 @@ func _on_movement_input(direction: Vector2) -> void:
 
 # 处理跳跃输入（预跳跃）
 func _on_jump_pressed() -> void:
+	if character.can_jump:
+		character.velocity.y = -character.jump_speed
+		character.can_jump = false
+		change_state("jump")
+		return
 	has_prejump_input = true
 	prejump_timer = PREJUMP_TIME
 
@@ -72,6 +80,8 @@ func _update_prejump(delta: float) -> void:
 		# 如果着地了且还在预跳跃时间窗口内，执行跳跃
 		if character.is_on_floor() and prejump_timer > 0:
 			character.velocity.y = -character.jump_speed
+			character.can_jump = false
+			character.can_dash = true
 			change_state("jump")
 			return
 		
@@ -83,8 +93,9 @@ func _update_prejump(delta: float) -> void:
 func _check_landing() -> void:
 	if character.is_on_floor() and character.velocity.y >= 0:
 		animation.play("land")
-		await animation.animation_finished
-		change_state("move")
+		if !animation.animation_finished.is_connected(change_state):
+			animation.animation_finished.connect(change_state.bind("move").unbind(1))
+		
 
 # 获取状态数据
 func get_state_data() -> Dictionary:
@@ -94,6 +105,9 @@ func get_state_data() -> Dictionary:
 		"prejump_timer": prejump_timer,
 		"is_falling": character.velocity.y > 0
 	}
+
+func _can_jump() -> bool:
+	return character.can_jump && input_handler.has_buffered_input("jump")
 
 ## 调试信息
 #func get_debug_info() -> String:
