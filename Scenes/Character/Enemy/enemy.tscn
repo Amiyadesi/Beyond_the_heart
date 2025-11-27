@@ -1,10 +1,11 @@
-[gd_scene load_steps=29 format=3 uid="uid://cmtlg5510rlxw"]
+[gd_scene load_steps=35 format=3 uid="uid://cmtlg5510rlxw"]
 
 [ext_resource type="Script" uid="uid://tc1noy1jqghc" path="res://Scenes/Character/Enemy/enemy.gd" id="1_1yae0"]
 [ext_resource type="PackedScene" uid="uid://xyuo71ffcdx5" path="res://conpoments/hurtbox_component.tscn" id="2_1yae0"]
 [ext_resource type="PackedScene" uid="uid://bgimvqxglgxcv" path="res://conpoments/canying_component.tscn" id="2_rbkqn"]
 [ext_resource type="PackedScene" uid="uid://d1ot4iwo3y46x" path="res://conpoments/health_component.tscn" id="4_78sga"]
 [ext_resource type="Texture2D" uid="uid://b4xpqhqh0f26l" path="res://assets/player/zhujue_daiji-Sheet.png" id="4_ndbf6"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="6_p71i0"]
 [ext_resource type="Texture2D" uid="uid://c3rhh771uflgv" path="res://assets/player/zhujue_chongci1-Sheet.png" id="7_fd3iu"]
 [ext_resource type="Texture2D" uid="uid://cco6r8i271afj" path="res://assets/player/zhujue_chongci-Sheet.png" id="7_p71i0"]
 [ext_resource type="Texture2D" uid="uid://b6dmql3snesr" path="res://assets/player/zhujue_chongci2-Sheet.png" id="8_fd3iu"]
@@ -19,6 +20,29 @@ size = Vector2(10, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ywwo"]
 radius = 37.0
+
+[sub_resource type="Gradient" id="Gradient_fd3iu"]
+offsets = PackedFloat32Array(0, 0.2375, 0.7, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1.3673977, 0.343725, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wscmd"]
+gradient = SubResource("Gradient_fd3iu")
+
+[sub_resource type="Curve" id="Curve_p71i0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fd3iu"]
+curve = SubResource("Curve_p71i0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_66jx2"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 3.37
+scale_min = 0.35
+scale_max = 0.35
+scale_curve = SubResource("CurveTexture_fd3iu")
+color_ramp = SubResource("GradientTexture1D_wscmd")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npt1o"]
 radius = 3.4081948
@@ -537,6 +561,7 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_0cpmr")
 
 [node name="Sprite2D" type="Sprite2D" parent="Body"]
+modulate = Color(0.3192551, 0.3192553, 0.3192552, 1)
 position = Vector2(-5, 9)
 scale = Vector2(-1.2, 1.2)
 texture = ExtResource("4_ndbf6")
@@ -556,6 +581,18 @@ collision_mask = 4
 position = Vector2(71, 7)
 shape = SubResource("CircleShape2D_3ywwo")
 debug_color = Color(0.76871234, 0.44037437, 0.2027891, 0.41960785)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Body"]
+position = Vector2(-7, -23)
+amount = 10
+texture = ExtResource("6_p71i0")
+process_material = SubResource("ParticleProcessMaterial_66jx2")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Body"]
+position = Vector2(6, -23)
+amount = 10
+texture = ExtResource("6_p71i0")
+process_material = SubResource("ParticleProcessMaterial_66jx2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-2, -59)

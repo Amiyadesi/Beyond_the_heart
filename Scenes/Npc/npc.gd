@@ -28,7 +28,7 @@ enum Emotion{
 @onready var body: Node2D = $Body
 @onready var sprite_2d: Sprite2D = $Body/Sprite2D
 
-var current_count: int
+var current_count: int = 0
 
 
 
@@ -68,6 +68,9 @@ func on_dialogue_end(cur_id: String) -> void:
 	current_count += 1
 	if current_count == max_talk:
 		exit()
+
+func _exit_tree() -> void:
+	remove_from_group("npc")
 
 func exit() -> void:
 	var tween = create_tween()

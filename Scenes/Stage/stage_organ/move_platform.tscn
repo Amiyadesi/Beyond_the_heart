@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://443bswvsb510"]
+
+[ext_resource type="Script" uid="uid://cypwyvasi072" path="res://move_platform.gd" id="1_ejo1u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smprq"]
+size = Vector2(60, 60)
+
+[node name="MovePlatform" type="StaticBody2D"]
+script = ExtResource("1_ejo1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_smprq")
+
+[node name="DownRayCast" type="RayCast2D" parent="."]
+position = Vector2(30, 30)
+target_position = Vector2(0, 40)
+
+[node name="RightRayCast" type="RayCast2D" parent="."]
+position = Vector2(30, 30)
+target_position = Vector2(40, 0)
+
+[node name="UpRayCast" type="RayCast2D" parent="."]
+position = Vector2(30, 30)
+target_position = Vector2(0, -40)
+
+[node name="LeftRayCast" type="RayCast2D" parent="."]
+position = Vector2(30, 30)
+target_position = Vector2(-40, 0)

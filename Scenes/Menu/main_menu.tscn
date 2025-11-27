@@ -1,9 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=11 format=3 uid="uid://ddso5ahhkhihv"]
 
+[ext_resource type="AudioStream" uid="uid://doqdvvadvyw18" path="res://assets/sfx/baby_cry.mp3" id="2_1di0l"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
 [ext_resource type="PackedScene" uid="uid://ebnppf2p4kgg" path="res://Scenes/UI/TransitionScene.tscn" id="2_fssr0"]
 [ext_resource type="Script" uid="uid://cepby2cqmqkv0" path="res://Scenes/Menu/menu.gd" id="2_pn3xf"]
 [ext_resource type="Script" uid="uid://bimelmc1ce1b2" path="res://addons/simple-gui-transitions/transition.gd" id="3_ab7fb"]
+[ext_resource type="AudioStream" uid="uid://luyvwy1hb5ts" path="res://assets/sfx/baby_laugh.wav" id="3_w1xia"]
 [ext_resource type="Shader" uid="uid://c7qlna4obsec" path="res://resources/shader/noise_bg.gdshader" id="5_ab7fb"]
 [ext_resource type="Script" uid="uid://b8k6uso07vsop" path="res://Scenes/Menu/thanks.gd" id="5_gpijq"]
 [ext_resource type="PackedScene" uid="uid://dyewngv8fjxvk" path="res://Scenes/UI/setting_conpoment.tscn" id="5_pn3xf"]
@@ -35,6 +37,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_pn3xf")
+baby_cry = ExtResource("2_1di0l")
+baby_laugh = ExtResource("3_w1xia")
 main_scene = "res://Scenes/Main/main.tscn"
 transition_packed = ExtResource("2_fssr0")
 
@@ -109,6 +113,15 @@ text = "致谢名单"
 [node name="SettingConpoment" parent="Menu" instance=ExtResource("5_pn3xf")]
 visible = false
 layout_mode = 1
+
+[node name="ModeButton" parent="Menu" instance=ExtResource("2_47vwc")]
+unique_name_in_owner = true
+layout_mode = 0
+scale = Vector2(2.2799988, 2.2799988)
+text = "宝宝模式"
+
+[node name="BabyStream" type="AudioStreamPlayer" parent="Menu"]
+stream = ExtResource("2_1di0l")
 
 [node name="Thanks" type="Control" parent="."]
 visible = false

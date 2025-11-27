@@ -45,7 +45,8 @@ func load_set() -> void :
 		Global.current_setting = {
 			"BGM": 0.5, 
 			"SFX": 0.5, 
-			"SIZE": Vector2(1280,720), 
+			"SIZE": Vector2(1280,720),
+			"MODE": 1,
 		}
 
 
@@ -58,7 +59,7 @@ func load_game() -> bool :
 		#await GameEvents.stage_changed
 		# get_tree().call_group("Can_Save", "on_before_load_game")
 		Global.current_stage_name = saved_game.current_stage_name
-		GameEvents.stage_changed.emit(saved_game.current_stage_name)
+		#GameEvents.stage_changed.emit(saved_game.current_stage_name)
 		await GameEvents.stage_entered
 		Global.player.on_load_game(saved_game.saved_data[0])
 		#for item in saved_game.saved_data:

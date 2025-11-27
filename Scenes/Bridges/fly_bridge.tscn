@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://crb1kffot5bhh"]
 
 [ext_resource type="Script" uid="uid://cjywelx2vvj5m" path="res://Scenes/Bridges/fly_bridge.gd" id="1_rk85q"]
-[ext_resource type="Texture2D" uid="uid://du5u0fvwab3no" path="res://assets/transition_pattern/6.png" id="1_yhcjh"]
+[ext_resource type="Texture2D" uid="uid://b5l1s5keojiro" path="res://assets/bridge/qiao4.png" id="2_rk85q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rk85q"]
 size = Vector2(60, 10)
@@ -11,12 +11,11 @@ size = Vector2(60, 10)
 
 [node name="StaticBody2D" type="StaticBody2D"]
 script = ExtResource("1_rk85q")
-texture = ExtResource("1_yhcjh")
+texture = ExtResource("2_rk85q")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, 25)
-texture = ExtResource("1_yhcjh")
-region_enabled = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_rk85q")
 region_rect = Rect2(0, 0, 60, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

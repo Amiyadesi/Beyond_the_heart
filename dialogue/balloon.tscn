@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://yus1loxriev2"]
+[gd_scene load_steps=9 format=3 uid="uid://yus1loxriev2"]
 
 [ext_resource type="Script" uid="uid://bx0faoy706jbh" path="res://dialogue/balloon.gd" id="1_hrjo7"]
 [ext_resource type="AudioStream" uid="uid://cbfeejaywbyai" path="res://dialogue/00002b17.wav" id="2_fud8g"]
 [ext_resource type="Shader" uid="uid://bagsr8d7x2gh0" path="res://resources/shader/nextstage.gdshader" id="3_3fodd"]
+[ext_resource type="Texture2D" uid="uid://o56n0rhoyyck" path="res://assets/character/Lucien.png" id="4_0hx7h"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="4_m3ccg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0hx7h"]
@@ -78,10 +79,11 @@ layout_mode = 2
 [node name="TextureRect" type="TextureRect" parent="Balloon/Margin/HBox/Portrait"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 150.0
+offset_bottom = 150.0
+texture = ExtResource("4_0hx7h")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
 [node name="VBox" type="VBoxContainer" parent="Balloon/Margin/HBox"]
 layout_mode = 2
@@ -103,6 +105,7 @@ fit_content = true
 scroll_active = false
 
 [node name="DialogueLabel" parent="Balloon/Margin/HBox/VBox" instance=ExtResource("4_m3ccg")]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 35
 theme_override_font_sizes/bold_font_size = 35
@@ -131,6 +134,9 @@ scroll_active = false
 shortcut_keys_enabled = false
 meta_underlined = false
 hint_underlined = false
+
+[node name="Temp" type="Control" parent="Balloon/Margin/HBox"]
+layout_mode = 2
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="resized" from="Balloon/Margin" to="." method="_on_margin_resized"]
