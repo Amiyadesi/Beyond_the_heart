@@ -19,9 +19,6 @@ func on_health_change(cur_percent:float) -> void:
 	if hit_flash_tween != null && hit_flash_tween.is_valid():
 		hit_flash_tween.kill()
 	
-	flash()
-
-func flash() -> void:
 	(sprite.material as ShaderMaterial).set_shader_parameter("lerp_percent", 1.0)
 	hit_flash_tween = create_tween()
 	hit_flash_tween.tween_property(sprite.material, "shader_parameter/lerp_percent", 0.0, .25)\

@@ -8,8 +8,6 @@ enum State {
 	DASH,
 }
 
-
-
 @export var bridge_bag:Array[PackedScene]
 @export var state_machine:StateMachine
 @export var build_time_scale:float
@@ -18,7 +16,6 @@ enum State {
 @onready var sprite_2d: Sprite2D = $Body/Sprite2D
 @onready var input_handler: InputHandler = %InputHandler
 @onready var interact_area: Area2D = $Body/InterActArea
-@onready var particles_manager: Node2D = $ParticlesManager
 
 
 var last_input_position:Vector2
@@ -46,7 +43,6 @@ func _ready() -> void:
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.connect(on_stage_entered)
 	
-	
 	interact_area.body_entered.connect(func(_body): 
 		can_interact = true
 		current_npc = _body
@@ -65,10 +61,6 @@ func _ready() -> void:
 	state_machine.add_state("dash", PlayerStateDash.new())
 
 	state_machine.start("move")
-	
-	if Global.current_setting["MODE"] == 0:
-		jump_speed *= 1.1
-		dash_speed *= 1.1
 	
 	await get_parent().ready
 	energy_change.emit(current_energy/max_energy)
@@ -115,7 +107,7 @@ func set_recover(bo: bool):
 	input_handler.set_ability("recover",bo)
 
 func on_interact_pressed() -> void:
-	if can_interact && current_npc != null:
+	if can_interact:
 		current_npc.action()
 
 func on_pre_build_pressed() -> void:
@@ -130,16 +122,11 @@ func on_pre_build_pressed() -> void:
 			in_build = true
 		
 
-func bounce(direction: Vector2) -> void:
-	# 直接用传入方向作为反弹方向，实现任意方向反弹
-	var dash_direction = direction.normalized()
-	change_dash(dash_direction)
-	set_dash(true)
-	set_jump(true)
 
 func set_paused(bo: bool):
 	super.set_paused(bo)
-	can_interact = !bo
+	can_interact = false
+	$AnimationPlayer.process_mode = Node.PROCESS_MODE_DISABLED if bo else Node.PROCESS_MODE_INHERIT
 
 func change_dash(direction: Vector2) -> void:
 	state_machine.change_state("dash", {"dash_direction": direction})
@@ -179,19 +166,12 @@ func on_load_game(save_data:SavedData) -> void:
 func die() -> void:
 	if in_build:
 		on_pre_build_pressed()
-	var particles :Array = particles_manager.get_children()
-	for i in particles:
-		i.emitting = true
-	freeze()
 	can_pre_build = false
-	health_component.damage(health_component.max_health)
 	GameEvents.player_died.emit()
 
 func on_stage_entered() -> void:
-	health_component.damage(-health_component.max_health)
 	current_energy = max_energy
 	can_pre_build = true
-	set_paused(false)
 
 func freeze() -> void:
 	velocity = Vector2.ZERO
@@ -200,10 +180,8 @@ func freeze() -> void:
 func on_dialogue_start(_id:String, bo: bool) -> void:
 	if bo:
 		freeze()
-		can_pre_build = false
 
 
 func on_dialogue_end() -> void:
 	if is_pause:
 		set_paused(false)
-		can_pre_build = true

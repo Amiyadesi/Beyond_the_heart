@@ -2,14 +2,13 @@ extends CanvasLayer
 
 
 const DIALOGUE_PITCHES = {
-	Anchor = 0.9, 
-	Lucien = 0.8,
-	旁白 = 1.0,
+	我 = 0.9, 
+	博士 = 0.8,
 }
 
 const DIALOGUE_TEXTURE = {
-	Anchor = preload("res://assets/character/Anchor.png"),
-	Lucien = preload("res://assets/character/Lucien.png")
+	我 = preload("res://addons/dialogue_manager/assets/icon.svg"),
+	博士 = preload("res://addons/dialogue_manager/assets/banner.png")
 }
 
 
@@ -23,10 +22,6 @@ const DIALOGUE_TEXTURE = {
 @onready var character_label: RichTextLabel = $Balloon / Margin / HBox / VBox / CharacterLabel
 @onready var dialogue_label: DialogueLabel = $Balloon / Margin / HBox / VBox / DialogueLabel
 @onready var responses_menu: VBoxContainer = $Balloon / Margin / HBox / VBox / Responses
-@onready var portrait: Control = $Balloon/Margin/HBox/Portrait
-@onready var h_box: HBoxContainer = $Balloon/Margin/HBox
-@onready var v_box: VBoxContainer = $Balloon/Margin/HBox/VBox
-@onready var temp: Control = $Balloon/Margin/HBox/Temp
 
 
 var resource: DialogueResource
@@ -120,37 +115,17 @@ func start(dialogue_resource: DialogueResource, title: String, extra_game_states
 	is_waiting_for_input = false
 	resource = dialogue_resource
 	self.dialogue_line = await resource.get_next_dialogue_line(title, temporary_game_states)
-	change_balloon_visual()
-	
 
-func change_balloon_visual() -> void:
-	if dialogue_line.character in ["Anchor","旁白"]:
-		change_haeding(Vector2.RIGHT)
-	elif dialogue_line.character == "Lucien":
-		change_haeding(Vector2.LEFT)
+
+
+func next(next_id: String) -> void :
+	self.dialogue_line = await resource.get_next_dialogue_line(next_id, temporary_game_states)
 	var texture :Texture2D= DIALOGUE_TEXTURE.get(dialogue_line.character, null)
 	if texture != null:
 		character_portrait.texture = texture
 
-func next(next_id: String) -> void :
-	self.dialogue_line = await resource.get_next_dialogue_line(next_id, temporary_game_states)
-	change_balloon_visual()
-	
 
 
-func change_haeding(heading: Vector2) -> void:
-	if heading == Vector2.RIGHT:
-		character_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		#dialogue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		responses_menu.alignment = BoxContainer.ALIGNMENT_BEGIN
-		v_box.reparent(temp)
-		v_box.reparent(h_box,false)
-	elif heading == Vector2.LEFT:
-		character_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		#dialogue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		responses_menu.alignment = BoxContainer.ALIGNMENT_END
-		portrait.reparent(temp)
-		portrait.reparent(h_box,false)
 
 
 

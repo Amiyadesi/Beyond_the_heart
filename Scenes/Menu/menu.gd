@@ -1,9 +1,6 @@
 extends Control
 
 
-@export var baby_cry:AudioStream
-@export var baby_laugh:AudioStream
-
 @export var main_scene:String
 @export var transition_packed:PackedScene
 
@@ -13,22 +10,15 @@ extends Control
 @onready var quit_button: Button = %QuitButton
 @onready var thanks_button: Button = %ThanksButton
 @onready var setting_conpoment: Setting = $SettingConpoment
-@onready var mode_button: Button = %ModeButton
-@onready var baby_stream: AudioStreamPlayer = $BabyStream
 
 
 
 func _ready() -> void:
-	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)
 	start_button.pressed.connect(on_start_pressed)
 	continue_button.pressed.connect(on_continue_pressed)
 	quit_button.pressed.connect(on_quit_pressed)
 	thanks_button.pressed.connect(on_thanks_pressed)
-	if Global.current_setting["MODE"] == 1:
-		mode_button.text_label.text = "地狱模式"
-	else:
-		mode_button.text_label.text = "宝宝模式"
 
 
 func on_start_pressed() -> void:
@@ -51,20 +41,7 @@ func on_continue_pressed() -> void:
 	transition.next_scene_path = main_scene
 	add_child(transition)
 	SaveManager.load_game()
-
-func on_mode_pressed() -> void:
-	if Global.current_setting["MODE"] == 1:
-		mode_button.text_label.text = "宝宝模式"
-		baby_stream.stream = baby_laugh
-		baby_stream.play()
-		Global.current_setting["MODE"] = 0
-	else:
-		mode_button.text_label.text = "地狱模式"
-		baby_stream.stream = baby_cry
-		baby_stream.play()
-		Global.current_setting["MODE"] = 1
-	SaveManager.save_set()
-
+	
 func on_quit_pressed() -> void:
 	get_tree().quit()
 	

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://iosjf8t63ods"]
+
+[ext_resource type="Script" uid="uid://ck3oic1veio70" path="res://Scenes/Bridges/reset_dash.gd" id="1_mhjck"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vynh8"]
+radius = 15.0
+
+[node name="ResetDash" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_mhjck")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vynh8")

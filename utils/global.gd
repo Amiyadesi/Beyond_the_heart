@@ -10,5 +10,4 @@ var current_setting:Dictionary = {
 			"BGM": 0.5, 
 			"SFX": 0.5, 
 			"SIZE": Vector2(1280,720), 
-			"MODE": 1,
 		}

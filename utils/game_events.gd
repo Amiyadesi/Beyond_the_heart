@@ -3,6 +3,6 @@ extends Node
 signal player_died
 signal player_in_build
 signal player_out_build
-#signal stage_changed(stage_name:String)
+signal stage_changed(stage_name:String)
 signal stage_entered
 signal set_end

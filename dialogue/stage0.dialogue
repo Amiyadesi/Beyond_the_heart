@@ -1,42 +1,38 @@
 ~ start
-do dialogue_st(current_npc.npc_id)
-if current_npc.current_count == 0:
-	旁白: "深潜系统已接通"
-	旁白: 目标患者: Lucien, 16岁. 疾病: 杜氏肌营养不良.
-	旁白: 自十二岁起使用轮椅,病情持续加重中.
-	旁白: 当前情绪: 平稳, 但内耗倾向严重. 
-	旁白: 据家属报道,患者近期时常出现情绪恶化.
-	旁白: 确认...已进入患者的"内心拟象空间"
-	Lucien: "...有人来了..."
-elif current_npc.current_count == 1:
-	Lucien: 你是...怎么来到这里的?
-	Anchor: 这个说来话长...但是不用担心!
-	Anchor: 我是来帮助你的!这里只有你和我,所以有什么想说的话,你尽管说就好了
-	Lucien: 新的技术吗?治不好我就只能来安慰我,可笑.
-	Lucien: 我猜你们更愿意听：‘我虽然病弱，却依旧努力’之类的话吧？”
-	旁白: “检测到患者在谈到‘他人期待’时生理指标波动。可能长期依赖外部建立自我价值
-	旁白: 请继续深入，尝试让他正视自己的感受。
-	旁白: 提示,可以按下Q进入建造模式,通过吸收空间中的逸散能量组合成桥接近患者.
-	旁白: 祝你好运,Anchor.
-elif current_npc.current_count == 2:
-	Lucien: [wave amp=25 freq=5]...还在吗?[/wave][next=auto]
-	Lucien: 小时候，他们夸我为‘画画的天才’，可是随着病情加重，我的称号变了……
-	Lucien: 他们开始说什么‘身残志坚’，媒体用‘短命的奇才’把我推上了头条.
-	Lucien: 可是我不需要这样的怜悯……如果我不是‘被可怜的孩子’，我的画还有人愿意看吗？
-	Anchor: 你的画值不值得看，你自己也十分清楚,如果是用心的艺术品,那么一定会有人欣赏的!
-	Lucien: [wave amp=25 freq=5]......[/wave]
-elif current_npc.current_count == 3:
-	Anchor: 我来到你身边了,不要害怕,相信你自己!
-	Lucien: ...或许吧...[next=auto]
-	Lucien: [shake rate=20 level=10]不对!!![/shake]
-	Lucien: 骗人...[shake rate=20 level=10]为什么你们这些大人都喜欢骗人![/shake][next=auto]
-	Lucien: 我的作品如果失去了我的背景，怎么会得到他人的认可？[next=auto]
-	Lucien: [shake rate=20 level=10]你们自始至终都只是同情我这个人罢了![/shake]
-	Anchor: 但是...绘画应该是一件很快乐的事,创作本身就很有趣,你可以尝试不去寻求外部的认可的.
-	Lucien: 是啊……是啊，我本该自由地作画，自由地定义我的作品
-	Lucien: 但现实却是，我不得不把自己摆在‘他人的目光’下被审视，我渴望他们的认可，却也作茧自缚。
-	Lucien: 他们把我关进了无形的地狱...他人即地狱...
-	旁白: 检测到患者体内多巴胺、去甲肾上腺素等激素分泌水平异常升高，接下去的引导会愈发不可控，做好心理准备.
-	Lucien: [shake rate=20 level=10]你也给我下地狱去吧![/shake]
+do DialogHandler.dialogue_st(DialogHandler.current_npc.npc_id)
+if DialogHandler.current_npc.current_count == 0:
+	博士: 最后的梦清者，你是否清醒？
+	我: ......已清醒，请安排任务。
+	博士: 任务一，熟练基础能力的操作。
+	=> END
+elif DialogHandler.current_npc.current_count == 1:
+	我: 任务一已完成.
+	博士: 任务二，熟练错误核心的能力。
+	博士: 去吧，我们最后的希望。
+	博士: 最后打开门户后就去吧。
+	=> END
+else:
+	我: [wave amp=25 freq=5]啦啦啦啦啦啦啦啦[/wave]
+	我: [shake rate=20 level=10]今天正是个好日子啊好日子啊[/shake]
+	我: 这是第{{DialogHandler.current_npc.current_count}}此对话哈哈
+	=> END
+
+~ stage0
+我: 任务一已完成.
+博士: 任务二，熟练错误核心的能力。
+博士: 去吧，我们最后的希望。
+博士: 最后打开门户后就去吧。
+=> END
+
+~ stage0_1
+我: 任务二[next=auto]已完成.
+梦魇之主: 看来这就是你们最后的实验成果了吗？
+梦魇之主: 确实是强大的力量。
+梦魇之主: 但是空有强大的力量，而没有与之匹配的心的话。
+梦魇之主: 还是不能战胜我的。
+博士: 梦清者，快跑！这家伙不是现在的你能够战胜的。[next=auto]
+do Global.current_scene.hurt()
+梦魇之主: ...失去了力量，才能更好的领悟“心”。
+梦魇之主: 去找回你的力量吧，我会在最后等着你的[next=auto]...我也在寻找其他方法。
 => END
 
