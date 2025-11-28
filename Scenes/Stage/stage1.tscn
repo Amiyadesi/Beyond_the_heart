@@ -287,7 +287,7 @@ custom_scale = Vector2(1, 1)
 max_talk = 4
 
 [node name="SpawnPoint" type="Node2D" parent="."]
-position = Vector2(-120, 554)
+position = Vector2(0, 540)
 
 [node name="BrickGenerater" parent="." instance=ExtResource("5_pmtdk")]
 position = Vector2(2580, -120)

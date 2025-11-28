@@ -54,7 +54,7 @@ func load_stage() -> void:
 	for save_data:SavedData in saved_game.saved_data:
 		if save_data.current_count != 0 && save_data.id == DialogHandler.current_stage.current_npc.npc_id:
 			DialogHandler.current_stage.current_npc.on_load_game(save_data)
-		elif save_data.current_energy != 0:
+		elif save_data.max_energy != 0:
 			Global.player.on_load_game(save_data)
 
 
@@ -67,7 +67,7 @@ func load_game() -> bool :
 		for save_data:SavedData in saved_game.saved_data:
 			if save_data.current_count != 0 && save_data.id == DialogHandler.current_stage.current_npc.npc_id:
 				DialogHandler.current_stage.current_npc.on_load_game(save_data)
-			elif save_data.current_energy != 0:
+			elif save_data.max_energy != 0:
 				Global.player.on_load_game(save_data)
 		return true
 	else:

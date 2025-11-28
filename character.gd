@@ -31,8 +31,8 @@ var can_jump: bool = true
 ## Energy
 var current_energy := 0.0:
 	set(v):
-		current_energy = v
-		energy_change.emit(v/max_energy)
+		current_energy = clampi(v,0,max_energy)
+		energy_change.emit(current_energy/max_energy)
 
 
 

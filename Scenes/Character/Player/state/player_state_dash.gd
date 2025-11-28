@@ -13,6 +13,7 @@ var dash_direction: Vector2 = Vector2.ZERO
 var is_charging: bool = true
 var is_dashing: bool = false
 var input_handler: InputHandler
+var current_data:Dictionary
 
 func enter(_data: Dictionary = {}) -> void:
 	# 消耗能量
@@ -39,10 +40,10 @@ func enter(_data: Dictionary = {}) -> void:
 	dash_direction = Vector2.ZERO if _data.is_empty() else _data.get("dash_direction", character.heading)
 	if _data.is_empty():
 		charge_timer.start()
+		animation.play("dash_charge")
 	else:
 		_execute_dash()
-
-	animation.play("dash_charge")
+	current_data = _data
 
 func exit() -> void:
 	# 清理状态
@@ -112,7 +113,8 @@ func _execute_dash() -> void:
 	
 	is_charging = false
 	is_dashing = true
-	
+	if current_data.get("not_emit",true):
+		GameEvents.player_dash.emit()
 
 	var dash_speed = character.dash_speed
 	

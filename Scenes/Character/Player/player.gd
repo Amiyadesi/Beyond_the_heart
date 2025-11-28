@@ -132,7 +132,7 @@ func on_pre_build_pressed() -> void:
 func bounce(direction: Vector2) -> void:
 	# 直接用传入方向作为反弹方向，实现任意方向反弹
 	var dash_direction = direction.normalized()
-	change_dash(dash_direction)
+	state_machine.change_state("dash", {"dash_direction": direction,"not_emit": false})
 	set_dash(true)
 	set_jump(true)
 
@@ -140,8 +140,7 @@ func set_paused(bo: bool):
 	super.set_paused(bo)
 	can_interact = !bo
 
-func change_dash(direction: Vector2) -> void:
-	state_machine.change_state("dash", {"dash_direction": direction})
+	
 
 func create_canying() -> void:
 	if is_dash:

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://lt612gclkf5e"]
+
+[ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="1_bnhf4"]
+[ext_resource type="Script" uid="uid://kpedvwhapq7j" path="res://Scenes/Stage/stage_organ/change_with_dash_block.gd" id="1_ha7hx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha7hx"]
+size = Vector2(60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1abnq"]
+atlas = ExtResource("1_bnhf4")
+region = Rect2(80, 80, 80, 80)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+script = ExtResource("1_ha7hx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_ha7hx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(30, 30)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("AtlasTexture_1abnq")
