@@ -17,12 +17,11 @@ func _ready() -> void:
 	Global.player.global_position = spawn_point.global_position
 	current_npc.change_emotion(Npc.Emotion.CALM)
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
-	GameEvents.player_died.connect(on_player_died, CONNECT_ONE_SHOT)
+	SaveManager.save_game()
 	GameEvents.stage_entered.emit()
 
 
-func on_player_died() -> void:
-	get_parent().stage_end.emit()
+
 	
 
 
@@ -35,6 +34,8 @@ func delete_dialogue_area(count: int) -> void:
 	current_count = count
 	for i in range(0,current_count):
 		dialogue_area[i].queue_free()
+	current_npc.scale.x = -1
+
 
 
 

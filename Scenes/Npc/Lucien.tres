@@ -51,23 +51,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_ateym")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_dwwwt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_e5h7j")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_dslll")
-}],
-"loop": false,
-"name": &"on_head",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("9_alyhu")
 }, {
 "duration": 1.0,
@@ -81,5 +64,22 @@ animations = [{
 }],
 "loop": true,
 "name": &"think",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ateym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dwwwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e5h7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dslll")
+}],
+"loop": false,
+"name": &"up_head",
 "speed": 5.0
 }]

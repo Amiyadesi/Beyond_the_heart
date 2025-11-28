@@ -19,6 +19,7 @@ enum Emotion{
 @export var dialogue_resource: DialogueResource
 @export var dialogue_start: String = "start"
 @export var sprite_frames: SpriteFrames
+@export var start_animation: StringName = "idle"
 @export var custom_scale: Vector2
 @export var current_emotion:Emotion
 @export var max_talk: int
@@ -34,6 +35,7 @@ var current_count: int = 0
 
 func _ready() -> void:
 	animated_sprite_2d.sprite_frames = sprite_frames
+	animated_sprite_2d.play(start_animation)
 	animated_sprite_2d.material = DissolveShader.duplicate()
 	DialogHandler.dialogue_end.connect(on_dialogue_end)
 
@@ -46,8 +48,8 @@ func action() -> void :
 
 func change_animate(ani_name:String) -> void:
 	animated_sprite_2d.play(ani_name)
-	if ani_name in ["on_head","down_head"]:
-		pass
+	if ani_name in ["up_head","down_head"]:
+		await animated_sprite_2d.animation_finished
 
 func _process(delta: float) -> void :
 	set_heading()
@@ -76,6 +78,7 @@ func on_dialogue_end(cur_id: String) -> void:
 
 func on_save_game(saves_data:Array[SavedData]) -> void:
 	var save_data = SavedData.new()
+	save_data.id = npc_id
 	save_data.current_count = current_count
 	saves_data.append(save_data)
 

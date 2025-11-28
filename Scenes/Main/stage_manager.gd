@@ -26,7 +26,7 @@ var _is_transitioning: = false
 
 func _ready() -> void :
 	await get_parent().ready
-	stage_end.connect(relode_current_stage)
+	GameEvents.player_died.connect(relode_current_stage)
 	_preload_stages()
 	if !debug:
 		if Global.current_stage_name != "":
@@ -64,7 +64,7 @@ func change_stage(stage_name: String) -> void :
 
 	_is_transitioning = true
 	#MusicPlayer.play_sfx("ChangeScene")
-
+	
 	
 	var old_stage_name = Global.current_stage_name
 	var stage_path = _stage_cache.get(stage_name)
@@ -81,16 +81,17 @@ func change_stage(stage_name: String) -> void :
 	await transition.transition_end
 	if current_stage:
 		current_stage.queue_free()
+		await current_stage.tree_exited
 	Global.main.current_npc = new_stage.current_npc
 	bgm_player.stream = new_stage.stage_bgm
 	bgm_player.play()
 	
 	DialogHandler.current_stage = new_stage
+	if old_stage_name != stage_name:
+		GameEvents.stage_changed.emit()
 	add_child(new_stage)
 	current_stage = new_stage
 	Global.current_stage_name = stage_name
-	if old_stage_name != stage_name:
-		GameEvents.stage_changed.emit()
 
 		
 	

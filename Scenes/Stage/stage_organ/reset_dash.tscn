@@ -1,10 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://iosjf8t63ods"]
+[gd_scene load_steps=6 format=3 uid="uid://iosjf8t63ods"]
 
 [ext_resource type="Script" uid="uid://ck3oic1veio70" path="res://Scenes/Stage/stage_organ/reset_dash.gd" id="1_mhjck"]
 [ext_resource type="Texture2D" uid="uid://b40ktri7lmeqj" path="res://assets/character/ResetDash.png" id="2_s20fl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vynh8"]
 radius = 15.0
+
+[sub_resource type="Gradient" id="Gradient_s20fl"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nxe7h"]
+gradient = SubResource("Gradient_s20fl")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="ResetDash" type="Area2D"]
 collision_layer = 0
@@ -19,3 +27,8 @@ texture = ExtResource("2_s20fl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_vynh8")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(30, 30)
+texture = SubResource("GradientTexture2D_nxe7h")
+texture_scale = 2.0

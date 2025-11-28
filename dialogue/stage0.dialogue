@@ -21,6 +21,7 @@ elif current_npc.current_count == 1:
 elif current_npc.current_count == 2:
 	Lucien: [wave amp=25 freq=5]...还在吗?[/wave][next=auto]
 	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
 	Lucien: 小时候，他们夸我为‘画画的天才’，可是随着病情加重，我的称号变了……
 	Lucien: 他们开始说什么‘身残志坚’，媒体用‘短命的奇才’把我推上了头条.
 	Lucien: 可是我不需要这样的怜悯……如果我不是‘被可怜的孩子’，我的画还有人愿意看吗？
@@ -28,8 +29,11 @@ elif current_npc.current_count == 2:
 	Lucien: [wave amp=25 freq=5]......[/wave]
 elif current_npc.current_count == 3:
 	Anchor: 我来到你身边了,不要害怕,相信你自己!
+	do current_npc.change_animate("up_head")
 	Lucien: ...或许吧...[next=auto]
 	Lucien: [shake rate=20 level=10]不对!!![/shake]
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
 	Lucien: 骗人...[shake rate=20 level=10]为什么你们这些大人都喜欢骗人![/shake][next=auto]
 	Lucien: 我的作品如果失去了我的背景，怎么会得到他人的认可？[next=auto]
 	Lucien: [shake rate=20 level=10]你们自始至终都只是同情我这个人罢了![/shake]

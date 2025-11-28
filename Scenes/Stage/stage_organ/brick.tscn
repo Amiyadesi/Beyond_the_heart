@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b8i3xbq6smaij"]
+[gd_scene load_steps=6 format=3 uid="uid://b8i3xbq6smaij"]
 
 [ext_resource type="Script" uid="uid://b5jhl2o6lvxib" path="res://Scenes/Stage/stage_organ/brick.gd" id="1_nr7i7"]
 
@@ -7,6 +7,14 @@ size = Vector2(60, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nr7i7"]
 size = Vector2(60, 10)
+
+[sub_resource type="Gradient" id="Gradient_nag5n"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_erou2"]
+gradient = SubResource("Gradient_nag5n")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Brick" type="RigidBody2D"]
 collision_layer = 17
@@ -23,3 +31,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(30, 60)
 shape = SubResource("RectangleShape2D_nr7i7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_erou2")
+centered = false

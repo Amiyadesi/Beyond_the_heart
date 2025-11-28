@@ -25,7 +25,7 @@ func _ready() -> void:
 	continue_button.pressed.connect(on_continue_pressed)
 	quit_button.pressed.connect(on_quit_pressed)
 	thanks_button.pressed.connect(on_thanks_pressed)
-	if Global.current_setting["MODE"] == 1:
+	if Global.current_setting.get("MODE", 1) == 1:
 		mode_button.text_label.text = "地狱模式"
 	else:
 		mode_button.text_label.text = "宝宝模式"

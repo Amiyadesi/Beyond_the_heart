@@ -5,7 +5,6 @@ var set_dic: Dictionary = {}
 signal is_load_over
 
 func _init() -> void :
-	GameEvents.stage_changed.connect(save_game)
 	GameEvents.set_end.connect(save_set)
 
 
@@ -53,7 +52,7 @@ func load_set() -> void :
 func load_stage() -> void:
 	var saved_game: SaveGame = load("user://savegame.tres")
 	for save_data:SavedData in saved_game.saved_data:
-		if save_data.current_count != 0:
+		if save_data.current_count != 0 && save_data.id == DialogHandler.current_stage.current_npc.npc_id:
 			DialogHandler.current_stage.current_npc.on_load_game(save_data)
 		elif save_data.current_energy != 0:
 			Global.player.on_load_game(save_data)
@@ -66,7 +65,7 @@ func load_game() -> bool :
 		DialogHandler.star = saved_game.current_star
 		await GameEvents.stage_entered
 		for save_data:SavedData in saved_game.saved_data:
-			if save_data.current_count != 0:
+			if save_data.current_count != 0 && save_data.id == DialogHandler.current_stage.current_npc.npc_id:
 				DialogHandler.current_stage.current_npc.on_load_game(save_data)
 			elif save_data.current_energy != 0:
 				Global.player.on_load_game(save_data)
