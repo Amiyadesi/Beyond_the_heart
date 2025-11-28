@@ -35,8 +35,6 @@ func delete_dialogue_area(count: int) -> void:
 	current_count = count
 	for i in range(0,current_count):
 		dialogue_area[i].queue_free()
-	current_npc.scale.x = -1
-
 
 
 

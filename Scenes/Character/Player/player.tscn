@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://br43ptpui8ikh"]
+[gd_scene load_steps=44 format=3 uid="uid://br43ptpui8ikh"]
 
 [ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
 [ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cieo2nilhp3n6" path="res://assets/player/zhujue_tiaoyue-Sheet.png" id="18_lmb3p"]
 [ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="19_fp5qo"]
 [ext_resource type="Texture2D" uid="uid://bub61wq61jlrb" path="res://assets/player/zhujue_qitiao-Sheet.png" id="20_egstc"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="21_4tefb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjpqm"]
 size = Vector2(10, 16)
@@ -516,6 +517,42 @@ _data = {
 &"pre_jump": SubResource("Animation_urylx")
 }
 
+[sub_resource type="Curve" id="Curve_hnqeb"]
+_data = [Vector2(0.0035971254, 0.0054005384), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8okdc"]
+curve = SubResource("Curve_hnqeb")
+
+[sub_resource type="Gradient" id="Gradient_wdcps"]
+offsets = PackedFloat32Array(0, 0.11666667, 0.225, 0.37083334, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q2jih"]
+gradient = SubResource("Gradient_wdcps")
+
+[sub_resource type="Curve" id="Curve_lmb3p"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.32374102, 1), 0.0, 0.0, 0, 0, Vector2(0.6510791, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_fp5qo"]
+curve = SubResource("Curve_lmb3p")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_egstc"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+angle_curve = SubResource("CurveTexture_8okdc")
+spread = 0.0
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+damping_min = 100.00001
+damping_max = 100.00001
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_fp5qo")
+color_ramp = SubResource("GradientTexture1D_q2jih")
+
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("state_machine") groups=["Can_Save"]]
 collision_layer = 2
 script = ExtResource("1_txux2")
@@ -561,7 +598,6 @@ region_rect = Rect2(16, 16, 96, 96)
 [node name="HealthComponent" parent="Body" instance=ExtResource("3_ekltf")]
 unique_name_in_owner = true
 scale = Vector2(6.45503, 6.45503)
-max_health = 200.0
 
 [node name="InterActArea" type="Area2D" parent="Body"]
 collision_layer = 0
@@ -590,3 +626,77 @@ animation_player = NodePath("../AnimationPlayer")
 libraries = {
 &"": SubResource("AnimationLibrary_2qpe4")
 }
+
+[node name="ParticlesManager" type="Node2D" parent="."]
+position = Vector2(0, -60)
+
+[node name="DeathParticles" type="GPUParticles2D" parent="ParticlesManager"]
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles2" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 0.7853982
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles3" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 1.5707964
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles4" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 2.3561945
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles5" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 3.1415927
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles6" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 3.9269907
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles7" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 4.712389
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")
+
+[node name="DeathParticles8" type="GPUParticles2D" parent="ParticlesManager"]
+rotation = 5.67232
+emitting = false
+amount = 1
+texture = ExtResource("21_4tefb")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_egstc")

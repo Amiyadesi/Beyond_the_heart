@@ -33,35 +33,35 @@ func _apply_damage_direct(damage_amount: float, attacker: Character = null) -> v
 
 	
 	if damage_amount > 0:
-		var floating_text :Node2D= Floating_Text_Scene.instantiate()
-		Global.main.foreground.add_child(floating_text)
-		var randf_rotation = Mathf.create_randf_offset(30)
-		floating_text.modulate = Color.CRIMSON
-		floating_text.global_position = global_position + Vector2.UP.rotated(randf_rotation) * 16
-		floating_text.rotation = randf_rotation
-		var format_string = "%0.1f"
-		if round(damage_amount) == damage_amount:
-			format_string = "%0.0f"
-		floating_text.start(format_string % damage_amount)
+		#var floating_text :Node2D= Floating_Text_Scene.instantiate()
+		#Global.main.foreground.add_child(floating_text)
+		#var randf_rotation = Mathf.create_randf_offset(30)
+		#floating_text.modulate = Color.CRIMSON
+		#floating_text.global_position = global_position + Vector2.UP.rotated(randf_rotation) * 16
+		#floating_text.rotation = randf_rotation
+		#var format_string = "%0.1f"
+		#if round(damage_amount) == damage_amount:
+			#format_string = "%0.0f"
+		#floating_text.start(format_string % damage_amount)
 		health_changed.emit(get_health_percent())
 	else:
-		var floating_text :Node2D= Floating_Text_Scene.instantiate()
-		Global.main.foreground.add_child(floating_text)
-		var randf_rotation = Mathf.create_randf_offset(30)
-		floating_text.modulate = Color.CHARTREUSE
-		floating_text.global_position = global_position + Vector2.UP.rotated(randf_rotation) * 16
-		floating_text.rotation = randf_rotation
-		var format_string = "%0.1f"
-		if round(damage_amount) == damage_amount:
-			format_string = "%0.0f"
-		floating_text.start(format_string % damage_amount)
+		#var floating_text :Node2D= Floating_Text_Scene.instantiate()
+		#Global.main.foreground.add_child(floating_text)
+		#var randf_rotation = Mathf.create_randf_offset(30)
+		#floating_text.modulate = Color.CHARTREUSE
+		#floating_text.global_position = global_position + Vector2.UP.rotated(randf_rotation) * 16
+		#floating_text.rotation = randf_rotation
+		#var format_string = "%0.1f"
+		#if round(damage_amount) == damage_amount:
+			#format_string = "%0.0f"
+		#floating_text.start(format_string % damage_amount)
 		health_changed.emit(get_health_percent())
 	
-	Callable(func():
-		if current_health == 0:
-			died.emit()
+	#Callable(func():
+		#if current_health == 0:
+			#died.emit()
 			#if owner is Player:
 				#GameEvents.player_death.emit()
-			owner.queue_free()
-	).call_deferred()
+			#owner.queue_free()
+	#).call_deferred()
 	

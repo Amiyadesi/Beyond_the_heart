@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://oi20uf5uaitw"]
+[gd_scene load_steps=0 format=3 uid="uid://oi20uf5uaitw"]
 
 [node name="BounceConpment" type="Area2D"]
 collision_layer = 0

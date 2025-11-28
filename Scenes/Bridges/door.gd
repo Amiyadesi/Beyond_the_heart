@@ -3,10 +3,10 @@ extends StaticBody2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
-func _ready() -> void:
-	var button :OrganButton= get_tree().get_first_node_in_group("button")
-	button.pressed.connect(_on_button_pressed)
-	button.released.connect(_on_button_released)
+#func _ready() -> void:
+	#var button :OrganButton= get_tree().get_first_node_in_group("button")
+	#button.pressed.connect(_on_button_pressed)
+	#button.released.connect(_on_button_released)
 
 
 func _on_button_pressed() -> void:
