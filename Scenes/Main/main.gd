@@ -14,12 +14,7 @@ const BRIDGE_SIZE :Vector2= Vector2(60,60)
 @onready var kill_zone: Area2D = $KillZone
 @onready var ui: UI = $UI
 
-var current_npc:Npc:
-	set(v):
-		if current_npc != v:
-			current_npc = v
-			divider_line.current_npc = v
-			current_npc.npc_emotion_changed.connect(on_npc_emotion_changed)
+var current_npc:Npc
 var start_build:bool
 var input_index:int = -1
 var is_emit:bool
@@ -43,24 +38,26 @@ func _ready() -> void:
 		)
 	GameEvents.stage_entered.connect(func():
 		camera_2d.top_level = false
-		divider_half()
+		current_npc = get_tree().get_first_node_in_group("npc")
+		current_npc.npc_emotion_changed.connect(on_npc_emotion_changed)
 	)
-	kill_zone.body_entered.connect(func(body:Node2D): Global.player.die())
+	kill_zone.body_entered.connect(func(body:Node2D): GameEvents.player_died.emit())
 	sub_viewport.world_2d = get_viewport().world_2d
 
 
 func _process(delta: float) -> void:
 	if camera_2d.top_level:
 		camera_2d.global_position.y = Global.player.global_position.y
-	if camera_2d_2.global_position.x - Global.player.global_position.x < 640 && !is_emit:
+	if camera_2d_2.global_position.x - Global.player.global_position.x < 640 && !is_emit && !is_seven:
 		is_emit = true
 		current_npc.npc_in_screen.emit()
 		subviewport_texture.visible = false
-		current_npc.action()
+	elif camera_2d_2.global_position.x - Global.player.global_position.x < 640 && !is_emit && is_seven:
+		is_emit = true
+		current_npc.npc_in_screen.emit()
+		subviewport_texture.visible = false
 	if start_build:
 		mouse_cell_pos = Vector2i(get_global_mouse_position()/BRIDGE_SIZE)
-		if mouse_cell_pos.x < 0:
-			mouse_cell_pos.x -= 1 
 		var base_pos = mouse_cell_pos*BRIDGE_SIZE.x
 		fack_bridge.global_position = base_pos
 		fack_bridge.texture = ui.get_select_bridge().get_texture()

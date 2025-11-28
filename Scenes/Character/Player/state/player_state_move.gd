@@ -3,17 +3,15 @@ class_name PlayerStateMove
 
 # 重构后的玩家移动状态 - 简化逻辑，分离关注点
 
+const COYOTE_TIME: float = 0.15  # 使用秒而非毫秒
 const MIN_JUMP_TIME: float = 0.1  # 最小跳跃时间
 
-var coyote_duration: float = 0.2  # 使用秒而非毫秒
 var coyote_timer: float = 0.0
 var is_falling: bool = false
 var input_handler: InputHandler
 var jump_press_time: float = 0
 
 func enter(_data: Dictionary = {}) -> void:
-	if Global.current_setting["MODE"] == 0:
-		coyote_duration = 0.3
 	animation.play("idle")
 	character.can_jump = true
 	character.can_dash = true
@@ -78,7 +76,7 @@ func _on_jump_released() -> void:
 # 更新土狼时间
 func _update_coyote_time(delta: float) -> void:
 	if character.is_on_floor():
-		coyote_timer = coyote_duration
+		coyote_timer = COYOTE_TIME
 		is_falling = false
 	else:
 		coyote_timer = max(0.0, coyote_timer - delta)

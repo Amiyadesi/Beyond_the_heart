@@ -7,7 +7,7 @@ signal dialogue_end(id:String)
 ## 对话变量
 var star:int
 var current_npc:Npc
-var current_stage:BaseStage
+var current_stage:Node2D
 
 func dialogue_st(id:String, is_pause:bool=true) -> void:
 	dialogue_start.emit(id,is_pause)

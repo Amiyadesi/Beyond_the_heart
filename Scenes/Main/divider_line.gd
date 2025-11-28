@@ -15,10 +15,7 @@ var fake_pos: Vector2:
 		global_position = v
 		position_change.emit(v+Vector2(20,0))
 
-var current_npc:Npc:
-	set(v):
-		current_npc = v
-		current_npc.npc_in_screen.connect(on_current_npc_in_screen)
+var current_npc:Npc
 
 func _ready() -> void:
 	GameEvents.stage_entered.connect(on_stage_entered)
@@ -44,8 +41,8 @@ func on_stage_entered() -> void:
 	.set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(direct,"modulate:a",1,0.3).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.chain()
-	
-	
+	current_npc = get_tree().get_first_node_in_group("npc")
+	current_npc.npc_in_screen.connect(on_current_npc_in_screen)
 	
 
 func on_current_npc_in_screen() -> void:

@@ -28,7 +28,7 @@ enum Emotion{
 @onready var body: Node2D = $Body
 @onready var animated_sprite_2d: AnimatedSprite2D = $Body/AnimatedSprite2D
 
-var current_count: int = 0
+var current_count: int
 
 
 
@@ -74,6 +74,7 @@ func on_dialogue_end(cur_id: String) -> void:
 	if current_count == max_talk:
 		exit()
 
+<<<<<<< HEAD
 func on_save_game(saves_data:Array[SavedData]) -> void:
 	var save_data = SavedData.new()
 	save_data.current_count = current_count
@@ -86,6 +87,8 @@ func on_load_game(save_data:SavedData) -> void:
 	current_count = save_data.current_count
 	DialogHandler.current_stage.delete_dialogue_area(current_count)
 
+=======
+>>>>>>> b45af4bce3505efbc4114dc8fec3150f39ea547d
 func exit() -> void:
 	var tween = create_tween()
 	tween.tween_property(animated_sprite_2d.material, "shader_parameter/progress", 1.4,0.3).from(-1.3)\

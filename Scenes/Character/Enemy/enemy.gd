@@ -522,7 +522,6 @@ func create_canying() -> void:
 			"vframes",
 			"frame",
 			"scale",
-			"modulate"
 		]
 		
 		for i in properties:

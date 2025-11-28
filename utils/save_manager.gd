@@ -46,8 +46,7 @@ func load_set() -> void :
 		Global.current_setting = {
 			"BGM": 0.5, 
 			"SFX": 0.5, 
-			"SIZE": Vector2(1280,720),
-			"MODE": 1,
+			"SIZE": Vector2(1280,720), 
 		}
 
 func load_stage() -> void:
@@ -63,7 +62,11 @@ func load_game() -> bool :
 	var saved_game: SaveGame = load("user://savegame.tres")
 	if saved_game != null:
 		Global.current_stage_name = saved_game.current_stage_name
+<<<<<<< HEAD
 		DialogHandler.star = saved_game.current_star
+=======
+		GameEvents.stage_changed.emit(saved_game.current_stage_name)
+>>>>>>> b45af4bce3505efbc4114dc8fec3150f39ea547d
 		await GameEvents.stage_entered
 		for save_data:SavedData in saved_game.saved_data:
 			if save_data.current_count != 0:
