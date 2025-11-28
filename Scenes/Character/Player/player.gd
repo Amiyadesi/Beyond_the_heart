@@ -67,7 +67,7 @@ func _ready() -> void:
 
 	state_machine.start("move")
 	
-	if Global.current_setting["MODE"] == 0:
+	if Global.current_setting.get("MODE",1) == 0:
 		jump_speed *= 1.1
 		dash_speed *= 1.1
 	

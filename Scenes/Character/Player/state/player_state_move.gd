@@ -12,7 +12,7 @@ var input_handler: InputHandler
 var jump_press_time: float = 0
 
 func enter(_data: Dictionary = {}) -> void:
-	if Global.current_setting["MODE"] == 0:
+	if Global.current_setting.get("MODE",1) == 0:
 		coyote_duration = 0.3
 	animation.play("idle")
 	character.can_jump = true
