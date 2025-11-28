@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://5rtpxtejelh8"]
+
+[ext_resource type="Script" uid="uid://cp32omg2dkadt" path="res://Scenes/Stage/stage_organ/check_point.gd" id="1_5pmk3"]
+
+[node name="CheckPoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_5pmk3")

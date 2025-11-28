@@ -20,6 +20,7 @@ elif current_npc.current_count == 1:
 	旁白: 祝你好运,Anchor.
 elif current_npc.current_count == 2:
 	Lucien: [wave amp=25 freq=5]...还在吗?[/wave][next=auto]
+	do current_npc.change_animate("down_head")
 	Lucien: 小时候，他们夸我为‘画画的天才’，可是随着病情加重，我的称号变了……
 	Lucien: 他们开始说什么‘身残志坚’，媒体用‘短命的奇才’把我推上了头条.
 	Lucien: 可是我不需要这样的怜悯……如果我不是‘被可怜的孩子’，我的画还有人愿意看吗？

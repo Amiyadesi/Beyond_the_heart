@@ -1,0 +1,85 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3 uid="uid://2cdnefc1tfh8"]
+
+[ext_resource type="Texture2D" uid="uid://copiqo3n5vrjo" path="res://assets/lucien/lucien抬头/lucien_taitou1.png" id="1_ateym"]
+[ext_resource type="Texture2D" uid="uid://c1avxc8ykruxr" path="res://assets/lucien/lucien抬头/lucien_taitou2.png" id="2_dwwwt"]
+[ext_resource type="Texture2D" uid="uid://6aqvo7frb3s" path="res://assets/lucien/lucien抬头/lucien_taitou3.png" id="3_e5h7j"]
+[ext_resource type="Texture2D" uid="uid://bxdvefp3capub" path="res://assets/lucien/lucien抬头/lucien_taitou4.png" id="4_dslll"]
+[ext_resource type="Texture2D" uid="uid://bsuybqah7ivf6" path="res://assets/lucien/lucien待机/lucien_daiji1.png" id="5_8gbtn"]
+[ext_resource type="Texture2D" uid="uid://obk66sgrp6hl" path="res://assets/lucien/lucien待机/lucien_daiji2.png" id="6_phdfm"]
+[ext_resource type="Texture2D" uid="uid://bh5bv4u5v6bjs" path="res://assets/lucien/lucien待机/lucien_daiji3.png" id="7_oxsic"]
+[ext_resource type="Texture2D" uid="uid://wfm51udltqeb" path="res://assets/lucien/lucien待机/lucien_daiji4.png" id="8_4gb7h"]
+[ext_resource type="Texture2D" uid="uid://bxcbw6ecysdqk" path="res://assets/lucien/lucien思考/lucien_ditousikao1.png" id="9_alyhu"]
+[ext_resource type="Texture2D" uid="uid://c6m6inpqbgmkt" path="res://assets/lucien/lucien思考/lucien_ditousikao2.png" id="10_vbvft"]
+[ext_resource type="Texture2D" uid="uid://citxao21tysdq" path="res://assets/lucien/lucien思考/lucien_ditousikao3.png" id="11_plltd"]
+[ext_resource type="Texture2D" uid="uid://vlgawe4w3o12" path="res://assets/lucien/lucien思考/lucien_ditousikao4.png" id="12_yabvx"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dslll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e5h7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dwwwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_ateym")
+}],
+"loop": false,
+"name": &"down_head",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8gbtn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_phdfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_oxsic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4gb7h")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ateym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dwwwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e5h7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dslll")
+}],
+"loop": false,
+"name": &"on_head",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_alyhu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vbvft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_plltd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yabvx")
+}],
+"loop": true,
+"name": &"think",
+"speed": 5.0
+}]

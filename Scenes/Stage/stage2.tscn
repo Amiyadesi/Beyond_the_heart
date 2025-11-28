@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://cywxqb2ae46lx"]
+[gd_scene load_steps=29 format=4 uid="uid://cywxqb2ae46lx"]
 
 [ext_resource type="Script" uid="uid://bvm2jtlj3vyv3" path="res://Scenes/Stage/stage_2.gd" id="1_f8kco"]
 [ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="2_3sdc0"]
@@ -13,9 +13,11 @@
 [ext_resource type="PackedScene" uid="uid://cyhb2p087x10c" path="res://Scenes/Bridges/door.tscn" id="7_huch1"]
 [ext_resource type="Texture2D" uid="uid://d3xv7ctvevqdi" path="res://assets/bg_and_tiles/dixing.png" id="9_f8kco"]
 [ext_resource type="Resource" uid="uid://cs53odgry8ap6" path="res://dialogue/stage1.dialogue" id="9_o5ury"]
+[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien.tres" id="10_amqu5"]
 [ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="10_bswcx"]
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="15_bswcx"]
 [ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Stage/stage_organ/dash_generate.tscn" id="16_o5ury"]
+[ext_resource type="Shader" uid="uid://cwj8433hj60xl" path="res://resources/shader/wave.gdshader" id="17_0yn43"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_0ibn3"]
 tile_data = PackedInt32Array(0, 3, 0, 65536, 786436, 4, 131072, 3, 4, 1, 262148, 8, 65537, 262148, 4, 131073, 262148, 0, 2, 262148, 8, 65538, 262148, 4, 131074, 262148, 0, 3, 262148, 8, 65539, 262148, 4, 131075, 262148, 0, 4, 262148, 8, 65540, 262148, 4, 131076, 262148, 0, 5, 262148, 8, 65541, 262148, 4, 131077, 262148, 0, 6, 262147, 0, 65542, 4, 4, 131078, 262147, 4)
@@ -193,6 +195,21 @@ size = Vector2(20, 720)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0yn43"]
 size = Vector2(660, 20)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_amqu5"]
+shader = ExtResource("17_0yn43")
+shader_parameter/speed = 0.2
+shader_parameter/frequency_y = 5.0
+shader_parameter/frequency_x = 0.0
+shader_parameter/amplitude_y = 3.0
+shader_parameter/amplitude_x = 0.0
+shader_parameter/inclination = 0.0
+
+[sub_resource type="Gradient" id="Gradient_c1cbb"]
+colors = PackedColorArray(0.9999997, 0.5278024, 0.08340586, 1, 0.929599, 0.48521996, 0.13502988, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0la4"]
+gradient = SubResource("Gradient_c1cbb")
+
 [node name="BaseStage" type="Node2D" node_paths=PackedStringArray("current_npc")]
 script = ExtResource("1_f8kco")
 push_speed = 1200.0
@@ -269,6 +286,7 @@ centered = false
 position = Vector2(4920, 420)
 npc_id = "3"
 dialogue_resource = ExtResource("9_o5ury")
+sprite_frames = ExtResource("10_amqu5")
 custom_scale = Vector2(1, 1)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
@@ -333,6 +351,13 @@ shape = SubResource("RectangleShape2D_0yn43")
 
 [node name="DashGenerate" parent="." instance=ExtResource("16_o5ury")]
 position = Vector2(1560, 240)
-generate_time = 3.0
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_amqu5")
+position = Vector2(-360, 960)
+scale = Vector2(1, -1)
+color = Color(1, 0.61960787, 1, 1)
+texture = SubResource("GradientTexture2D_d0la4")
+polygon = PackedVector2Array(0, 0, 60.674744, 0, 121.111084, 0, 181.13348, 0, 237.84427, 0, 298.69455, 0, 359.1309, 0, 1383.3081, 0, 1441.9749, 0, 1500.6415, 0, 1563.3081, 0, 1619.9749, 0, 1683.9749, 0, 1741.9749, 0, 1803.9749, 0, 1863.3081, 0, 1922.6415, 0, 1978.6415, 0, 2045.3081, 0, 6900, 0, 6900, 63.429077, 6900, 240, 4553.617, 240, 4500.174, 240, 4440.6694, 240, 4381.1655, 240, 4324.051, 240, 4259.037, 240, 4198.9824, 240, 4138.927, 240, 4080.525, 240, 4022.6733, 240, 3962.0676, 240, 3899.8083, 240, 3839.7532, 240, 3781.1367, 240, 3719.9797, 240, 3660.4756, 240, 3599.8696, 240, 3539.2632, 240, 3480.8613, 240, 3420.2554, 240, 3360.751, 240, 3298.4917, 240, 3243.5837, 239.99997, 3180.2231, 239.99997, 3121.2698, 239.99997, 3062.3167, 239.99997, 3001.7107, 239.99997, 2938.3496, 239.99997, 2883.8042, 239.99997, 2813.8318, 239.99997, 2760.0916, 240, 2701.4827, 240, 2641.4275, 240, 2580.8215, 240, 2523.5212, 240, 2460.7112, 240, 2400.1052, 240, 2340.05, 240, 2282.1987, 240, 2223.7966, 240, 2157.681, 240, 2100.3806, 240, 2044.9911, 240, 1981.3798, 240, 1919.772, 240, 1861.169, 240, 1799.0608, 240, 1739.7792, 240, 1681.3547, 240, 1621.5723, 240, 1559.9426, 240, 1500.8611, 240, 1442.2366, 240, 1379.6494, 240, 0, 240, 0, 32.34839)
 
 [editable path="ParallaxBackground"]

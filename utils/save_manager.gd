@@ -5,7 +5,7 @@ var set_dic: Dictionary = {}
 signal is_load_over
 
 func _init() -> void :
-	GameEvents.stage_entered.connect(save_game)
+	GameEvents.stage_changed.connect(save_game)
 	GameEvents.set_end.connect(save_set)
 
 
@@ -27,6 +27,7 @@ func save_game():
 	var saved_game: SaveGame = SaveGame.new()
 
 	saved_game.current_stage_name = Global.current_stage_name
+	saved_game.current_star = DialogHandler.star
 
 	var saved_data: Array[SavedData] = []
 	get_tree().call_group("Can_Save", "on_save_game", saved_data)
@@ -49,26 +50,26 @@ func load_set() -> void :
 			"MODE": 1,
 		}
 
-
+func load_stage() -> void:
+	var saved_game: SaveGame = load("user://savegame.tres")
+	for save_data:SavedData in saved_game.saved_data:
+		if save_data.current_count != 0:
+			DialogHandler.current_stage.current_npc.on_load_game(save_data)
+		elif save_data.current_energy != 0:
+			Global.player.on_load_game(save_data)
 
 
 func load_game() -> bool :
 	var saved_game: SaveGame = load("user://savegame.tres")
 	if saved_game != null:
-		#Global.current_screen.transition_state(TheGame.ScreenType.IN_GAME)
-		#await GameEvents.stage_changed
-		# get_tree().call_group("Can_Save", "on_before_load_game")
 		Global.current_stage_name = saved_game.current_stage_name
-		#GameEvents.stage_changed.emit(saved_game.current_stage_name)
+		DialogHandler.star = saved_game.current_star
 		await GameEvents.stage_entered
-		Global.player.on_load_game(saved_game.saved_data[0])
-		#for item in saved_game.saved_data:
-			#var scene = load(item.scene_path) as PackedScene
-			#var restored_node = scene.instantiate()
-			#Global.current_scene.add_child(restored_node)
-#
-			#if restored_node.has_method("on_load_game"):
-				#restored_node.on_load_game(item)
+		for save_data:SavedData in saved_game.saved_data:
+			if save_data.current_count != 0:
+				DialogHandler.current_stage.current_npc.on_load_game(save_data)
+			elif save_data.current_energy != 0:
+				Global.player.on_load_game(save_data)
 		return true
 	else:
 		return false

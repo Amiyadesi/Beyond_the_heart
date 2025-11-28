@@ -7,6 +7,7 @@ const STAGE_NAME := "stage"
 
 signal stage_end
 
+
 var _stage_array: = []
 
 var _stage_cache: = {}
@@ -25,7 +26,7 @@ var _is_transitioning: = false
 
 func _ready() -> void :
 	await get_parent().ready
-	GameEvents.player_died.connect(relode_current_stage)
+	stage_end.connect(relode_current_stage)
 	_preload_stages()
 	if !debug:
 		if Global.current_stage_name != "":
@@ -65,7 +66,7 @@ func change_stage(stage_name: String) -> void :
 	#MusicPlayer.play_sfx("ChangeScene")
 
 	
-
+	var old_stage_name = Global.current_stage_name
 	var stage_path = _stage_cache.get(stage_name)
 	if not stage_path:
 		push_error("Stage not found: " + stage_name)
@@ -88,7 +89,13 @@ func change_stage(stage_name: String) -> void :
 	add_child(new_stage)
 	current_stage = new_stage
 	Global.current_stage_name = stage_name
-	GameEvents.stage_entered.emit()
+	if old_stage_name != stage_name:
+		GameEvents.stage_changed.emit()
+		
+		
+	
+	
+
 
 
 
@@ -98,6 +105,9 @@ func change_stage(stage_name: String) -> void :
 
 func relode_current_stage() -> void:
 	change_stage(current_stage_name)
+	await GameEvents.stage_entered
+	SaveManager.load_stage()
+	
 
 func next_stage() -> void :
 	if not Global.current_stage_name:

@@ -2,7 +2,7 @@ extends Node2D
 
 const ResetDash := preload("uid://iosjf8t63ods")
 
-@export var generate_time:float
+@export var generate_time:float = 3.0
 
 var current_reset:Node2D = null
 

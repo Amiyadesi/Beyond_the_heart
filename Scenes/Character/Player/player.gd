@@ -19,8 +19,9 @@ enum State {
 @onready var input_handler: InputHandler = %InputHandler
 @onready var interact_area: Area2D = $Body/InterActArea
 @onready var particles_manager: Node2D = $ParticlesManager
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
-
+var is_dead:bool
 var last_input_position:Vector2
 var in_build:bool:
 	set(v):
@@ -182,10 +183,13 @@ func die() -> void:
 	var particles :Array = particles_manager.get_children()
 	for i in particles:
 		i.emitting = true
-	freeze()
-	can_pre_build = false
-	health_component.damage(health_component.max_health)
-	GameEvents.player_died.emit()
+	if !is_dead:
+		GameEvents.player_died.emit()
+		is_dead = true
+		freeze()
+		can_pre_build = false
+		health_component.damage(health_component.max_health)
+		set_paused(true)
 
 func on_stage_entered() -> void:
 	health_component.damage(-health_component.max_health)

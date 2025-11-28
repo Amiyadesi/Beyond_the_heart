@@ -26,14 +26,15 @@ enum Emotion{
 
 
 @onready var body: Node2D = $Body
-@onready var sprite_2d: Sprite2D = $Body/Sprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $Body/AnimatedSprite2D
 
 var current_count: int = 0
 
 
 
 func _ready() -> void:
-	sprite_2d.material = DissolveShader.duplicate()
+	animated_sprite_2d.sprite_frames = sprite_frames
+	animated_sprite_2d.material = DissolveShader.duplicate()
 	DialogHandler.dialogue_end.connect(on_dialogue_end)
 
 func action() -> void :
@@ -43,6 +44,10 @@ func action() -> void :
 		get_tree().current_scene.add_child(balloon)
 		balloon.start(dialogue_resource, dialogue_start)
 
+func change_animate(ani_name:String) -> void:
+	animated_sprite_2d.play(ani_name)
+	if ani_name in ["on_head","down_head"]:
+		pass
 
 func _process(delta: float) -> void :
 	set_heading()
@@ -69,11 +74,20 @@ func on_dialogue_end(cur_id: String) -> void:
 	if current_count == max_talk:
 		exit()
 
+func on_save_game(saves_data:Array[SavedData]) -> void:
+	var save_data = SavedData.new()
+	save_data.current_count = current_count
+	saves_data.append(save_data)
+
 func _exit_tree() -> void:
 	remove_from_group("npc")
 
+func on_load_game(save_data:SavedData) -> void:
+	current_count = save_data.current_count
+	DialogHandler.current_stage.delete_dialogue_area(current_count)
+
 func exit() -> void:
 	var tween = create_tween()
-	tween.tween_property(sprite_2d.material, "shader_parameter/progress", 1.4,0.3).from(-1.3)\
+	tween.tween_property(animated_sprite_2d.material, "shader_parameter/progress", 1.4,0.3).from(-1.3)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_callback(queue_free)

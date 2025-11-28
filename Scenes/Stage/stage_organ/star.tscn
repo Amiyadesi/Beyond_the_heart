@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpwwjavsa764b"]
+
+[ext_resource type="Script" uid="uid://c5gtm1i0aqfm0" path="res://Scenes/Stage/stage_organ/star.gd" id="1_4xkds"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij2xs"]
+radius = 20.0
+
+[node name="Star" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_4xkds")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_ij2xs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

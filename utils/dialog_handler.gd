@@ -5,6 +5,7 @@ signal dialogue_start(id:String,is_pause:bool)
 signal dialogue_end(id:String)
 
 ## 对话变量
+var star:int
 var current_npc:Npc
 var current_stage:BaseStage
 

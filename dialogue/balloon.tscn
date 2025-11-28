@@ -1,10 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://yus1loxriev2"]
+[gd_scene load_steps=11 format=3 uid="uid://yus1loxriev2"]
 
 [ext_resource type="Script" uid="uid://bx0faoy706jbh" path="res://dialogue/balloon.gd" id="1_hrjo7"]
 [ext_resource type="AudioStream" uid="uid://cbfeejaywbyai" path="res://dialogue/00002b17.wav" id="2_fud8g"]
 [ext_resource type="Shader" uid="uid://bagsr8d7x2gh0" path="res://resources/shader/nextstage.gdshader" id="3_3fodd"]
 [ext_resource type="Texture2D" uid="uid://o56n0rhoyyck" path="res://assets/character/Lucien.png" id="4_0hx7h"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="4_m3ccg"]
+
+[sub_resource type="Gradient" id="Gradient_0hx7h"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_267us"]
+gradient = SubResource("Gradient_0hx7h")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0hx7h"]
 shader = ExtResource("3_3fodd")
@@ -14,8 +20,9 @@ shader_parameter/frequencyStar = 0.1
 shader_parameter/sizeStar = 100.0
 shader_parameter/brightnessStar = 3.0
 shader_parameter/shineFrequencyStar = 8.0
-shader_parameter/transparencyStar = 0.0
+shader_parameter/transparencyStar = 0.999999977648
 shader_parameter/starIterations = 3
+shader_parameter/gradientB = SubResource("GradientTexture1D_267us")
 shader_parameter/frequencyBgStar = 0.996
 shader_parameter/shineFrequencyBgStar = 1.0
 shader_parameter/transparencyBgStar = 0.0
