@@ -367,6 +367,8 @@ shape = SubResource("RectangleShape2D_kw137")
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="Label" parent="." instance=ExtResource("22_ydioa")]
+offset_left = 960.0
+offset_top = 360.0
 offset_right = 1190.0
 offset_bottom = 424.0
 theme_override_font_sizes/font_size = 46
