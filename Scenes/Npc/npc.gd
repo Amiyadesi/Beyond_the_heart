@@ -36,7 +36,7 @@ var current_count: int = 0
 func _ready() -> void:
 	animated_sprite_2d.sprite_frames = sprite_frames
 	animated_sprite_2d.play(start_animation)
-	animated_sprite_2d.material = DissolveShader.duplicate()
+	animated_sprite_2d.material = DissolveShader.duplicate(true)
 	DialogHandler.dialogue_end.connect(on_dialogue_end)
 
 func action() -> void :

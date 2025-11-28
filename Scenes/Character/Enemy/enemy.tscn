@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bgimvqxglgxcv" path="res://conpoments/canying_component.tscn" id="2_rbkqn"]
 [ext_resource type="PackedScene" uid="uid://d1ot4iwo3y46x" path="res://conpoments/health_component.tscn" id="4_78sga"]
 [ext_resource type="Texture2D" uid="uid://b4xpqhqh0f26l" path="res://assets/player/zhujue_daiji-Sheet.png" id="4_ndbf6"]
-[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="6_p71i0"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/organ/white-circle.png" id="6_p71i0"]
 [ext_resource type="Texture2D" uid="uid://c3rhh771uflgv" path="res://assets/player/zhujue_chongci1-Sheet.png" id="7_fd3iu"]
 [ext_resource type="Texture2D" uid="uid://cco6r8i271afj" path="res://assets/player/zhujue_chongci-Sheet.png" id="7_p71i0"]
 [ext_resource type="Texture2D" uid="uid://b6dmql3snesr" path="res://assets/player/zhujue_chongci2-Sheet.png" id="8_fd3iu"]

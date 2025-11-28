@@ -7,9 +7,28 @@ const DIALOGUE_PITCHES = {
 	旁白 = 1.0,
 }
 
+const DIALOGUE_NAME_POS = {
+	Anchor = Vector2(16,9),
+	Lucien = Vector2(-26,6),
+	旁白 = Vector2(32,3),
+}
+
 const DIALOGUE_TEXTURE = {
 	Anchor = preload("res://assets/character/Anchor.png"),
 	Lucien = preload("res://assets/character/Lucien.png")
+}
+
+const DIALOGUE_BG_TEXTRUE = {
+	Anchor = {
+		BG = preload("res://assets/dialogue/zhujue_duihua.png"),
+		NAME = preload("res://assets/dialogue/zhujue_mingzi.png"),
+		HEAD = preload("res://assets/dialogue/zhujue_touxiang.png")
+		},
+	Lucien = {
+		BG = preload("res://assets/dialogue/lucien_duihua.png"),
+		NAME = preload("res://assets/dialogue/L_mingzi.png"),
+		HEAD = preload("res://assets/dialogue/L_touxiang.png")
+		},
 }
 
 
@@ -20,13 +39,16 @@ const DIALOGUE_TEXTURE = {
 @onready var balloon: ColorRect = $Balloon
 @onready var margin: MarginContainer = $Balloon / Margin
 @onready var character_portrait: TextureRect = $Balloon / Margin / HBox / Portrait / TextureRect
-@onready var character_label: RichTextLabel = $Balloon / Margin / HBox / VBox / CharacterLabel
+@onready var character_label: RichTextLabel = $Balloon/Margin/HBox/VBox/Control/CharacterLabel
 @onready var dialogue_label: DialogueLabel = $Balloon / Margin / HBox / VBox / DialogueLabel
 @onready var responses_menu: VBoxContainer = $Balloon / Margin / HBox / VBox / Responses
 @onready var portrait: Control = $Balloon/Margin/HBox/Portrait
 @onready var h_box: HBoxContainer = $Balloon/Margin/HBox
 @onready var v_box: VBoxContainer = $Balloon/Margin/HBox/VBox
 @onready var temp: Control = $Balloon/Margin/HBox/Temp
+@onready var bg_texture: TextureRect = $Balloon/BGtexture
+@onready var head_texture: TextureRect = $Balloon/Margin/HBox/Portrait/HeadTexture
+@onready var name_texture: TextureRect = $Balloon/Margin/HBox/Portrait/NameTexture
 
 
 var resource: DialogueResource
@@ -128,6 +150,12 @@ func change_balloon_visual() -> void:
 		change_haeding(Vector2.RIGHT)
 	elif dialogue_line.character == "Lucien":
 		change_haeding(Vector2.LEFT)
+	var dic :Dictionary = DIALOGUE_BG_TEXTRUE.get(dialogue_line.character,{})
+	if !dic.is_empty():
+		bg_texture.texture = dic.get("BG",null)
+		name_texture.texture = dic.get("NAME",null)
+		head_texture.texture = dic.get("HEAD",null)
+	character_label.position = DIALOGUE_NAME_POS.get(dialogue_line.character, Vector2.ZERO)
 	var texture :Texture2D= DIALOGUE_TEXTURE.get(dialogue_line.character, null)
 	if texture != null:
 		character_portrait.texture = texture
@@ -142,12 +170,23 @@ func change_haeding(heading: Vector2) -> void:
 	if heading == Vector2.RIGHT:
 		character_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		#dialogue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		# 这段代码示例要求当前脚本扩展的是 MarginContainer。
+		margin.add_theme_constant_override("margin_left", 0)
+		margin.add_theme_constant_override("margin_right", 40)
+		if name_texture.scale.x < 0:
+			name_texture.scale.x = -name_texture.scale.x
+			name_texture.position.x += 150
 		responses_menu.alignment = BoxContainer.ALIGNMENT_BEGIN
 		v_box.reparent(temp)
 		v_box.reparent(h_box,false)
 	elif heading == Vector2.LEFT:
 		character_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		#dialogue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		margin.add_theme_constant_override("margin_left", 40)
+		margin.add_theme_constant_override("margin_right", 0)
+		if name_texture.scale.x > 0:
+			name_texture.scale.x = -name_texture.scale.x
+			name_texture.position.x -= 150
 		responses_menu.alignment = BoxContainer.ALIGNMENT_END
 		portrait.reparent(temp)
 		portrait.reparent(h_box,false)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dk6ydwwv52y2h"]
 
 [ext_resource type="Script" uid="uid://bgelt64mqaudi" path="res://Scenes/Stage/stage_organ/spike.gd" id="1_mrlrp"]
-[ext_resource type="Texture2D" uid="uid://cleevci10bx7p" path="res://assets/trap.png" id="2_ujb1k"]
+[ext_resource type="Texture2D" uid="uid://cleevci10bx7p" path="res://assets/organ/trap.png" id="2_ujb1k"]
 
 [node name="Spike" type="Area2D" groups=["spike"]]
 collision_layer = 0

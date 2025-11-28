@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://cqwkcxe4jwroc"]
+
+[ext_resource type="Texture2D" uid="uid://bntasfqbmemtg" path="res://assets/lucien/lucien_ditousikao-Sheet.png" id="1_ftuld"]
+[ext_resource type="Texture2D" uid="uid://dj5uuucgh0mf" path="res://assets/lucien_normalize/lucien_ditousikao-Sheet.png" id="2_xk3m4"]
+
+[resource]
+diffuse_texture = ExtResource("1_ftuld")
+normal_texture = ExtResource("2_xk3m4")

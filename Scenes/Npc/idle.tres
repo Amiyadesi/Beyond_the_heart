@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://b1t0nsiwuuv7g"]
+
+[ext_resource type="Texture2D" uid="uid://c51hba5jh1kh0" path="res://assets/lucien/lucien_daiji-Sheet.png" id="1_2um03"]
+[ext_resource type="Texture2D" uid="uid://ds2pyoqvc4yxn" path="res://assets/lucien_normalize/lucien_daiji-Sheet.png" id="2_1sabo"]
+
+[resource]
+diffuse_texture = ExtResource("1_2um03")
+normal_texture = ExtResource("2_1sabo")

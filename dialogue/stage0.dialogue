@@ -8,7 +8,9 @@ if current_npc.current_count == 0:
 	旁白: 据家属报道,患者近期时常出现情绪恶化.
 	旁白: 确认...已进入患者的"内心拟象空间"
 	Lucien: "...有人来了..."
+	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
+	do Global.main.divider_half()
 	Lucien: 你是...怎么来到这里的?
 	Anchor: 这个说来话长...但是不用担心!
 	Anchor: 我是来帮助你的!这里只有你和我,所以有什么想说的话,你尽管说就好了
@@ -16,9 +18,11 @@ elif current_npc.current_count == 1:
 	Lucien: 我猜你们更愿意听：‘我虽然病弱，却依旧努力’之类的话吧？”
 	旁白: “检测到患者在谈到‘他人期待’时生理指标波动。可能长期依赖外部建立自我价值
 	旁白: 请继续深入，尝试让他正视自己的感受。
-	旁白: 提示,可以按下Q进入建造模式,通过吸收空间中的逸散能量组合成桥接近患者.
+	旁白: 提示,可以按下Q进入建造模式,通过吸收空间中的逸散能量组合成的桥接近患者.
 	旁白: 祝你好运,Anchor.
+	do Global.main.divider_seven()
 elif current_npc.current_count == 2:
+	do Global.main.divider_half()
 	Lucien: [wave amp=25 freq=5]...还在吗?[/wave][next=auto]
 	do current_npc.change_animate("down_head")
 	do current_npc.change_animate("think")
@@ -27,6 +31,7 @@ elif current_npc.current_count == 2:
 	Lucien: 可是我不需要这样的怜悯……如果我不是‘被可怜的孩子’，我的画还有人愿意看吗？
 	Anchor: 你的画值不值得看，你自己也十分清楚,如果是用心的艺术品,那么一定会有人欣赏的!
 	Lucien: [wave amp=25 freq=5]......[/wave]
+	do Global.main.divider_seven()
 elif current_npc.current_count == 3:
 	Anchor: 我来到你身边了,不要害怕,相信你自己!
 	do current_npc.change_animate("up_head")

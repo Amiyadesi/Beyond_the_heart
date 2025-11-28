@@ -6,5 +6,4 @@ func _ready() -> void:
 
 func on_body_entered(body: Node2D) -> void:
 	DialogHandler.star += 1
-	SaveManager.save_game()
 	queue_free()

@@ -43,7 +43,6 @@ func _ready() -> void:
 		)
 	GameEvents.stage_entered.connect(func():
 		camera_2d.top_level = false
-		divider_half()
 	)
 	kill_zone.body_entered.connect(func(body:Node2D): Global.player.die())
 	sub_viewport.world_2d = get_viewport().world_2d

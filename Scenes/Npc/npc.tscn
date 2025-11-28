@@ -24,8 +24,10 @@ script = ExtResource("1_hpw7y")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body"]
 sprite_frames = ExtResource("2_r2kpr")
-animation = &"up_head"
+animation = &"down_head"
 autoplay = "idle"
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-2, 7)

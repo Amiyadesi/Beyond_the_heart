@@ -24,7 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://cv2e3bs7ldmcr" path="res://assets/player_normalize/zhujue_chongci-Sheet.png" id="19_4ybcs"]
 [ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="19_fp5qo"]
 [ext_resource type="Texture2D" uid="uid://bub61wq61jlrb" path="res://assets/player/zhujue_qitiao-Sheet.png" id="20_egstc"]
-[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="21_4tefb"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/organ/white-circle.png" id="21_4tefb"]
 [ext_resource type="Texture2D" uid="uid://dhc76up4ojqtr" path="res://assets/player_normalize/zhujue_chongci2-Sheet.png" id="21_gfklj"]
 [ext_resource type="Texture2D" uid="uid://6ieoegm8co86" path="res://assets/player_normalize/zhujue_xialuo-Sheet.png" id="23_5nyuk"]
 [ext_resource type="Texture2D" uid="uid://cj0gdp2nx11gy" path="res://assets/player_normalize/zhujue_tiaoyue-Sheet.png" id="25_usi1v"]

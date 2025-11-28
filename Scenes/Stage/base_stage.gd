@@ -17,8 +17,8 @@ func _ready() -> void:
 	Global.player.global_position = spawn_point.global_position
 	current_npc.change_emotion(Npc.Emotion.CALM)
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
-	SaveManager.save_game()
 	GameEvents.stage_entered.emit()
+	SaveManager.save_game()
 
 
 
