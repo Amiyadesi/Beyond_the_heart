@@ -123,11 +123,9 @@ func on_pre_build_pressed() -> void:
 	if can_pre_build:
 		if in_build:
 			Engine.time_scale = 1
-			set_paused(false)
 			in_build = false
 		else:
 			Engine.time_scale = build_time_scale
-			set_paused(true)
 			in_build = true
 		
 
