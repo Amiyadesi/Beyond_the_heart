@@ -350,6 +350,9 @@ position = Vector2(3120, -120)
 [node name="Star" parent="." instance=ExtResource("19_s0nwa")]
 position = Vector2(3180, -120)
 
+[node name="Star2" parent="." instance=ExtResource("19_s0nwa")]
+position = Vector2(2280, 120)
+
 [node name="CheckPoint" parent="." instance=ExtResource("21_kw137")]
 position = Vector2(1680, 420)
 
