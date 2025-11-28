@@ -199,7 +199,7 @@ pattern_1 = SubResource("TileMapPattern_kw137")
 size = Vector2(20, 720)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68d1q"]
-size = Vector2(20, 300)
+size = Vector2(70, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kw137"]
 
@@ -366,7 +366,7 @@ position = Vector2(3180, -240)
 position = Vector2(1680, 420)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPoint"]
-position = Vector2(60, -120)
+position = Vector2(85, -120)
 shape = SubResource("RectangleShape2D_68d1q")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]

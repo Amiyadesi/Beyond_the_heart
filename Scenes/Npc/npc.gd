@@ -36,7 +36,7 @@ var current_count: int = 0
 func _ready() -> void:
 	animated_sprite_2d.sprite_frames = sprite_frames
 	animated_sprite_2d.play(start_animation)
-	animated_sprite_2d.material = DissolveShader.duplicate(true)
+	#animated_sprite_2d.material = DissolveShader.duplicate(true)
 	DialogHandler.dialogue_end.connect(on_dialogue_end)
 
 func action() -> void :
@@ -91,6 +91,7 @@ func on_load_game(save_data:SavedData) -> void:
 
 func exit() -> void:
 	var tween = create_tween()
-	tween.tween_property(animated_sprite_2d.material, "shader_parameter/progress", 1.4,0.3).from(-1.3)\
-	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	#tween.tween_property(animated_sprite_2d.material, "shader_parameter/progress", 1.4,0.3).from(-1.3)\
+	#.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self,"modulate:a",0,.3).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_callback(queue_free)
