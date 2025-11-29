@@ -3,12 +3,12 @@ do dialogue_st(current_npc.npc_id)
 if current_npc.current_count == 0:
 	do Global.main.divider_half()
 	旁白: 目标患者陷入躁狂状态,[wait=1]请小心谨慎.
-	Lucien: 我不需要他人!你也是![next=auto]
+	Lucien: 我不需要他人的怜悯!你也是![next=auto]
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
 	旁白: 患者情绪改变,逸散物质属性也随之改变.
 	旁白: 躁狂情况下的桥梁拥有了狂暴的排斥力.
-	旁白: 也许它能够帮助你脱困,去建造吧,Anchor.
+	旁白: 利用这一特性，越过岩浆湖吧！
 elif current_npc.current_count == 2:
 	do Global.main.divider_half()
 	do current_npc.change_animate("up_head")
@@ -24,7 +24,7 @@ elif current_npc.current_count == 3:
 	do Global.main.divider_half()
 	do current_npc.change_animate("up_head")
 	Lucien: 你还想来救赎我?可笑...[next=auto]
-	Lucien: 我的人生是一场即将灭亡的战斗，你也好，我也好，[shake rate=20 level=10]我们都阻止不了它的死去！[/shake]
+	Lucien: 我的人生是一场注定失败的战斗，你也好，我也好，[shake rate=20 level=10]我们都阻止不了它的摧残！[/shake]
 	Lucien: 我已经没什么能失去的了...
 	do current_npc.change_animate("down_head")
 	do current_npc.change_animate("think")
@@ -52,6 +52,7 @@ elif current_npc.current_count == 5:
 	Lucien: 可世界偏偏如此不公，我终究还是无法战胜病魔...只不过拖延死亡的进度罢了.
 	Anchor: 世界是荒谬的，毫无预兆的灾祸也许下一秒就会夺走某人的一切美好.
 	Anchor: 世界又是冰冷的，他既不告知我们存在的终极意义，也不回应我们的诉求.
+	Anchor: 也许在茫茫宇宙中，我们就算做再多的事也改变不了什么.
 	Anchor: 但是,我们可以选择自己对待这个世界的看法.
 	Anchor: 这个世界上有且只有一种真正的英雄主义.
 	Anchor: 那便是"认清"[wait=1]这个世界的真相后仍然选择"热爱"[wait=1]这个世界.
