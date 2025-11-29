@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://ddjqg01a5awfu"]
 
 [ext_resource type="Script" uid="uid://dpq5emr1q3vu1" path="res://Scenes/Stage/stage_organ/button.gd" id="1_71kgr"]
-[ext_resource type="Texture2D" uid="uid://4knvpunb8qkq" path="res://assets/character/PressedButton.png" id="2_sxxgw"]
-[ext_resource type="Texture2D" uid="uid://d24wyrx2t60ou" path="res://assets/character/ReleaseButton.png" id="3_5p6mv"]
+[ext_resource type="Texture2D" uid="uid://4knvpunb8qkq" path="res://assets/organ/PressedButton.png" id="2_sxxgw"]
+[ext_resource type="Texture2D" uid="uid://d24wyrx2t60ou" path="res://assets/organ/ReleaseButton.png" id="3_5p6mv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epxkb"]
 size = Vector2(60, 10)

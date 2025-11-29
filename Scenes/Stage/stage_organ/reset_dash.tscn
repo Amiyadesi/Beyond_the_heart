@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://iosjf8t63ods"]
 
 [ext_resource type="Script" uid="uid://ck3oic1veio70" path="res://Scenes/Stage/stage_organ/reset_dash.gd" id="1_mhjck"]
-[ext_resource type="Texture2D" uid="uid://b40ktri7lmeqj" path="res://assets/character/ResetDash.png" id="2_s20fl"]
+[ext_resource type="Texture2D" uid="uid://b40ktri7lmeqj" path="res://assets/organ/ResetDash.png" id="2_s20fl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vynh8"]
 radius = 15.0

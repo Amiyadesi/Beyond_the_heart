@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://b3jrij1x2hg5n"]
+[gd_scene load_steps=6 format=3 uid="uid://b3jrij1x2hg5n"]
 
 [ext_resource type="Script" uid="uid://bh8ef17dv5kia" path="res://Scenes/Bridges/weak_bridge.gd" id="1_ttstm"]
 [ext_resource type="Texture2D" uid="uid://cjb7yrylr0yue" path="res://assets/bridge/qiao3.png" id="2_ttstm"]
+[ext_resource type="Material" uid="uid://chwuwneagkr2n" path="res://resources/tres/card_dissolve.tres" id="3_s6nff"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6nff"]
 size = Vector2(60, 10)
@@ -14,15 +15,19 @@ script = ExtResource("1_ttstm")
 texture = ExtResource("2_ttstm")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.26383066, 1.6260077, 1.6260077, 1)
+material = ExtResource("3_s6nff")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ttstm")
 region_rect = Rect2(0, 0, 60, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, 25)
 shape = SubResource("RectangleShape2D_s6nff")
 
 [node name="ColliderArea" type="Area2D" parent="."]
+visible = false
 collision_layer = 0
 collision_mask = 2
 

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="KaYingBei"
+config/name="Beyond_the_heart"
 run/main_scene="uid://ddso5ahhkhihv"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
@@ -171,6 +171,7 @@ locale/translations_pot_files=PackedStringArray("res://dialogue/stage0.dialogue"
 2d_physics/layer_3="npc"
 2d_physics/layer_4="bridge"
 2d_physics/layer_5="brick"
+2d_physics/layer_6="enemy"
 
 [rendering]
 

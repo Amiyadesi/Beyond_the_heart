@@ -79,7 +79,8 @@ func _on_character_bridge_changed(cur_index:int) -> void:
 	
 func on_bridge_switched(index:int) -> void:
 	#Global.main.current_npc = get_tree().get_first_node_in_group("npc")
-	Global.main.current_npc.change_emotion(index as Npc.Emotion)
+	if index in Global.unlock_index:
+		Global.main.current_npc.change_emotion(index as Npc.Emotion)
 
 func change_with_emotion(emo:Npc.Emotion) -> void:
 	for i in h_circular_container.get_children():

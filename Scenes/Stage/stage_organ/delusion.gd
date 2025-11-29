@@ -1,0 +1,42 @@
+extends Area2D
+
+const TEXTURE_BY_TYPE = {
+	"right" = Color.YELLOW,
+	"worse" = Color.CRIMSON
+}
+
+const TEXTURE := [preload("res://assets/organ/siwei1.png"),
+preload("res://assets/organ/siwei2.png"),
+preload("res://assets/organ/siwei3.png"),
+preload("res://assets/organ/siwei4.png"),
+]
+
+enum TYPE{
+	RIGHT,
+	WORSE,
+}
+
+@export var type: TYPE
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
+func _ready() -> void:
+	var randtexture = randi_range(0,3)
+	sprite_2d.texture = TEXTURE[randtexture]
+	var tween = create_tween()
+	tween.set_loops()
+	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self,"global_position",global_position+Vector2(0,10),.5)
+	tween.tween_property(self,"global_position",global_position+Vector2(0,-10),.5)
+	if type == TYPE.WORSE:
+		sprite_2d.modulate = TEXTURE_BY_TYPE.get("worse")
+	else:
+		sprite_2d.modulate = TEXTURE_BY_TYPE.get("right")
+
+
+
+
+
+func on_body_entered(body: Character) -> void:
+	if type == TYPE.WORSE:
+		body.die()
+	queue_free()

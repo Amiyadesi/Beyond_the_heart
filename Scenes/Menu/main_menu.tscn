@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=12 format=3 uid="uid://ddso5ahhkhihv"]
 
 [ext_resource type="AudioStream" uid="uid://doqdvvadvyw18" path="res://assets/sfx/baby_cry.mp3" id="2_1di0l"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
@@ -9,6 +9,7 @@
 [ext_resource type="Shader" uid="uid://c7qlna4obsec" path="res://resources/shader/noise_bg.gdshader" id="5_ab7fb"]
 [ext_resource type="Script" uid="uid://b8k6uso07vsop" path="res://Scenes/Menu/thanks.gd" id="5_gpijq"]
 [ext_resource type="PackedScene" uid="uid://dyewngv8fjxvk" path="res://Scenes/UI/setting_conpoment.tscn" id="5_pn3xf"]
+[ext_resource type="Theme" uid="uid://cgyyou5obo2l" path="res://resources/tres/main_theme.tres" id="10_w1xia"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gpijq"]
 shader = ExtResource("5_ab7fb")
@@ -30,6 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Menu" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -124,7 +126,6 @@ text = "宝宝模式"
 stream = ExtResource("2_1di0l")
 
 [node name="Thanks" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -190,13 +191,28 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_type_variation = &"ThanksLable"
-text = "主程:Amiya_desi"
+text = "霜烬计划
+主程:Amiya_desi,主策:Cookey,主美:古,辅美:Korisy"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Thanks/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("10_w1xia")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7411765)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "[font_size={40}]Shader:[/font_size][url]https://godotshaders.com/[/url]
+[font_size={40}]Music:[/font_size][url]https://xurai.itch.io/lucidpack[/url]"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -205,6 +221,14 @@ size_flags_vertical = 3
 [node name="HBoxContainer4" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Thanks/MarginContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ThanksLable"
+text = "同时也感谢卡赢杯2025届游戏开发比赛主办方
+和正在游玩的你.......准备好踏上一场我们的精心旅程吧!"
+horizontal_alignment = 1
 
 [node name="Control2" type="Control" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2

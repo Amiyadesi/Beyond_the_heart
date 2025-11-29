@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://xvj8dr1rtpp"]
+
+[ext_resource type="Script" uid="uid://d1m0pocskthdb" path="res://Scenes/Stage/stage_organ/delusion.gd" id="1_p4lcm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h86kx"]
+radius = 20.0
+
+[node name="Delusion" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_p4lcm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_h86kx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(30, 30)
+scale = Vector2(0.5, 0.5)

@@ -1,7 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b4a7riecuj4yk"]
 
-[ext_resource type="Script" uid="uid://bjy44bt4cfckn" path="res://Scenes/Bridges/dash_generate.gd" id="1_wyr2b"]
+[ext_resource type="Script" uid="uid://bjy44bt4cfckn" path="res://Scenes/Stage/stage_organ/dash_generate.gd" id="1_wyr2b"]
 
 [node name="DashGenerate" type="Node2D"]
-visible = false
 script = ExtResource("1_wyr2b")

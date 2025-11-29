@@ -1,7 +1,7 @@
 [gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://cfffaplbojrbb"]
 
 [ext_resource type="Texture2D" uid="uid://cvu2dgqsc12xl" path="res://assets/lucien/lucien_taitou-Sheet.png" id="1_8dykq"]
-[ext_resource type="Texture2D" uid="uid://bcqtq7wgysb4u" path="res://assets/lucien_normalize/lucien_taitou-Sheet.png" id="2_yl8bt"]
+[ext_resource type="Texture2D" uid="uid://bcqtq7wgysb4u" path="res://assets/lucien/lucien_normalize/lucien_taitou-Sheet.png" id="2_yl8bt"]
 
 [resource]
 diffuse_texture = ExtResource("1_8dykq")

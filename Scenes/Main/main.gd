@@ -44,7 +44,7 @@ func _ready() -> void:
 	GameEvents.stage_entered.connect(func():
 		camera_2d.top_level = false
 	)
-	kill_zone.body_entered.connect(func(body:Node2D): Global.player.die())
+	kill_zone.body_entered.connect(func(body:Node2D): body.die())
 	sub_viewport.world_2d = get_viewport().world_2d
 
 
@@ -97,6 +97,8 @@ func _input(event: InputEvent) -> void:
 	if start_build:
 		if event.is_action_pressed("build"):
 			if Global.player.current_energy > 0:
+				if Global.unlock_index != []:
+					Global.unlock_index.erase(current_npc.current_emotion as int)
 				Global.player.current_energy -= 1
 				var bridge = ui.get_select_bridge().duplicate(DUPLICATE_SCRIPTS)
 				bridge.global_position = fack_bridge.global_position + BRIDGE_SIZE/2

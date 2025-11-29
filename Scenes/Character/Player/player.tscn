@@ -12,24 +12,24 @@
 [ext_resource type="PackedScene" uid="uid://crb1kffot5bhh" path="res://Scenes/Bridges/fly_bridge.tscn" id="5_lyrwg"]
 [ext_resource type="Script" uid="uid://uwejqu23s34n" path="res://state/state_machine.gd" id="8_b5mud"]
 [ext_resource type="Texture2D" uid="uid://b4xpqhqh0f26l" path="res://assets/player/zhujue_daiji-Sheet.png" id="9_0ibh4"]
-[ext_resource type="Texture2D" uid="uid://4xdfmbecqvap" path="res://assets/player_normalize/zhujue_daiji-Sheet.png" id="10_nk55i"]
+[ext_resource type="Texture2D" uid="uid://4xdfmbecqvap" path="res://assets/player/player_normalize/zhujue_daiji-Sheet.png" id="10_nk55i"]
 [ext_resource type="Texture2D" uid="uid://bd2lhl38hlvo5" path="res://assets/player/zhujue_luodi-Sheet.png" id="13_4tefb"]
 [ext_resource type="Texture2D" uid="uid://c3rhh771uflgv" path="res://assets/player/zhujue_chongci1-Sheet.png" id="14_hnqeb"]
 [ext_resource type="Texture2D" uid="uid://cco6r8i271afj" path="res://assets/player/zhujue_chongci-Sheet.png" id="15_8okdc"]
-[ext_resource type="Texture2D" uid="uid://cpl61ppqhmdw5" path="res://assets/player_normalize/zhujue_luodi-Sheet.png" id="15_bb8ef"]
+[ext_resource type="Texture2D" uid="uid://cpl61ppqhmdw5" path="res://assets/player/player_normalize/zhujue_luodi-Sheet.png" id="15_bb8ef"]
 [ext_resource type="Texture2D" uid="uid://b6dmql3snesr" path="res://assets/player/zhujue_chongci2-Sheet.png" id="16_wdcps"]
-[ext_resource type="Texture2D" uid="uid://c2jblvm5hpaol" path="res://assets/player_normalize/zhujue_chongci1-Sheet.png" id="17_dw5p0"]
+[ext_resource type="Texture2D" uid="uid://c2jblvm5hpaol" path="res://assets/player/player_normalize/zhujue_chongci1-Sheet.png" id="17_dw5p0"]
 [ext_resource type="Texture2D" uid="uid://daqp6mlki0dpd" path="res://assets/player/zhujue_xialuo-Sheet.png" id="17_q2jih"]
 [ext_resource type="Texture2D" uid="uid://cieo2nilhp3n6" path="res://assets/player/zhujue_tiaoyue-Sheet.png" id="18_lmb3p"]
-[ext_resource type="Texture2D" uid="uid://cv2e3bs7ldmcr" path="res://assets/player_normalize/zhujue_chongci-Sheet.png" id="19_4ybcs"]
+[ext_resource type="Texture2D" uid="uid://cv2e3bs7ldmcr" path="res://assets/player/player_normalize/zhujue_chongci-Sheet.png" id="19_4ybcs"]
 [ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="19_fp5qo"]
 [ext_resource type="Texture2D" uid="uid://bub61wq61jlrb" path="res://assets/player/zhujue_qitiao-Sheet.png" id="20_egstc"]
 [ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="21_4tefb"]
-[ext_resource type="Texture2D" uid="uid://dhc76up4ojqtr" path="res://assets/player_normalize/zhujue_chongci2-Sheet.png" id="21_gfklj"]
-[ext_resource type="Texture2D" uid="uid://6ieoegm8co86" path="res://assets/player_normalize/zhujue_xialuo-Sheet.png" id="23_5nyuk"]
-[ext_resource type="Texture2D" uid="uid://cj0gdp2nx11gy" path="res://assets/player_normalize/zhujue_tiaoyue-Sheet.png" id="25_usi1v"]
-[ext_resource type="Texture2D" uid="uid://c5isyrm06qhra" path="res://assets/player_normalize/zhujue_paobu-Sheet.png" id="27_3tbm5"]
-[ext_resource type="Texture2D" uid="uid://v1qpwghbjtbp" path="res://assets/player_normalize/zhujue_qitiao-Sheet.png" id="29_71h61"]
+[ext_resource type="Texture2D" uid="uid://dhc76up4ojqtr" path="res://assets/player/player_normalize/zhujue_chongci2-Sheet.png" id="21_gfklj"]
+[ext_resource type="Texture2D" uid="uid://6ieoegm8co86" path="res://assets/player/player_normalize/zhujue_xialuo-Sheet.png" id="23_5nyuk"]
+[ext_resource type="Texture2D" uid="uid://cj0gdp2nx11gy" path="res://assets/player/player_normalize/zhujue_tiaoyue-Sheet.png" id="25_usi1v"]
+[ext_resource type="Texture2D" uid="uid://c5isyrm06qhra" path="res://assets/player/player_normalize/zhujue_paobu-Sheet.png" id="27_3tbm5"]
+[ext_resource type="Texture2D" uid="uid://v1qpwghbjtbp" path="res://assets/player/player_normalize/zhujue_qitiao-Sheet.png" id="29_71h61"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjpqm"]
 size = Vector2(10, 16)
@@ -570,27 +570,27 @@ _data = {
 _data = [Vector2(0.0035971254, 0.0054005384), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_8okdc"]
+[sub_resource type="CurveTexture" id="CurveTexture_nk55i"]
 curve = SubResource("Curve_hnqeb")
 
 [sub_resource type="Gradient" id="Gradient_wdcps"]
 offsets = PackedFloat32Array(0, 0.11666667, 0.225, 0.37083334, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_q2jih"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bb8ef"]
 gradient = SubResource("Gradient_wdcps")
 
 [sub_resource type="Curve" id="Curve_lmb3p"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.32374102, 1), 0.0, 0.0, 0, 0, Vector2(0.6510791, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="CurveTexture" id="CurveTexture_fp5qo"]
+[sub_resource type="CurveTexture" id="CurveTexture_dw5p0"]
 curve = SubResource("Curve_lmb3p")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_egstc"]
 particle_flag_align_y = true
 particle_flag_disable_z = true
-angle_curve = SubResource("CurveTexture_8okdc")
+angle_curve = SubResource("CurveTexture_nk55i")
 spread = 0.0
 initial_velocity_min = 150.0
 initial_velocity_max = 150.0
@@ -599,8 +599,8 @@ damping_min = 100.00001
 damping_max = 100.00001
 scale_min = 2.0
 scale_max = 2.0
-scale_curve = SubResource("CurveTexture_fp5qo")
-color_ramp = SubResource("GradientTexture1D_q2jih")
+scale_curve = SubResource("CurveTexture_dw5p0")
+color_ramp = SubResource("GradientTexture1D_bb8ef")
 
 [sub_resource type="Gradient" id="Gradient_4tefb"]
 colors = PackedColorArray(1, 0.5137255, 0, 1, 0, 0, 0, 1)

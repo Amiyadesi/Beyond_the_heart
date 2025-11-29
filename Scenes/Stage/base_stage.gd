@@ -10,7 +10,7 @@ class_name BaseStage
 @onready var base_stage: BaseStage = $"."
 @onready var fake_bg: Node2D = $FakeBg
 
-var current_count:int
+var current_count:int = 0
 
 func _ready() -> void:
 	fake_bg.visible = true
@@ -34,8 +34,6 @@ func delete_dialogue_area(count: int) -> void:
 	current_count = count
 	for i in range(0,current_count):
 		dialogue_area[i].queue_free()
-	if name == "Stage1":
-		current_npc.scale.x = -1
 	Global.main.divider_seven()
 
 

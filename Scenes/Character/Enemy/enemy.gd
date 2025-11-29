@@ -1,18 +1,22 @@
 extends Character
+class_name Enemy
 
 # --- 引用设置 ---
 @export_category("Target & Settings")
+@export var is_start:bool
 @export var player: CharacterBody2D       # 拖入玩家节点
 @export var delay_seconds: float = 2.0    # 延迟时间
 
 @export_category("Visuals")
 @export var ghost_sprite: Sprite2D
 @export var ghost_anim: AnimationPlayer
+@export var appear_fade_time: float = 0.15
 @export_category("Debug")
 @export var debug: bool = false
 
 @onready var sprite_2d: Sprite2D = $Body/Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var particles_manager: Node2D = $ParticlesManager
 
 # --- 数据结构：记录操作，而不是位置 ---
 class GhostFrame:
@@ -115,12 +119,21 @@ var _replay_player_local_time: float = 0.0
 
 func _ready():
 	# 旧的基于帧的缓冲长度仍保留为回退，但主回放使用时间戳
-	GameEvents.player_died.connect(reset_ghost)
-	set_ai_mode(1)
+	if Global.player != null:
+		player = Global.player
+		GameEvents.player_died.connect(reset_ghost)
+		# 对话开始/结束信号，用于在对话时暂停敌人
+		DialogHandler.dialogue_start.connect(on_dialogue_start)
+		DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
+	#set_ai_mode(1)
 	target_buffer_size = int(delay_seconds * Engine.physics_ticks_per_second)
 	visible = false
 	if ghost_anim:
 		ghost_anim.active = true
+
+func start() -> void:
+	is_start = true
+	# global_position = Global.player.global_position
 
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -129,6 +142,12 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta):
 	if not player:
+		return
+	if not is_start:
+		return
+
+	# 如果处于对话暂停状态则停止所有逻辑（跟随玩家的需求：对话期间敌人不能移动）
+	if is_pause:
 		return
 
 	# 本地时间（使用 physics delta 积分），与 Engine.time_scale 一致
@@ -475,6 +494,23 @@ func _physics_process(delta):
 		self.velocity = velocity
 		move_and_slide()
 
+		if ai_mode == AI_MODE_PATH:
+			if not visible:
+				appear()
+			var target_pos = head.player_pos
+			var time_left = 0.0
+			if use_player_local:
+				time_left = delay_seconds - (_replay_player_local_time - head.player_local_time)
+			else:
+				time_left = delay_seconds - (_local_time - head.time)
+			
+			if time_left > delta:
+				velocity = (target_pos - global_position) / time_left
+			else:
+				velocity = (target_pos - global_position) / delta
+			
+			move_and_slide()
+
 
 		
 		# 2. 动画同步（使用已消费帧的动画名）
@@ -509,8 +545,36 @@ func _physics_process(delta):
 		_playback_anchor_set = false
 
 func appear():
-	# ... (省略出现特效)
+	# 使用 Tween 将 sprite 的 modulate.a 从 0 淡入到 1
+	if visible:
+		return
 	visible = true
+	var target_sprite: Sprite2D = ghost_sprite if ghost_sprite else sprite_2d
+	if target_sprite:
+		var c: Color = target_sprite.modulate
+		c.a = 0.0
+		target_sprite.modulate = c
+		var t = create_tween()
+		t.tween_property(target_sprite, "modulate:a", 1.0, appear_fade_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		# 如果没有 sprite 引用，则仅显示节点
+		visible = true
+
+
+func freeze() -> void:
+	velocity = Vector2.ZERO
+	set_paused(true)
+
+
+func on_dialogue_start(_id:String, bo: bool) -> void:
+	if bo:
+		freeze()
+
+
+func on_dialogue_end() -> void:
+	# 在对话结束时恢复敌人（仅当敌人处于暂停时）
+	if is_pause:
+		set_paused(false)
 
 func create_canying() -> void:
 	if is_dash:
@@ -537,3 +601,16 @@ func reset_ghost():
 	history_buffer.clear()
 	velocity = Vector2.ZERO
 	is_dashing = false
+
+func die() -> void:
+	var particles :Array = particles_manager.get_children()
+	for i in particles:
+		i.emitting = true
+	set_physics_process(false)
+	await get_tree().create_timer(.8).timeout
+	queue_free()
+
+
+func _on_death_area_body_entered(body: Node2D) -> void:
+	body.die()
+	die()

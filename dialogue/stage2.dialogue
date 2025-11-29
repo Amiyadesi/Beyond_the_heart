@@ -1,62 +1,71 @@
 ~ start
-if Global.load_time[Global.current_stage.to_int()] < 1 and not GameEvents.is_load_game:
-	我: 上一个梦还挺顺利的，毕竟是一个小孩。
-	我: 这次的梦希望也顺利一些吧。
-	我: 能力缺失的感觉还是不好受啊......
-	我: 也只能多多磨合发挥了。
-do GameEvents.dialogue_end("1")
-=> END
-
-
-
-~ stage2_1
-if not Global.is_first_talk_2
-	set Global.is_first_talk_2 = true
-	我: [next=auto]你好，我是梦醒者的最新梦清者
-	梦主：勇者: 这沟槽的现代社会，老子受够了！
-	梦主：勇者: 我已经十分清醒了，我宁愿呆在这个野外里！
-	我: [next=auto]所以这就是你不愿清醒的理由吗？但是为了人类。
-	梦主：勇者: 你们这群高高在上的家伙，怎么会懂得我们底层的痛苦！
-	梦主：勇者: 只有在这个梦中，我才会是高高在上的勇者！
-	梦主：勇者: 我怎么可能跟你们回到那无聊的现实去当可有可无的螺丝钉！
-	我: ...抱歉[next=auto]，但是你就没有现实的牵挂吗?
-	梦主：勇者: ...真是扫兴，又是这种说辞。
-	梦主：勇者: 我已经为他人考虑过多了！现在我只想考虑我自己！
-	梦主：勇者: 你如果一定想要让我醒来...
-	梦主：勇者: 就先把那些怪物消灭，然后再消灭那只蜗牛吧。
-	do GameEvents.push_quest.emit("2", "stage2")
-else
-	if not Global.player_skill[6]
-		梦主：勇者: 连这些怪物都杀不完的家伙。
-		梦主：勇者: 还想苏醒我？可笑。
-	else
-		 => stage2_1_1
-do GameEvents.dialogue_end("1")
-=> END
-
-
-
-
-
-
-~ stage2_1_1
-我: 现在的我应该可以使用二段跳和冲刺了[wait=1]。[next=auto]
-梦主：勇者: 看来那些没用的废物也是终于被你消灭完了。
-梦主：勇者: 正好，梦魇大人赐予了我全新的形态，就让我在这里终结你！
-do MusicPlayer.play_bgm(load("res://assets/Mp3/PerituneMaterial_Gothic_Dark_loop_intro.mp3"))
-do Global.current_scene.boss_start()
-梦主：勇者: 黑暗化作吾身，梦影铸就刀刃[wait=2]。[next=auto]
-梦主：勇者: 永梦之力萦绕于我！变身[wait=2]！[next=auto]
-梦魇化勇者: 梦魇剑，参上！
-do GameEvents.dialogue_end("1")
-do Global.current_scene.contin()
-=> END
-
-~ stage2_2
-梦魇化勇者: 可恶！对不起，梦魇大人，我还是失败了。
-梦魇化勇者: 可我是不会醒的[wait=1]！[next=auto]
-梦魇化勇者: 梦魇大人！请收下我的力量吧！一定要将世界陷入永梦啊！
-do GameEvents.dialogue_end("2")
+do dialogue_st(current_npc.npc_id)
+if current_npc.current_count == 0:
+	do Global.main.divider_half()
+	旁白: "深潜系统已接通"
+	旁白: 目标患者: Lucien, 16岁. 患有名为杜氏肌营养不良的罕见病.
+	旁白: 自12岁起使用轮椅,病情持续加重中.
+	旁白: 据家属报道,Lucien近期时常出现极端情绪，时而狂躁，时而抑郁.
+	旁白: 确认...已进入患者的"内心拟象空间".
+	旁白: 放心,Anchor,我会在外协助你脱离可能的风险.
+	Lucien: "...有人来了..."
+	do Global.main.divider_seven()
+elif current_npc.current_count == 1:
+	旁白: 患者情绪改变,逸散物质属性也随之改变.
+	旁白: 躁狂情况下的桥梁拥有了狂暴的排斥力.
+	旁白: 利用这一特性，越过岩浆湖吧！
+elif current_npc.current_count == 2:
+	do Global.main.divider_half()
+	do current_npc.change_animate("up_head")
+	Lucien: 哈，你们还在天真地以为我病了么？
+	Lucien: 不...我只是进化得太快，身体承受不住罢了
+	Lucien: 当我画出超越时代的作品的那一刻，你们所有的标签都将不攻自破!
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
+	Anchor: （这家伙在说什么呢?...自信并非坏事，但他的想法似乎太极端了……）
+	旁白: 我们为你投放了一批水晶,只要获得它你就可以连续冲刺.
+	do Global.main.divider_seven()
+elif current_npc.current_count == 3:
+	do Global.main.divider_half()
+	do current_npc.change_animate("up_head")
+	Lucien: 你还想来救赎我?可笑...[next=auto]
+	Lucien: 我的人生是一场注定失败的战斗，你也好，我也好，[shake rate=20 level=10]我们都阻止不了它的摧残！[/shake]
+	Lucien: 我已经没什么能失去的了...
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
+	Anchor: ...你说的对，有些结果我们无法改变
+	Anchor: 但正因如此，我们也可以选择过好当下的每一天！
+	Lucien: [shake rate=20 level=10]？！[/shake]
+	do Global.main.divider_seven()
+elif current_npc.current_count == 4:
+	do Global.main.divider_half()
+	do current_npc.change_animate("up_head")
+	Lucien: ...或许我的处境早就如同西西弗斯,只是在重复着无意义的举动罢了.
+	Lucien: 绘画对我来说就像那块巨石,我在剩下的时间里也不知能否达到山顶.
+	Lucien: 更何况这日渐消瘦的体格...我当下的每一天意义何在?
+	Anchor: 西西弗斯可没有被宙斯的惩罚压垮.
+	Anchor: 纵使必然失败,却也仍然不悔,这也是西西弗斯的魅力所在.
+	Anchor: 没有意义,那便自己创造意义!
+	Lucien: [shake rate=20 level=10]......[/shake]
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
+	do Global.main.divider_seven()
+elif current_npc.current_count == 5:
+	do current_npc.change_animate("up_head")
+	do current_npc.change_animate("idle")
+	Lucien: 你是说，我也能为自己创造意义吗...
+	Lucien: 可世界偏偏如此不公，我终究还是无法战胜病魔...只不过拖延死亡的进度罢了.
+	Anchor: 世界是荒谬的，毫无预兆的灾祸也许下一秒就会夺走某人的一切美好.
+	Anchor: 世界又是冰冷的，他既不告知我们存在的终极意义，也不回应我们的诉求.
+	Anchor: 也许在茫茫宇宙中，我们就算做再多的事也改变不了什么.
+	Anchor: 但是,我们可以选择自己对待这个世界的看法.
+	Anchor: 这个世界上有且只有一种真正的英雄主义.
+	Anchor: 那便是"认清"[wait=1]这个世界的真相后仍然选择"热爱"[wait=1]这个世界.
+	Anchor: 即便是最后的时光,也可以打起精神来.
+	Anchor: 给这个这个残酷又冰冷的世界，留下一点自己反抗过的证明吧！
+	Lucien: 是啊，也许我因这非凡的身世，也能留下非凡的作品……
+	Lucien: 我想去继续创作，我想继续活着，我更想感受自己全力以赴的心跳。
+	Lucien: 纵使身躯终将破碎，至少我来过,走过,留下过...[next=auto]
 => END
 
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cyhb2p087x10c"]
 
 [ext_resource type="Script" uid="uid://bitujn075lxi5" path="res://Scenes/Bridges/door.gd" id="1_2nrjp"]
-[ext_resource type="Texture2D" uid="uid://4knvpunb8qkq" path="res://assets/character/PressedButton.png" id="2_kdb31"]
+[ext_resource type="Texture2D" uid="uid://4knvpunb8qkq" path="res://assets/organ/PressedButton.png" id="2_kdb31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7spqv"]
 size = Vector2(10, 60)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://dsekjwh6ip5pc"]
+[gd_scene load_steps=21 format=3 uid="uid://dsekjwh6ip5pc"]
 
 [ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/Main/main.gd" id="1_jjvhh"]
@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://boe6tohddt3hq" path="res://assets/bridge/qiao1.png" id="14_2ok46"]
 [ext_resource type="Script" uid="uid://c0t73qhci726b" path="res://Scenes/Main/fake_texture.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://dr6xmkyflongs" path="res://Scenes/Main/camera_2d.gd" id="16_2ok46"]
-[ext_resource type="PackedScene" uid="uid://cmtlg5510rlxw" path="res://Scenes/Character/Enemy/enemy.tscn" id="17_h1bgf"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_344ge"]
 viewport_path = NodePath("SubLayer/SubViewportContainer/SubViewport")
@@ -37,7 +36,7 @@ script = ExtResource("1_jjvhh")
 [node name="StageManager" type="Node2D" parent="."]
 script = ExtResource("2_b3802")
 debug = true
-debug_stage_name = "stage2"
+debug_stage_name = "stage3"
 
 [node name="BgmPlayer" type="AudioStreamPlayer" parent="StageManager"]
 process_mode = 3
@@ -47,13 +46,6 @@ bus = &"BGM"
 
 [node name="Player" parent="Entities" instance=ExtResource("1_jjgbg")]
 position = Vector2(0, 540)
-
-[node name="Character" parent="Entities" node_paths=PackedStringArray("player") instance=ExtResource("17_h1bgf")]
-process_mode = 4
-visible = false
-position = Vector2(0, 540)
-player = NodePath("../Player")
-delay_seconds = 3.0
 
 [node name="UI" parent="." instance=ExtResource("13_fdnlq")]
 
@@ -144,7 +136,7 @@ script = ExtResource("14_jkdf5")
 
 [node name="KillZone" type="Area2D" parent="."]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 18
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
 position = Vector2(0, 720)

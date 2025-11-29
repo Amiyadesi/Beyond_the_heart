@@ -14,8 +14,8 @@ const DIALOGUE_NAME_POS = {
 }
 
 const DIALOGUE_TEXTURE = {
-	Anchor = preload("res://assets/character/Anchor.png"),
-	Lucien = preload("res://assets/character/Lucien.png")
+	Anchor = preload("res://assets/dialogue/Anchor.png"),
+	Lucien = preload("res://assets/dialogue/Lucien.png")
 }
 
 const DIALOGUE_BG_TEXTRUE = {

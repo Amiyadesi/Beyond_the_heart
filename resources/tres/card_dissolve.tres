@@ -6,9 +6,9 @@
 
 [resource]
 shader = ExtResource("1_ot4m6")
-shader_parameter/progress = -1.1
-shader_parameter/noiseForce = 3.0
+shader_parameter/progress = 0.505
+shader_parameter/noiseForce = 0.2
 shader_parameter/noiseTexture = SubResource("NoiseTexture2D_3gepm")
-shader_parameter/burnColor = Color(4.278877, 3.8076634, 0, 0.44900003)
+shader_parameter/burnColor = Color(0.47843137, 0.8862745, 1, 0.44705883)
 shader_parameter/borderWidth = 0.06
-shader_parameter/direction = 180.0
+shader_parameter/direction = 270.0

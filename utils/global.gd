@@ -11,3 +11,5 @@ var current_setting:Dictionary = {
 			"SIZE": Vector2(1280,720), 
 			"MODE": 1,
 		}
+
+var unlock_index:Array

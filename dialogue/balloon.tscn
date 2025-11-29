@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bx0faoy706jbh" path="res://dialogue/balloon.gd" id="1_hrjo7"]
 [ext_resource type="AudioStream" uid="uid://cbfeejaywbyai" path="res://dialogue/00002b17.wav" id="2_fud8g"]
 [ext_resource type="Texture2D" uid="uid://b3s6efjicosc1" path="res://assets/dialogue/zhujue_duihua.png" id="3_af48w"]
-[ext_resource type="Texture2D" uid="uid://o56n0rhoyyck" path="res://assets/character/Lucien.png" id="4_0hx7h"]
+[ext_resource type="Texture2D" uid="uid://o56n0rhoyyck" path="res://assets/dialogue/Lucien.png" id="4_0hx7h"]
 [ext_resource type="Texture2D" uid="uid://cxuw0fq7h7c7y" path="res://assets/dialogue/zhujue_mingzi.png" id="4_5t74j"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="4_m3ccg"]
 [ext_resource type="Texture2D" uid="uid://db0yjqtu5ksyy" path="res://assets/dialogue/zhujue_touxiang.png" id="5_w8vuf"]

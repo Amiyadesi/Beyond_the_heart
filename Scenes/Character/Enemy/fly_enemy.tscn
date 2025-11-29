@@ -1,0 +1,659 @@
+[gd_scene load_steps=54 format=3 uid="uid://dumskwuacrle3"]
+
+[ext_resource type="Script" uid="uid://tc1noy1jqghc" path="res://Scenes/Character/Enemy/enemy.gd" id="1_aqhvd"]
+[ext_resource type="PackedScene" uid="uid://bgimvqxglgxcv" path="res://conpoments/canying_component.tscn" id="2_u2t53"]
+[ext_resource type="Texture2D" uid="uid://b4xpqhqh0f26l" path="res://assets/player/zhujue_daiji-Sheet.png" id="3_035o3"]
+[ext_resource type="PackedScene" uid="uid://d1ot4iwo3y46x" path="res://conpoments/health_component.tscn" id="4_1y6ny"]
+[ext_resource type="Texture2D" uid="uid://4xdfmbecqvap" path="res://assets/player/player_normalize/zhujue_daiji-Sheet.png" id="4_vkaad"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="5_5v10u"]
+[ext_resource type="Texture2D" uid="uid://bd2lhl38hlvo5" path="res://assets/player/zhujue_luodi-Sheet.png" id="6_nuxbp"]
+[ext_resource type="Texture2D" uid="uid://c3rhh771uflgv" path="res://assets/player/zhujue_chongci1-Sheet.png" id="7_gahlb"]
+[ext_resource type="Texture2D" uid="uid://cco6r8i271afj" path="res://assets/player/zhujue_chongci-Sheet.png" id="8_8ryvg"]
+[ext_resource type="Texture2D" uid="uid://cpl61ppqhmdw5" path="res://assets/player/player_normalize/zhujue_luodi-Sheet.png" id="8_f5kkr"]
+[ext_resource type="Texture2D" uid="uid://b6dmql3snesr" path="res://assets/player/zhujue_chongci2-Sheet.png" id="9_lf2eo"]
+[ext_resource type="Texture2D" uid="uid://daqp6mlki0dpd" path="res://assets/player/zhujue_xialuo-Sheet.png" id="10_vkaad"]
+[ext_resource type="Texture2D" uid="uid://c2jblvm5hpaol" path="res://assets/player/player_normalize/zhujue_chongci1-Sheet.png" id="10_xbar1"]
+[ext_resource type="Texture2D" uid="uid://cieo2nilhp3n6" path="res://assets/player/zhujue_tiaoyue-Sheet.png" id="11_f5kkr"]
+[ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="12_xbar1"]
+[ext_resource type="Texture2D" uid="uid://cv2e3bs7ldmcr" path="res://assets/player/player_normalize/zhujue_chongci-Sheet.png" id="12_xy4g5"]
+[ext_resource type="Texture2D" uid="uid://bub61wq61jlrb" path="res://assets/player/zhujue_qitiao-Sheet.png" id="13_xy4g5"]
+[ext_resource type="Texture2D" uid="uid://dhc76up4ojqtr" path="res://assets/player/player_normalize/zhujue_chongci2-Sheet.png" id="14_o74at"]
+[ext_resource type="Texture2D" uid="uid://6ieoegm8co86" path="res://assets/player/player_normalize/zhujue_xialuo-Sheet.png" id="16_dfv7i"]
+[ext_resource type="Texture2D" uid="uid://cj0gdp2nx11gy" path="res://assets/player/player_normalize/zhujue_tiaoyue-Sheet.png" id="18_8m6c1"]
+[ext_resource type="Texture2D" uid="uid://c5isyrm06qhra" path="res://assets/player/player_normalize/zhujue_paobu-Sheet.png" id="20_jsjmg"]
+[ext_resource type="Texture2D" uid="uid://v1qpwghbjtbp" path="res://assets/player/player_normalize/zhujue_qitiao-Sheet.png" id="22_bafq7"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7oxxq"]
+diffuse_texture = ExtResource("3_035o3")
+normal_texture = ExtResource("4_vkaad")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ywwo"]
+radius = 37.0
+
+[sub_resource type="Gradient" id="Gradient_fd3iu"]
+offsets = PackedFloat32Array(0, 0.2375, 0.7, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1.3673977, 0.343725, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wscmd"]
+gradient = SubResource("Gradient_fd3iu")
+
+[sub_resource type="Curve" id="Curve_p71i0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fd3iu"]
+curve = SubResource("Curve_p71i0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_66jx2"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 3.37
+scale_min = 0.35
+scale_max = 0.35
+scale_curve = SubResource("CurveTexture_fd3iu")
+color_ramp = SubResource("GradientTexture1D_wscmd")
+
+[sub_resource type="Gradient" id="Gradient_vkaad"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dhjol"]
+gradient = SubResource("Gradient_vkaad")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.4871795)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npt1o"]
+radius = 3.4081948
+height = 18.210651
+
+[sub_resource type="Animation" id="Animation_n37qj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_7oxxq")]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7vb7m"]
+diffuse_texture = ExtResource("6_nuxbp")
+normal_texture = ExtResource("8_f5kkr")
+
+[sub_resource type="Animation" id="Animation_5mjde"]
+resource_name = "dash_charge"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_7vb7m")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_bbji8"]
+diffuse_texture = ExtResource("7_gahlb")
+normal_texture = ExtResource("10_xbar1")
+
+[sub_resource type="Animation" id="Animation_mesr7"]
+resource_name = "dash_down"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_bbji8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5mjde"]
+diffuse_texture = ExtResource("8_8ryvg")
+normal_texture = ExtResource("12_xy4g5")
+
+[sub_resource type="Animation" id="Animation_b5mud"]
+resource_name = "dash_charge"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_5mjde")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_wa18m"]
+diffuse_texture = ExtResource("9_lf2eo")
+normal_texture = ExtResource("14_o74at")
+
+[sub_resource type="Animation" id="Animation_ybli4"]
+resource_name = "dash_up"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_wa18m")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ldi5u"]
+diffuse_texture = ExtResource("10_vkaad")
+normal_texture = ExtResource("16_dfv7i")
+
+[sub_resource type="Animation" id="Animation_4kta5"]
+resource_name = "fall"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_ldi5u")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_jxdki"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_7oxxq")]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_up2qf"]
+diffuse_texture = ExtResource("11_f5kkr")
+normal_texture = ExtResource("18_8m6c1")
+
+[sub_resource type="Animation" id="Animation_46k1n"]
+resource_name = "jump"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_up2qf")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_d5ah0"]
+diffuse_texture = ExtResource("6_nuxbp")
+normal_texture = ExtResource("8_f5kkr")
+
+[sub_resource type="Animation" id="Animation_fwhmb"]
+resource_name = "fall"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_d5ah0")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_vm4oo"]
+diffuse_texture = ExtResource("12_xbar1")
+normal_texture = ExtResource("20_jsjmg")
+
+[sub_resource type="Animation" id="Animation_scso0"]
+resource_name = "move"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_vm4oo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_uucg6"]
+diffuse_texture = ExtResource("13_xy4g5")
+normal_texture = ExtResource("22_bafq7")
+
+[sub_resource type="Animation" id="Animation_urylx"]
+resource_name = "pre_jump"
+length = 0.2
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"jump", -1, 1.0, false],
+"method": &"play"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CanvasTexture_uucg6")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2qpe4"]
+_data = {
+&"RESET": SubResource("Animation_n37qj"),
+&"dash_charge": SubResource("Animation_5mjde"),
+&"dash_down": SubResource("Animation_mesr7"),
+&"dash_front": SubResource("Animation_b5mud"),
+&"dash_up": SubResource("Animation_ybli4"),
+&"fall": SubResource("Animation_4kta5"),
+&"idle": SubResource("Animation_jxdki"),
+&"jump": SubResource("Animation_46k1n"),
+&"land": SubResource("Animation_fwhmb"),
+&"move": SubResource("Animation_scso0"),
+&"pre_jump": SubResource("Animation_urylx")
+}
+
+[node name="Character" type="CharacterBody2D" node_paths=PackedStringArray("ghost_sprite", "ghost_anim")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_aqhvd")
+delay_seconds = 3.0
+ghost_sprite = NodePath("Body/Sprite2D")
+ghost_anim = NodePath("")
+jump_speed = 400.0
+gravity = 980.0
+speed = 250.0
+acceleation = 4096.0
+dash_speed = 600.0
+Canying = ExtResource("2_u2t53")
+metadata/_custom_type_script = "uid://clrsa27r3i4wu"
+
+[node name="Body" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -69)
+
+[node name="Sprite2D" type="Sprite2D" parent="Body"]
+modulate = Color(0.6201667, 0.62016684, 0.6201668, 1)
+position = Vector2(-5, 9)
+scale = Vector2(-1.2, 1.2)
+texture = SubResource("CanvasTexture_7oxxq")
+hframes = 4
+region_rect = Rect2(16, 16, 96, 96)
+
+[node name="HealthComponent" parent="Body" instance=ExtResource("4_1y6ny")]
+unique_name_in_owner = true
+scale = Vector2(6.45503, 6.45503)
+max_health = 200.0
+
+[node name="InterActArea" type="Area2D" parent="Body"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/InterActArea"]
+position = Vector2(71, 7)
+shape = SubResource("CircleShape2D_3ywwo")
+debug_color = Color(0.76871234, 0.44037437, 0.2027891, 0.41960785)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Body"]
+position = Vector2(-7, -23)
+amount = 10
+texture = ExtResource("5_5v10u")
+process_material = SubResource("ParticleProcessMaterial_66jx2")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Body"]
+position = Vector2(6, -23)
+amount = 10
+texture = ExtResource("5_5v10u")
+process_material = SubResource("ParticleProcessMaterial_66jx2")
+
+[node name="PointLight2D" type="PointLight2D" parent="Body"]
+position = Vector2(0, 9)
+color = Color(0, 18.892157, 18.892157, 1)
+energy = 0.55
+blend_mode = 1
+texture = SubResource("GradientTexture2D_dhjol")
+texture_scale = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -59)
+scale = Vector2(6.45503, 6.45503)
+shape = SubResource("CapsuleShape2D_npt1o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2qpe4")
+}
