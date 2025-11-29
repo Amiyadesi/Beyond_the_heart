@@ -1,32 +1,64 @@
 ~ start
 do dialogue_st(current_npc.npc_id)
 if current_npc.current_count == 0:
+	do Global.main.divider_half()
 	旁白: 目标患者陷入躁狂状态,请小心谨慎.
-	Lucien: 我不需要他人!你也是[wait=0.1]![next=auto]
+	Lucien: 我不需要他人!你也是[wait=0.5]![next=auto]
+	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
 	旁白: 患者情绪改变,逸散物质属性也随之改变.
 	旁白: 躁狂情况下的桥梁拥有了狂暴的排斥力.
-	旁白: 也许它能够帮助你脱困.
-	旁白: 去建造吧,Anchor.
+	旁白: 也许它能够帮助你脱困,去建造吧,Anchor.
 elif current_npc.current_count == 2:
-	Lucien: [wave amp=25 freq=5]...还在吗?[/wave][next=auto]
-	Lucien: 小时候，他们夸我为‘画画的天才’，可是随着病情加重，我的称号变了……
-	Lucien: 他们开始说什么‘身残志坚’，媒体用‘短命的奇才’把我推上了头条.
-	Lucien: 可是我不需要这样的怜悯……如果我不是‘被可怜的孩子’，我的画还有人愿意看吗？
-	Anchor: 你的画值不值得看，你自己也十分清楚,如果是用心的艺术品,那么一定会有人欣赏的!
-	Lucien: [wave amp=25 freq=5]......[/wave]
+	do Global.main.divider_half()
+	do current_npc.change_animate("up_head")
+	Lucien: 哈，你们还在天真地以为我病了么？
+	Lucien: 不...我只是进化得太快，身体承受不住罢了
+	Lucien: 当我画出超越时代的作品的那一刻，你们所有的标签都将不攻自破!
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
+	Anchor: （这家伙在说什么呢?...自信并非坏事，但他的想法似乎太极端了……）
+	旁白: 我们为你投放了一批水晶,只要获得它你就可以连续冲刺.
+	do Global.main.divider_seven()
 elif current_npc.current_count == 3:
-	Anchor: 我来到你身边了,不要害怕,相信你自己!
-	Lucien: ...或许吧...[next=auto]
-	Lucien: [shake rate=20 level=10]不对!!![/shake]
-	Lucien: 骗人...[shake rate=20 level=10]为什么你们这些大人都喜欢骗人![/shake][next=auto]
-	Lucien: 我的作品如果失去了我的背景，怎么会得到他人的认可？[next=auto]
-	Lucien: [shake rate=20 level=10]你们自始至终都只是同情我这个人罢了![/shake]
-	Anchor: 但是...绘画应该是一件很快乐的事,创作本身就很有趣,你可以尝试不去寻求外部的认可的.
-	Lucien: 是啊……是啊，我本该自由地作画，自由地定义我的作品
-	Lucien: 但现实却是，我不得不把自己摆在‘他人的目光’下被审视，我渴望他们的认可，却也作茧自缚。
-	Lucien: 他们把我关进了无形的地狱...他人即地狱...
-	旁白: 检测到患者体内多巴胺、去甲肾上腺素等激素分泌水平异常升高，接下去的引导会愈发不可控，做好心理准备.
-	Lucien: [shake rate=20 level=10]你也给我下地狱去吧![/shake]
+	do Global.main.divider_half()
+	do current_npc.change_animate("up_head")
+	Lucien: 你还想来救赎我?可笑...[next=auto]
+	Lucien: 我的人生是一场即将灭亡的战斗，你也好，我也好，[shake rate=20 level=10]我们都阻止不了它的死去！[/shake]
+	Lucien: 我已经没什么能失去的了...
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
+	Anchor: ...你说的对，有些结果我们无法改变
+	Anchor: 但正因如此，我们也可以选择过好当下的每一天！
+	Lucien:[shake rate=20 level=10]？！[/shake]
+	do Global.main.divider_seven()
+elif current_npc.current_count == 4:
+	do Global.main.divider_half()
+	do current_npc.change_animate("up_head")
+	Lucien: ...或许我的处境早就如同西西弗斯,只是在重复着无意义的举动罢了.
+	Lucien: 绘画对我来说就像那块巨石,我在剩下的时间里也不知能否达到山顶.
+	Lucien: 更何况这日渐消瘦的体格...我当下的每一天意义何在?
+	Anchor: 西西弗斯可没有被宙斯的惩罚压垮.
+	Anchor: 纵使必然失败,却也仍然不悔,这也是西西弗斯的魅力所在.
+	Anchor: 没有意义,那便自己创造意义!
+	Lucien: [shake rate=20 level=10]......[/shake]
+	do current_npc.change_animate("down_head")
+	do current_npc.change_animate("think")
+	do Global.main.divider_seven()
+elif current_npc.current_count == 5:
+	do current_npc.change_animate("up_head")
+	do current_npc.change_animate("idle")
+	Lucien: 你是说，我也能为自己创造意义吗...
+	Lucien: 可世界偏偏如此不公，我终究还是无法战胜病魔...只不过拖延死亡的进度罢了.
+	Anchor: 世界是荒谬的，毫无预兆的灾祸也许下一秒就会夺走某人的一切美好.
+	Anchor: 世界又是冰冷的，他既不告知我们存在的终极意义，也不回应我们的诉求.
+	Anchor: 但是,我们可以选择自己对待这个世界的看法.
+	Anchor: 这个世界上有且只有一种真正的英雄主义.
+	Anchor: 那便是"认清"[wait=0.5]这个世界的真相后仍然选择"热爱"[wait=0.5]这个世界.
+	Anchor: 即便是最后的时光,也可以打起精神来.
+	Anchor: 给这个这个残酷又冰冷的世界，留下一点自己反抗过的证明吧！
+	Lucien: 是啊，也许我因这非凡的身世，也能留下非凡的作品……
+	Lucien: 我想去继续创作，我想继续活着，我更想感受自己全力以赴的心跳。
+	Lucien: 纵使身躯终将破碎，至少我来过,走过,留下过...
 => END
 

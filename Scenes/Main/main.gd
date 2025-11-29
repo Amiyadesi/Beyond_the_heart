@@ -55,7 +55,6 @@ func _process(delta: float) -> void:
 		is_emit = true
 		current_npc.npc_in_screen.emit()
 		subviewport_texture.visible = false
-		current_npc.action()
 	if start_build:
 		mouse_cell_pos = Vector2i(get_global_mouse_position()/BRIDGE_SIZE)
 		if mouse_cell_pos.x < 0:
@@ -95,10 +94,6 @@ func _process(delta: float) -> void:
 		
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("1"):
-		divider_seven()
-	elif event.is_action_pressed("2"):
-		divider_half()
 	if start_build:
 		if event.is_action_pressed("build"):
 			if Global.player.current_energy > 0:

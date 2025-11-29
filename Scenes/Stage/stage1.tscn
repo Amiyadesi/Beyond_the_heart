@@ -30,7 +30,7 @@ tile_data = PackedInt32Array(0, 3, 0, 65536, 786436, 4, 131072, 3, 4, 1, 262148,
 [sub_resource type="TileMapPattern" id="TileMapPattern_kw137"]
 tile_data = PackedInt32Array(0, 262148, 8, 65536, 262148, 4, 131072, 262148, 4, 196608, 262148, 4, 262144, 262148, 4, 327680, 262148, 4, 393216, 262148, 4, 458752, 262148, 4, 524288, 262148, 4, 589824, 262148, 4, 1, 262148, 8, 65537, 262148, 4, 131073, 262148, 4, 196609, 262148, 4, 262145, 262148, 4, 327681, 262148, 4, 393217, 262148, 4, 458753, 262148, 4, 524289, 262148, 4, 589825, 262148, 4, 2, 262148, 8, 65538, 262148, 4, 131074, 262148, 4, 196610, 262148, 4, 262146, 262148, 4, 327682, 262148, 4, 393218, 262148, 4, 458754, 262148, 4, 524290, 262148, 4, 589826, 262148, 4)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5mx17"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ydioa"]
 texture = ExtResource("8_0ibn3")
 texture_region_size = Vector2i(20, 20)
 0:0/size_in_atlas = Vector2i(4, 4)
@@ -46,7 +46,7 @@ texture_region_size = Vector2i(20, 20)
 4:0/0 = 0
 4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_or3l0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01yud"]
 texture = ExtResource("9_5mx17")
 texture_region_size = Vector2i(20, 20)
 0:0/size_in_atlas = Vector2i(4, 4)
@@ -190,8 +190,8 @@ physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/3 = SubResource("TileSetAtlasSource_5mx17")
-sources/4 = SubResource("TileSetAtlasSource_or3l0")
+sources/3 = SubResource("TileSetAtlasSource_ydioa")
+sources/4 = SubResource("TileSetAtlasSource_01yud")
 pattern_0 = SubResource("TileMapPattern_0ibn3")
 pattern_1 = SubResource("TileMapPattern_kw137")
 
@@ -206,7 +206,7 @@ size = Vector2(70, 300)
 [node name="BaseStage" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_k2plq")
 dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoints/DialogueArea2"), NodePath("DialoguePoints/DialogueArea3")]
-dialogue_count = 4
+dialogue_count = 5
 current_npc = NodePath("Npc")
 stage_bgm = ExtResource("2_6h8ue")
 
@@ -316,6 +316,13 @@ shape = SubResource("RectangleShape2D_or3l0")
 position = Vector2(1680, 480)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialoguePoints/DialogueArea2"]
+position = Vector2(0, -300)
+shape = SubResource("RectangleShape2D_or3l0")
+
+[node name="DialogueArea4" parent="DialoguePoints" instance=ExtResource("15_5mx17")]
+position = Vector2(2580, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialoguePoints/DialogueArea4"]
 position = Vector2(0, -300)
 shape = SubResource("RectangleShape2D_or3l0")
 

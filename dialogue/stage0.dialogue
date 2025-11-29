@@ -16,14 +16,16 @@ elif current_npc.current_count == 1:
 	Anchor: 这个说来话长...
 	Anchor: 但是不用担心!我是来帮助你的!
 	Anchor: 这里只有你和我,所以有什么想说的话,你尽管说就好啦
-	Lucien: ……新的技术吗?治不好我就只能来安慰我,可笑.
-	Lucien: 我猜你们更愿意听：‘我虽然病弱，却依旧努力’之类的话吧？”
+	Lucien: ...新的技术吗?治不好我就只能来安慰我,可笑.
+	Lucien: 我猜你们更愿意听:"我虽然病弱，却依旧努力’之类的话吧？”
 	旁白: 检测到患者在谈到‘他人期待’时生理指标波动。可能长期依赖他人建立自我价值.
 	旁白: 请继续深入，尝试让他正视自己的感受.
 	旁白: 提示：按下Q进入建造模式,可使内心空间时间流速减缓，并释放“搭桥”的能力越过险境.
 	旁白: 祝你好运,Anchor.
 	do Global.main.divider_seven()
 elif current_npc.current_count == 2:
+	旁白: 患者的内心防御机制构建了小机关,尝试解决它吧.
+elif current_npc.current_count == 3:
 	do Global.main.divider_half()
 	Lucien: [wave amp=25 freq=5]...还在吗...[/wave][next=auto]
 	do current_npc.change_animate("down_head")
@@ -38,7 +40,7 @@ elif current_npc.current_count == 2:
 	do current_npc.change_animate("think")
 	Lucien: [wave amp=25 freq=5]...或许吧...[/wave]
 	do Global.main.divider_seven()
-elif current_npc.current_count == 3:
+elif current_npc.current_count == 4:
 	Anchor: 我来到你身边了,不要害怕,相信你自己!
 	Lucien: 骗人...[shake rate=20 level=10]为什么你们这些大人都喜欢骗人![/shake][next=auto]
 	do current_npc.change_animate("up_head")
