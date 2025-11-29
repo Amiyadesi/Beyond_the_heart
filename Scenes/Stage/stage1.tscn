@@ -203,7 +203,7 @@ size = Vector2(70, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kw137"]
 
-[node name="BaseStage" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
+[node name="Stage1" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_k2plq")
 dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoints/DialogueArea2"), NodePath("DialoguePoints/DialogueArea3")]
 dialogue_count = 5

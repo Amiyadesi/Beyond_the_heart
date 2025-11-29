@@ -183,8 +183,10 @@ sources/4 = SubResource("TileSetAtlasSource_5p1dj")
 pattern_0 = SubResource("TileMapPattern_0ibn3")
 pattern_1 = SubResource("TileMapPattern_kw137")
 
-[node name="BaseStage" type="Node2D"]
+[node name="BaseStage" type="Node2D" node_paths=PackedStringArray("current_npc")]
 script = ExtResource("1_mhohq")
+dialogue_count = 3
+current_npc = NodePath("Npc")
 
 [node name="FakeBg" type="Node2D" parent="."]
 position = Vector2(1380, 0)

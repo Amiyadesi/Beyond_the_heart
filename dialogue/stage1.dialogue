@@ -2,8 +2,8 @@
 do dialogue_st(current_npc.npc_id)
 if current_npc.current_count == 0:
 	do Global.main.divider_half()
-	旁白: 目标患者陷入躁狂状态,请小心谨慎.
-	Lucien: 我不需要他人!你也是[wait=0.5]![next=auto]
+	旁白: 目标患者陷入躁狂状态,[wait=1]请小心谨慎.
+	Lucien: 我不需要他人!你也是![next=auto]
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
 	旁白: 患者情绪改变,逸散物质属性也随之改变.
@@ -30,7 +30,7 @@ elif current_npc.current_count == 3:
 	do current_npc.change_animate("think")
 	Anchor: ...你说的对，有些结果我们无法改变
 	Anchor: 但正因如此，我们也可以选择过好当下的每一天！
-	Lucien:[shake rate=20 level=10]？！[/shake]
+	Lucien: [shake rate=20 level=10]？！[/shake]
 	do Global.main.divider_seven()
 elif current_npc.current_count == 4:
 	do Global.main.divider_half()
@@ -54,7 +54,7 @@ elif current_npc.current_count == 5:
 	Anchor: 世界又是冰冷的，他既不告知我们存在的终极意义，也不回应我们的诉求.
 	Anchor: 但是,我们可以选择自己对待这个世界的看法.
 	Anchor: 这个世界上有且只有一种真正的英雄主义.
-	Anchor: 那便是"认清"[wait=0.5]这个世界的真相后仍然选择"热爱"[wait=0.5]这个世界.
+	Anchor: 那便是"认清"[wait=1]这个世界的真相后仍然选择"热爱"[wait=1]这个世界.
 	Anchor: 即便是最后的时光,也可以打起精神来.
 	Anchor: 给这个这个残酷又冰冷的世界，留下一点自己反抗过的证明吧！
 	Lucien: 是啊，也许我因这非凡的身世，也能留下非凡的作品……

@@ -18,11 +18,11 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*res://utils/global.gd"
-DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 GuiTransitions="*res://addons/simple-gui-transitions/singleton.gd"
 DialogHandler="*res://utils/dialog_handler.gd"
 GameEvents="*res://utils/game_events.gd"
 SaveManager="*res://utils/save_manager.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [debug]
 
