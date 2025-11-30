@@ -1,3 +1,4 @@
+@tool
 extends Area2D
 
 const TEXTURE_BY_TYPE = {
@@ -22,22 +23,25 @@ enum TYPE{
 @onready var label: Label = $Label
 
 func _ready() -> void:
-	var randtexture = randi_range(0,3)
-	sprite_2d.texture = TEXTURE[randtexture]
-	var tween = create_tween()
-	tween.set_loops()
-	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(self,"global_position",global_position+Vector2(0,10),.5)
-	tween.tween_property(self,"global_position",global_position+Vector2(0,-10),.5)
-	label.text = text
-	label.modulate.a = 0 
-	if type == TYPE.WORSE:
-		sprite_2d.modulate = TEXTURE_BY_TYPE.get("worse")
-	else:
-		sprite_2d.modulate = TEXTURE_BY_TYPE.get("right")
+	if not Engine.is_editor_hint():
+		var randtexture = randi_range(0,3)
+		sprite_2d.texture = TEXTURE[randtexture]
+		var tween = create_tween()
+		tween.set_loops()
+		tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(self,"global_position",global_position+Vector2(0,10),.5)
+		tween.tween_property(self,"global_position",global_position+Vector2(0,-10),.5)
+		label.text = text
+		label.modulate.a = 0 
+		if type == TYPE.WORSE:
+			sprite_2d.modulate = TEXTURE_BY_TYPE.get("worse")
+		else:
+			sprite_2d.modulate = TEXTURE_BY_TYPE.get("right")
 
 
-
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		label.text = text
 
 
 func on_body_entered(body: Character) -> void:
