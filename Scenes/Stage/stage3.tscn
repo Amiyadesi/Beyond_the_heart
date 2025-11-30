@@ -78,9 +78,10 @@ size = Vector2(720, 5)
 
 [node name="BaseStage" type="Node2D" node_paths=PackedStringArray("current_enemy", "dialogue_area", "current_npc")]
 script = ExtResource("1_r460l")
-current_enemy = NodePath("Character")
+current_enemy = NodePath("Enemy")
 dialogue_area = [NodePath("DialogueParents/DialogueArea")]
 dialogue_count = 3
+start_emotion = 1
 current_npc = NodePath("Npc")
 
 [node name="FakeBg" type="Node2D" parent="."]
@@ -160,7 +161,7 @@ position = Vector2(0, 540)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 5
 
-[node name="Character" parent="." instance=ExtResource("13_hk2ub")]
+[node name="Enemy" parent="." instance=ExtResource("13_hk2ub")]
 position = Vector2(-360, 540)
 appear_fade_time = 3.0
 ai_mode = 1

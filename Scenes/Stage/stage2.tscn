@@ -222,6 +222,7 @@ script = ExtResource("1_f8kco")
 push_speed = 1200.0
 dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoints/TempDialogueArea"), NodePath("DialoguePoints/DialogueArea2"), NodePath("DialoguePoints/DialogueArea3"), NodePath("DialoguePoints/DialogueArea4")]
 dialogue_count = 6
+start_emotion = 2
 current_npc = NodePath("Npc")
 stage_bgm = ExtResource("2_f8kco")
 

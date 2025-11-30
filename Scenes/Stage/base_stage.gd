@@ -4,6 +4,7 @@ class_name BaseStage
 @export var dialogue_area:Array[Area2D]
 @export var dialogue_count:int
 
+@export var start_emotion:Npc.Emotion
 @export var current_npc:Npc
 @export var stage_bgm:AudioStream
 @onready var spawn_point: Node2D = $SpawnPoint
@@ -15,7 +16,7 @@ var current_count:int = 0
 func _ready() -> void:
 	fake_bg.visible = true
 	Global.player.global_position = spawn_point.global_position
-	current_npc.change_emotion(Npc.Emotion.CALM)
+	current_npc.change_emotion(start_emotion)
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()

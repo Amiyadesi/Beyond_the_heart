@@ -8,9 +8,6 @@ extends BaseStage
 @onready var time_stop_area: Area2D = $TimeStopArea
 
 
-func _ready() -> void:
-	super._ready()
-	current_npc.change_emotion(Npc.Emotion.MANIA)
 
 func on_dialogue_end() -> void:
 	super.on_dialogue_end()
