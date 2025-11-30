@@ -32,7 +32,6 @@ func _ready() -> void:
 		tween.tween_property(self,"global_position",global_position+Vector2(0,10),.5)
 		tween.tween_property(self,"global_position",global_position+Vector2(0,-10),.5)
 		label.text = text
-		label.modulate.a = 0 
 		if type == TYPE.WORSE:
 			sprite_2d.modulate = TEXTURE_BY_TYPE.get("worse")
 		else:
