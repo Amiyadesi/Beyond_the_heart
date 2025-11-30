@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" load_steps=20 format=3 uid="uid://2cdnefc1tfh8"]
 
-[ext_resource type="Texture2D" uid="uid://cfffaplbojrbb" path="res://Scenes/Npc/head.tres" id="1_5pcjb"]
-[ext_resource type="Texture2D" uid="uid://b1t0nsiwuuv7g" path="res://Scenes/Npc/idle.tres" id="2_x54q1"]
-[ext_resource type="Texture2D" uid="uid://cqwkcxe4jwroc" path="res://Scenes/Npc/think.tres" id="3_4jqxg"]
+[ext_resource type="Texture2D" uid="uid://cfffaplbojrbb" path="res://Scenes/Npc/Lucien/head.tres" id="1_5pcjb"]
+[ext_resource type="Texture2D" uid="uid://b1t0nsiwuuv7g" path="res://Scenes/Npc/Lucien/idle.tres" id="2_x54q1"]
+[ext_resource type="Texture2D" uid="uid://cqwkcxe4jwroc" path="res://Scenes/Npc/Lucien/think.tres" id="3_4jqxg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfmfb"]
 atlas = ExtResource("1_5pcjb")

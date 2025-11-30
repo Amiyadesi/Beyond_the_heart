@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://v2nbujru06no"]
 
 [ext_resource type="Script" uid="uid://cvqq6fgmjgvd7" path="res://Scenes/Npc/npc.gd" id="1_hpw7y"]
-[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien.tres" id="2_r2kpr"]
+[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien/Lucien.tres" id="2_r2kpr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d738j"]
 size = Vector2(100, 100)

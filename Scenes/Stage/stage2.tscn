@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cyhb2p087x10c" path="res://Scenes/Bridges/door.tscn" id="7_huch1"]
 [ext_resource type="Texture2D" uid="uid://d3xv7ctvevqdi" path="res://assets/bg_and_tiles/dixing.png" id="9_f8kco"]
 [ext_resource type="Resource" uid="uid://cs53odgry8ap6" path="res://dialogue/stage1.dialogue" id="9_o5ury"]
-[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien.tres" id="10_amqu5"]
+[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien/Lucien.tres" id="10_amqu5"]
 [ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="10_bswcx"]
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="15_bswcx"]
 [ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Stage/stage_organ/dash_generate.tscn" id="16_o5ury"]

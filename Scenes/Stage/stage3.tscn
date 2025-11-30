@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cv8pqp7i37jm6" path="res://assets/bg_and_tiles/beijing4.png" id="5_hk2ub"]
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="6_ow2au"]
 [ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="9_0frlw"]
+[ext_resource type="SpriteFrames" uid="uid://dnowlviw2bqg" path="res://Scenes/Npc/Creep/creep.tres" id="9_3kgcl"]
 [ext_resource type="Resource" uid="uid://ckkompxe2hnjf" path="res://dialogue/stage2.dialogue" id="10_xy0lw"]
-[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien.tres" id="11_3kgcl"]
 [ext_resource type="PackedScene" uid="uid://cmtlg5510rlxw" path="res://Scenes/Character/Enemy/enemy.tscn" id="13_hk2ub"]
 [ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="13_xy0lw"]
 [ext_resource type="PackedScene" uid="uid://b4a7riecuj4yk" path="res://Scenes/Bridges/dash_generate.tscn" id="14_6yc83"]
@@ -154,9 +154,8 @@ color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 position = Vector2(5406, 423)
 npc_id = "2"
 dialogue_resource = ExtResource("10_xy0lw")
-sprite_frames = ExtResource("11_3kgcl")
+sprite_frames = ExtResource("9_3kgcl")
 custom_scale = Vector2(1, 1)
-max_talk = 4
 
 [node name="SpawnPoint" type="Node2D" parent="."]
 position = Vector2(0, 540)

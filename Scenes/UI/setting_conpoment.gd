@@ -69,6 +69,7 @@ func enter() -> void:
 	rand_rotate = deg_to_rad(randf_range(-15,15))
 	var tween = create_tween()
 	tween.set_parallel()
+	tween.set_ignore_time_scale()
 	tween.tween_property(self,"global_position",Vector2.ZERO,0.5).from(Vector2(-1280,0).rotated(rand_rotate))\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(self,"modulate:a",1,0.5).from(0)\
@@ -123,9 +124,10 @@ func on_fullscreen_pressed():
 func exit() -> void:
 	var tween = create_tween()
 	tween.set_parallel()
+	tween.set_ignore_time_scale()
 	tween.tween_property(self,"global_position",Vector2(1280,0).rotated(rand_rotate),0.5).from(Vector2.ZERO)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(self,"modulate:a",1,0.5).from(0)\
+	tween.tween_property(self,"modulate:a",0,0.5).from(1)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.chain().tween_callback(func(): 
 		visible = false
