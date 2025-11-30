@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://ck0qtn1lsvqe4"]
+[gd_scene load_steps=28 format=4 uid="uid://ck0qtn1lsvqe4"]
 
 [ext_resource type="Script" uid="uid://cba0ogu1mvjdo" path="res://Scenes/Stage/stage_3.gd" id="1_r460l"]
 [ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="2_v732y"]
@@ -73,8 +73,11 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ycy0w")
 sources/1 = SubResource("TileSetAtlasSource_5p1dj")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3kgcl"]
+size = Vector2(1740, 5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1q1y5"]
-size = Vector2(720, 5)
+size = Vector2(660, 5)
 
 [node name="BaseStage" type="Node2D" node_paths=PackedStringArray("current_enemy", "dialogue_area", "current_npc")]
 script = ExtResource("1_r460l")
@@ -283,15 +286,15 @@ is_special = true
 position = Vector2(1080, -420)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-1140, -2.5)
-shape = SubResource("RectangleShape2D_1q1y5")
+position = Vector2(-630, -2.5)
+shape = SubResource("RectangleShape2D_3kgcl")
 debug_color = Color(1, 0, 0, 1)
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
 position = Vector2(3480, -180)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(-960, -2.5)
+position = Vector2(-930, -2.5)
 shape = SubResource("RectangleShape2D_1q1y5")
 debug_color = Color(1, 0, 0, 1)
 

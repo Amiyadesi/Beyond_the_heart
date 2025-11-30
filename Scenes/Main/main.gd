@@ -99,6 +99,7 @@ func _input(event: InputEvent) -> void:
 			if Global.player.current_energy > 0:
 				if Global.unlock_index != []:
 					Global.unlock_index.erase(current_npc.current_emotion as int)
+					ui.player_container.on_bridge_switched(Global.unlock_index.front())
 				Global.player.current_energy -= 1
 				var bridge = ui.get_select_bridge().duplicate(DUPLICATE_SCRIPTS)
 				bridge.global_position = fack_bridge.global_position + BRIDGE_SIZE/2

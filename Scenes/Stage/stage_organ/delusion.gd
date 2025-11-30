@@ -16,8 +16,10 @@ enum TYPE{
 	WORSE,
 }
 
+@export_multiline var text:String
 @export var type: TYPE
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var label: Label = $Label
 
 func _ready() -> void:
 	var randtexture = randi_range(0,3)
@@ -27,6 +29,8 @@ func _ready() -> void:
 	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(self,"global_position",global_position+Vector2(0,10),.5)
 	tween.tween_property(self,"global_position",global_position+Vector2(0,-10),.5)
+	label.text = text
+	label.modulate.a = 0 
 	if type == TYPE.WORSE:
 		sprite_2d.modulate = TEXTURE_BY_TYPE.get("worse")
 	else:
@@ -40,3 +44,19 @@ func on_body_entered(body: Character) -> void:
 	if type == TYPE.WORSE:
 		body.die()
 	queue_free()
+
+
+func _on_mouse_entered() -> void:
+	var tween = create_tween()
+	tween.set_parallel()
+	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(label,"position",position.y-20,.5)
+	tween.tween_property(label,"modulate",.8,.5)
+
+
+func _on_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.set_parallel()
+	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(label,"position",position.y+20,.5)
+	tween.tween_property(label,"modulate",0,.5)
