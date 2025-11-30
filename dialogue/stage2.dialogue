@@ -2,70 +2,83 @@
 do dialogue_st(current_npc.npc_id)
 if current_npc.current_count == 0:
 	do Global.main.divider_half()
-	旁白: "深潜系统已接通"
-	旁白: creep
-	旁白: 自12岁起使用轮椅,病情持续加重中.
-	旁白: 据家属报道,Lucien近期时常出现极端情绪，时而狂躁，时而抑郁.
-	旁白: 确认...已进入患者的"内心拟象空间".
-	旁白: 放心,Anchor,我会在外协助你脱离可能的风险.
-	Lucien: "...有人来了..."
+	旁白: 已连接至深潜系统。
+	旁白: Creep，17岁，莱伯先天性黑蒙（亚型）患者，视力将随年龄缓慢而不可逆地丧失，同时伴有严重的畏光。
+	旁白: 患者目前处于高度警觉状态，内心空间似乎长久地受到自身幻觉的扭曲。建议缓慢接近，避免刺激。
+	Anchor: 好冷……以及……为什么我在空中？
+	Creep: 新的幻觉吗……
+	Anchor: 啊，你好，Creep。我叫Anchor，我是来……
+	Creep: 别靠近了。我……我看不清你。
+	Creep: 离开……
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
-	旁白: 患者情绪改变,逸散物质属性也随之改变.
-	旁白: 躁狂情况下的桥梁拥有了狂暴的排斥力.
-	旁白: 利用这一特性，越过岩浆湖吧！
+	旁白: Anchor，我成功解析出了刚才在你脚下碎裂的心质结构，现在你可以在建造模式搭建临时踏板“脆弱桥”。
+	旁白: 脆弱桥在短时间后便会消散，但可以方便地回收再利用。
+	旁白: 但是我注意到，患者内心的幻听似乎比想象中更加严重，甚至可能对你产生一定波及！
+	旁白: Anchor，不要回头，保护好——
+	旁白: ……
+	Anchor: 搭档？
+	旁白: Anchor，你会像之前那样完美地赢下去的，对吧？
+	Anchor: ？？？
 elif current_npc.current_count == 2:
 	do Global.main.divider_half()
-	do current_npc.change_animate("up_head")
-	Lucien: 哈，你们还在天真地以为我病了么？
-	Lucien: 不...我只是进化得太快，身体承受不住罢了
-	Lucien: 当我画出超越时代的作品的那一刻，你们所有的标签都将不攻自破!
-	do current_npc.change_animate("down_head")
-	do current_npc.change_animate("think")
-	Anchor: （这家伙在说什么呢?...自信并非坏事，但他的想法似乎太极端了……）
-	旁白: 我们为你投放了一批水晶,只要获得它你就可以连续冲刺.
+	Anchor: 这个追杀我的黑影究竟是谁……
+	Anchor: 复制我的路径，连我的缓时都被复制了……
+	Creep: 对不起…对不起…
+	旁白: 她脑子里飘着很多无法沉淀的“思维”，其中有好的，也有坏的。
+	旁白: 把那些幻觉干掉，别碰好的就行。
+	旁白: 别让我失望。
+	Anchor: 搭档到底怎么了……
 	do Global.main.divider_seven()
 elif current_npc.current_count == 3:
 	do Global.main.divider_half()
-	do current_npc.change_animate("up_head")
-	Lucien: 你还想来救赎我?可笑...[next=auto]
-	Lucien: 我的人生是一场注定失败的战斗，你也好，我也好，[shake rate=20 level=10]我们都阻止不了它的摧残！[/shake]
-	Lucien: 我已经没什么能失去的了...
-	do current_npc.change_animate("down_head")
-	do current_npc.change_animate("think")
-	Anchor: ...你说的对，有些结果我们无法改变
-	Anchor: 但正因如此，我们也可以选择过好当下的每一天！
-	Lucien: [shake rate=20 level=10]？！[/shake]
+	Anchor: 不要听进这些话，Creep，这些不是你家人的本意！
+	Creep: 可他们说的对……
+	Creep: 如果我从未出生，姐姐已经在大西洋彼岸留学归来。母亲不会彻夜不眠。父亲不会盯着账本皱眉。
+	幻觉: （合唱般的低语）"罪人...傲慢的罪人...连累所有人的罪人..."
+	Creep: 是我……毁了这个家庭。
+	Anchor: 听我说，亲爱的，你并不背负任何罪恶。
+	Anchor: 家人们各自做出牺牲自己的选择，在我看来，这些恰恰是深爱你的证明。
+	幻觉: 撒谎！撒谎！！撒谎！！！
+	Creep: 头好疼……
 	do Global.main.divider_seven()
 elif current_npc.current_count == 4:
 	do Global.main.divider_half()
-	do current_npc.change_animate("up_head")
-	Lucien: ...或许我的处境早就如同西西弗斯,只是在重复着无意义的举动罢了.
-	Lucien: 绘画对我来说就像那块巨石,我在剩下的时间里也不知能否达到山顶.
-	Lucien: 更何况这日渐消瘦的体格...我当下的每一天意义何在?
-	Anchor: 西西弗斯可没有被宙斯的惩罚压垮.
-	Anchor: 纵使必然失败,却也仍然不悔,这也是西西弗斯的魅力所在.
-	Anchor: 没有意义,那便自己创造意义!
-	Lucien: [shake rate=20 level=10]......[/shake]
-	do current_npc.change_animate("down_head")
-	do current_npc.change_animate("think")
+	Anchor: 我们来做一件小事: 把‘事实’和‘解读’分成两堆。比如妈妈曾去世界各地找医生，事实是什么，解读又是什么？
+	Creep: 事实……她去找医生是事实。可我记得她眼里有疲惫，有指责。
+	Anchor: 是啊，事实是她为你跑了很多地方；感受是她有时会因为疲惫而生气。两个都是真的，但它们不等于你就是‘罪人’。
+	Anchor: 再比如，在你专心培养盆栽时，同学们在旁边笑？
+	Creep: 虽然我听不清他们在笑什么，但总感觉他们就是在笑我……
+	Anchor: 那是你的解读。事实是，这只是你听到的声音，但这些不一定关于你，也许他们只是在聊自己的事。
+	旁白: 场上出现会动的移动平台。
+	Anchor: 那怎么让它动起来呢？
+	旁白: 自己试。	
+	Anchor: ……我的搭档不会这么说话。
+	Anchor: Creep正在饱受幻觉的折磨，而你却在此安然旁观？
+	Anchor: 你到底是谁？从搭档身上离开！
+	旁白: 急了？
+	旁白: 那正好，你此时焦躁的情绪已经影响到桥的状态.
+	旁白: 祝愿"冲动桥"，能发挥更大的作用吧.
+	旁白: 至于你的搭档，我可以向你保证，他从未离开。
+	旁白: 而同样地，我也从未离开……
 	do Global.main.divider_seven()
 elif current_npc.current_count == 5:
-	do current_npc.change_animate("up_head")
-	do current_npc.change_animate("idle")
-	Lucien: 你是说，我也能为自己创造意义吗...
-	Lucien: 可世界偏偏如此不公，我终究还是无法战胜病魔...只不过拖延死亡的进度罢了.
-	Anchor: 世界是荒谬的，毫无预兆的灾祸也许下一秒就会夺走某人的一切美好.
-	Anchor: 世界又是冰冷的，他既不告知我们存在的终极意义，也不回应我们的诉求.
-	Anchor: 也许在茫茫宇宙中，我们就算做再多的事也改变不了什么.
-	Anchor: 但是,我们可以选择自己对待这个世界的看法.
-	Anchor: 这个世界上有且只有一种真正的英雄主义.
-	Anchor: 那便是"认清"[wait=1]这个世界的真相后仍然选择"热爱"[wait=1]这个世界.
-	Anchor: 即便是最后的时光,也可以打起精神来.
-	Anchor: 给这个这个残酷又冰冷的世界，留下一点自己反抗过的证明吧！
-	Lucien: 是啊，也许我因这非凡的身世，也能留下非凡的作品……
-	Lucien: 我想去继续创作，我想继续活着，我更想感受自己全力以赴的心跳。
-	Lucien: 纵使身躯终将破碎，至少我来过,走过,留下过...[next=auto]
+	Anchor: 我听说你很喜欢植物，还做过很多标本。
+	Creep: ……以前是。
+	Creep: 我做标本，是因为我想留住它们最美的样子。可现在……我连自己的视力都留不住了。
+	Anchor: 但是，美不一定要用眼睛才能记住。
+	Anchor: 你仍可听见风声带来的故事，摸得到叶脉的细微纹理，闻得到泥土花草的清香。
+	Anchor: 因为只要你不失去对世界的喜爱，世界的大门永远都会为你敞开呀。
+elif current_npc.current_count == 6:
+	Anchor: 我来了。但看起来…你似乎好多了！
+	Creep: 我能感到，脑中的幻觉正在一点点消失，头疼也消退了
+	Creep: Anchor，你看我现在的眼睛，应该已经是空洞而无神的样子了吧？
+	Anchor: 我无法否认，它们或许无法再清晰地倒映出我的样子，但它们却让我更清晰地那个纯粹又敏感的你。
+	Anchor: 眼睛之所以有神，是因为背后有一个炽热的灵魂。而你的灵魂从未黯淡，它只是被困在自己的小天地中。 
+	Anchor: 如果你愿意，我们可以一起，帮你找到最初的那份火苗。
+	Creep: 我想……继续完善我的标本册。也许我可以用盲文标注。
+	Anchor: 那会是很美的作品，Creep。
+	Creep: 嗯谢谢你来……Anchor。
 => END
 
 
