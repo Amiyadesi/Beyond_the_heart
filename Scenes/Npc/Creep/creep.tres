@@ -1,3 +1,39 @@
-[gd_resource type="SpriteFrames" format=3 uid="uid://dnowlviw2bqg"]
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://dnowlviw2bqg"]
+
+[ext_resource type="Texture2D" uid="uid://bvdqntk4fnu63" path="res://Scenes/Npc/Creep/idle.tres" id="1_hdxrb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tv47"]
+atlas = ExtResource("1_hdxrb")
+region = Rect2(0, 0, 68, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glun3"]
+atlas = ExtResource("1_hdxrb")
+region = Rect2(68, 0, 68, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_si014"]
+atlas = ExtResource("1_hdxrb")
+region = Rect2(136, 0, 68, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itpxx"]
+atlas = ExtResource("1_hdxrb")
+region = Rect2(204, 0, 68, 108)
 
 [resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tv47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glun3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_si014")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itpxx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3gwh66vr3ht7"]
+
+[ext_resource type="Texture2D" uid="uid://dcvc1cguf3l03" path="res://assets/organ/spike_brick.png" id="1_cou47"]
+[ext_resource type="Script" uid="uid://dgfboho0yj6vi" path="res://Scenes/Stage/stage_organ/spike_block.gd" id="1_opl2r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yq7d"]
+size = Vector2(45, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cou47"]
+size = Vector2(60, 60)
+
+[node name="SpikeBlock" type="StaticBody2D"]
+script = ExtResource("1_opl2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_2yq7d")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_cou47")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(30, 30)
+texture = ExtResource("1_cou47")

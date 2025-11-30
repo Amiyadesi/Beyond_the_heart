@@ -51,7 +51,7 @@ func change_animate(ani_name:String) -> void:
 	if ani_name in ["up_head","down_head"]:
 		await animated_sprite_2d.animation_finished
 
-func _process(delta: float) -> void :
+func _physics_process(delta: float) -> void:
 	set_heading()
 	velocity += get_gravity() * delta
 	if is_on_floor():

@@ -1,17 +1,14 @@
-[gd_scene load_steps=5 format=3 uid="uid://443bswvsb510"]
+[gd_scene load_steps=4 format=3 uid="uid://443bswvsb510"]
 
 [ext_resource type="Script" uid="uid://cypwyvasi072" path="res://move_platform.gd" id="1_ejo1u"]
-[ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="2_smprq"]
+[ext_resource type="Texture2D" uid="uid://dd1me82wo04h1" path="res://assets/organ/MovePlatform.png" id="2_smprq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_smprq"]
 size = Vector2(60, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_r32fm"]
-atlas = ExtResource("2_smprq")
-region = Rect2(120, 80, 80, 80)
-
 [node name="MovePlatform" type="StaticBody2D"]
 script = ExtResource("1_ejo1u")
+move_dir = Vector2(0, -1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(30, 30)
@@ -35,5 +32,5 @@ target_position = Vector2(-40, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(30, 30)
-scale = Vector2(0.75, 0.75)
-texture = SubResource("AtlasTexture_r32fm")
+scale = Vector2(0.935, 0.935)
+texture = ExtResource("2_smprq")

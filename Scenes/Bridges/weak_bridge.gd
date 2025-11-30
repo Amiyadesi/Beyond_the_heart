@@ -13,7 +13,7 @@ func _ready() -> void:
 		add_child(timer)
 		timer.timeout.connect(on_time_out)
 	else:
-		DialogHandler.dialogue_end.connect(exit)
+		DialogHandler.dialogue_end.connect(exit.unbind(1))
 	$Sprite2D.material = DissolveShader.duplicate()
 	var shape = RectangleShape2D.new()
 	shape.size = BRIDGE_SIZE

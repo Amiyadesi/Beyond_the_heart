@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cyhb2p087x10c"]
 
 [ext_resource type="Script" uid="uid://bitujn075lxi5" path="res://Scenes/Bridges/door.gd" id="1_2nrjp"]
-[ext_resource type="Texture2D" uid="uid://4knvpunb8qkq" path="res://assets/organ/PressedButton.png" id="2_kdb31"]
+[ext_resource type="Texture2D" uid="uid://d3vesyspbi8xy" path="res://assets/organ/door.png" id="2_kdb31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7spqv"]
 size = Vector2(10, 60)
@@ -15,6 +15,6 @@ shape = SubResource("RectangleShape2D_7spqv")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(55, 30)
-rotation = 1.5707964
-scale = Vector2(0.01, 0.02)
 texture = ExtResource("2_kdb31")
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 60)

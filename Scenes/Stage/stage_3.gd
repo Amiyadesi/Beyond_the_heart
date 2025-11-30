@@ -11,6 +11,8 @@ func _ready() -> void:
 	$CheckPoints/CheckPoint4.body_entered.connect(func(_body): 
 		current_enemy.set_ai_mode(1)
 		current_enemy.die()
+		Global.player.current_energy += 1
+		Global.unlock_index = [1,2]
 	)
 
 func on_dialogue_end() -> void:

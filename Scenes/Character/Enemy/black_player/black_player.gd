@@ -1,0 +1,68 @@
+extends Npc
+class_name BlackPlayer
+
+const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.tscn")
+
+@onready var gpu_particles_2d: GPUParticles2D = $Body/GPUParticles2D
+@onready var gpu_particles_2d_2: GPUParticles2D = $Body/GPUParticles2D2
+@onready var point_light_2d: PointLight2D = $Body/PointLight2D
+@onready var hurt_box: Area2D = $Body/HurtBox
+@onready var particles_manager: Node2D = $ParticlesManager
+
+@export var follow_points:Array[Node2D]
+@export var attack_cooldown:float = 3.0
+@export var attack_speed:float = 800
+
+var is_start:bool
+var is_attack:bool
+var attack_timer:float
+
+func red_temp() -> void:
+	animated_sprite_2d.modulate = Color.WHITE
+	gpu_particles_2d.emitting = true
+	gpu_particles_2d.emitting = true
+	is_start = true
+	change_animate("idle_change_fly")
+	hurt_box.body_entered.connect(on_hurtbox_entered)
+
+func change_animate(ani_name:String) -> void:
+	if ani_name == "cover_change_idle":
+		animated_sprite_2d.position.y -= 20
+		await animated_sprite_2d.animation_finished
+		animated_sprite_2d.play("idle")
+	elif ani_name == "idle_change_fly":
+		await animated_sprite_2d.animation_finished
+		animated_sprite_2d.play("fly_idle")
+		is_start = true
+		is_attack = true
+
+func _physics_process(delta: float) -> void:
+	if is_start:
+		var next_point = follow_points.front()
+		if global_position.is_equal_approx(next_point.global_position):
+			
+			animated_sprite_2d.play("fly_idle")
+			if is_attack && follow_points.size() > 1:
+				attack_timer += delta
+				if attack_timer > attack_cooldown:
+					attack_timer = 0
+					var fire_ball := FireBall.instantiate()
+					fire_ball.set_velocity(Global.player.global_position)
+		else:
+			global_position.lerp(next_point.global_position, delta*8)
+			animated_sprite_2d.play("fly_dash")
+			is_attack = false
+			attack_timer = 0
+			
+		
+
+func on_hurtbox_entered(_body:Player) -> void:
+	set_physics_process(false)
+	follow_points.reverse()
+	follow_points.pop_back()
+	follow_points.reverse()
+	var particles :Array = particles_manager.get_children()
+	for i in particles:
+		i.emitting = true
+	await get_tree().create_timer(.1).timeout
+	set_physics_process(true)

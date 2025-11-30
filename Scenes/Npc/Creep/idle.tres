@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://bvdqntk4fnu63"]
+
+[ext_resource type="Texture2D" uid="uid://c3yqjldieyxbf" path="res://assets/creep/creep-Sheet.png" id="1_xvukb"]
+[ext_resource type="Texture2D" uid="uid://bnfd023x1s5h1" path="res://assets/creep/creep-Sheet-normalize.png" id="2_3o7qo"]
+
+[resource]
+diffuse_texture = ExtResource("1_xvukb")
+normal_texture = ExtResource("2_3o7qo")

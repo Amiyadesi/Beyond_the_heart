@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://bs87ofkpnql2m"]
+
+[ext_resource type="Texture2D" uid="uid://b4xpqhqh0f26l" path="res://assets/player/zhujue_daiji-Sheet.png" id="1_fyoq8"]
+[ext_resource type="Texture2D" uid="uid://4xdfmbecqvap" path="res://assets/player/player_normalize/zhujue_daiji-Sheet.png" id="2_ll25g"]
+
+[resource]
+diffuse_texture = ExtResource("1_fyoq8")
+normal_texture = ExtResource("2_ll25g")

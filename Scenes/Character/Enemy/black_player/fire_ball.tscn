@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3 uid="uid://c7yv2i6hoaxyo"]
+
+[ext_resource type="Script" uid="uid://b52a3hr0fdfoc" path="res://Scenes/Character/Enemy/black_player/fire_ball.gd" id="1_m7d4h"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/organ/white-circle.png" id="2_2qq1f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_651i1"]
+radius = 20.0
+
+[sub_resource type="Gradient" id="Gradient_2qq1f"]
+offsets = PackedFloat32Array(0.017094018, 0.25641027, 0.52136755, 1)
+colors = PackedColorArray(0.7372549, 0.4392157, 0, 1, 1, 0.18431373, 0.18431373, 1, 1, 0.627451, 0.4745098, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_efnnv"]
+gradient = SubResource("Gradient_2qq1f")
+
+[sub_resource type="Curve" id="Curve_wuobg"]
+_data = [Vector2(0, 0.49631), 0.0, 0.0, 0, 0, Vector2(0.48161763, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49631), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_3mlyp"]
+curve = SubResource("Curve_wuobg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5q2v5"]
+particle_flag_disable_z = true
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_3mlyp")
+color_ramp = SubResource("GradientTexture1D_efnnv")
+
+[node name="FireBall" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_m7d4h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_651i1")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+texture = ExtResource("2_2qq1f")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_5q2v5")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+amount = 4
+texture = ExtResource("2_2qq1f")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_5q2v5")

@@ -62,6 +62,8 @@ func _process(delta: float) -> void:
 		var base_pos = mouse_cell_pos*BRIDGE_SIZE.x
 		fack_bridge.global_position = base_pos
 		fack_bridge.texture = ui.get_select_bridge().get_texture()
+		if current_npc.current_emotion == Npc.Emotion.DEPRESSED:
+			fack_bridge
 		
 		# 计算鼠标在格子内的相对位置，决定旋转角度
 		var cell_center = base_pos + BRIDGE_SIZE / 2.0
@@ -97,9 +99,6 @@ func _input(event: InputEvent) -> void:
 	if start_build:
 		if event.is_action_pressed("build"):
 			if Global.player.current_energy > 0:
-				if Global.unlock_index != []:
-					Global.unlock_index.erase(current_npc.current_emotion as int)
-					ui.player_container.on_bridge_switched(Global.unlock_index.front())
 				Global.player.current_energy -= 1
 				var bridge = ui.get_select_bridge().duplicate(DUPLICATE_SCRIPTS)
 				bridge.global_position = fack_bridge.global_position + BRIDGE_SIZE/2
@@ -114,6 +113,9 @@ func _input(event: InputEvent) -> void:
 				bridge.rotation_degrees = fack_bridge.rotation_degrees
 				add_child(bridge)
 				Global.player.on_pre_build_pressed()
+				if Global.unlock_index != []:
+					Global.unlock_index.erase(current_npc.current_emotion as int)
+					ui.player_container.on_bridge_switched(Global.unlock_index.front() if !Global.unlock_index.is_empty() else current_npc.current_emotion as int)      
 
 func divider_half() -> void:
 	divider_line.change_position()

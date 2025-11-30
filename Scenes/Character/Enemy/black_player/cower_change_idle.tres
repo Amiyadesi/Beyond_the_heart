@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://b2pl63fd3davv"]
+
+[ext_resource type="Texture2D" uid="uid://dsxtnklusg0r5" path="res://assets/player/zhujue_zhanqi-Sheet.png" id="1_ele00"]
+[ext_resource type="Texture2D" uid="uid://chofw8l6fpb3m" path="res://assets/player/player_normalize/zhujue_zhanqi-Sheet.png" id="2_iqnw8"]
+
+[resource]
+diffuse_texture = ExtResource("1_ele00")
+normal_texture = ExtResource("2_iqnw8")
