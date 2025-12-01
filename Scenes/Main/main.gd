@@ -43,6 +43,7 @@ func _ready() -> void:
 		)
 	GameEvents.stage_entered.connect(func():
 		camera_2d.top_level = false
+		is_emit = false
 	)
 	kill_zone.body_entered.connect(func(body:Node2D): body.die())
 	sub_viewport.world_2d = get_viewport().world_2d
@@ -150,6 +151,7 @@ func _input(event: InputEvent) -> void:
 					offset = Vector2(0, BRIDGE_SIZE.y)
 				bridge.global_position -= offset
 				bridge.rotation_degrees = fack_bridge.rotation_degrees
+				MusicPlayer.play_sfx("BuildBridge")
 				add_child(bridge)
 				Global.player.on_pre_build_pressed()
 				if Global.unlock_index != []:
@@ -172,6 +174,8 @@ func _on_divider_line_hidden() -> void:
 	cam_pos = camera_2d.global_position
 	camera_2d.top_level = true
 	camera_2d.global_position = cam_pos
+	if Global.current_stage_name == "stage1":
+		current_npc.action()
 
 func on_npc_emotion_changed(emo: Npc.Emotion) -> void:
 	ui.change_with_emotion(emo)

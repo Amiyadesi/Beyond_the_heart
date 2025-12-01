@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=4 uid="uid://c1wf20mil3wed"]
+[gd_scene load_steps=31 format=4 uid="uid://c1wf20mil3wed"]
 
 [ext_resource type="Script" uid="uid://gi6vsr1r3yvd" path="res://Scenes/Stage/stage_1.gd" id="1_k2plq"]
 [ext_resource type="AudioStream" uid="uid://dv5k0vcmqxeqd" path="res://assets/music/Dreamer's Domain.mp3" id="2_6h8ue"]
@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="9_5mx17"]
 [ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien/Lucien.tres" id="12_k2plq"]
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="15_5mx17"]
-[ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="16_or3l0"]
 [ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Stage/stage_organ/dash_generate.tscn" id="17_55hai"]
 [ext_resource type="PackedScene" uid="uid://dk6ydwwv52y2h" path="res://Scenes/Stage/stage_organ/spike.tscn" id="18_mnb4y"]
 [ext_resource type="PackedScene" uid="uid://cpwwjavsa764b" path="res://Scenes/Stage/stage_organ/star.tscn" id="19_s0nwa"]
@@ -205,7 +204,7 @@ size = Vector2(70, 300)
 
 [node name="Stage1" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_k2plq")
-dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoints/DialogueArea2"), NodePath("DialoguePoints/DialogueArea3")]
+dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoints/DialogueArea2"), NodePath("DialoguePoints/DialogueArea4"), NodePath("DialoguePoints/DialogueArea3")]
 dialogue_count = 5
 current_npc = NodePath("Npc")
 stage_bgm = ExtResource("2_6h8ue")
@@ -284,7 +283,6 @@ npc_id = "0"
 dialogue_resource = ExtResource("4_rsq67")
 sprite_frames = ExtResource("12_k2plq")
 custom_scale = Vector2(1, 1)
-max_talk = 4
 
 [node name="SpawnPoint" type="Node2D" parent="."]
 position = Vector2(0, 540)
@@ -333,10 +331,6 @@ position = Vector2(3480, 420)
 position = Vector2(0, -300)
 shape = SubResource("RectangleShape2D_or3l0")
 
-[node name="MovePlatform" parent="." instance=ExtResource("16_or3l0")]
-process_mode = 4
-position = Vector2(1980, 300)
-
 [node name="DashGenerate" parent="." instance=ExtResource("17_55hai")]
 position = Vector2(2700, -180)
 
@@ -364,6 +358,13 @@ position = Vector2(2280, 120)
 position = Vector2(1680, 420)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPoint"]
+position = Vector2(85, -120)
+shape = SubResource("RectangleShape2D_68d1q")
+
+[node name="CheckPoint2" parent="." instance=ExtResource("21_kw137")]
+position = Vector2(2580, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPoint2"]
 position = Vector2(85, -120)
 shape = SubResource("RectangleShape2D_68d1q")
 

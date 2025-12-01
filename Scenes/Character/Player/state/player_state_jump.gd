@@ -51,6 +51,7 @@ func _on_jump_pressed() -> void:
 	if _can_jump():
 		character.velocity.y = -character.jump_speed
 		input_handler.consume_buffered_input("jump")
+		MusicPlayer.play_sfx("Jump")
 		character.can_jump = false
 
 # 处理冲刺输入

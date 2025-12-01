@@ -62,6 +62,7 @@ func _on_jump_pressed() -> void:
 	if character.can_jump:
 		character.velocity.y = -character.jump_speed
 		character.can_jump = false
+		MusicPlayer.play_sfx("Jump")
 		change_state("jump")
 		return
 	has_prejump_input = true
@@ -82,6 +83,7 @@ func _update_prejump(delta: float) -> void:
 			character.velocity.y = -character.jump_speed
 			character.can_jump = false
 			character.can_dash = true
+			MusicPlayer.play_sfx("Jump")
 			change_state("jump")
 			return
 		

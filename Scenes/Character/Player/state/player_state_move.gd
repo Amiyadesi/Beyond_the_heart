@@ -8,13 +8,21 @@ const MIN_JUMP_TIME: float = 0.1  # 最小跳跃时间
 var coyote_duration: float = 0.2  # 使用秒而非毫秒
 var coyote_timer: float = 0.0
 var is_falling: bool = false
+var is_move:bool = false
 var input_handler: InputHandler
 var jump_press_time: float = 0
 
 func enter(_data: Dictionary = {}) -> void:
 	if Global.current_setting.get("MODE",1) == 0:
 		coyote_duration = 0.3
-	animation.play("idle")
+	if character.velocity.is_equal_approx(Vector2.ZERO):
+		animation.play("idle")
+		is_move = false
+		MusicPlayer.stop_sfx("Move")
+	else:
+		animation.play("move")
+		is_move = true
+		MusicPlayer.play_sfx("Move")
 	character.can_jump = true
 	character.can_dash = true
 	# 获取输入处理器
@@ -25,6 +33,7 @@ func enter(_data: Dictionary = {}) -> void:
 
 func exit() -> void:
 	# 断开信号连接
+	MusicPlayer.stop_sfx("Move")
 	if input_handler:
 		if input_handler.movement_input.is_connected(_on_movement_input):
 			input_handler.movement_input.disconnect(_on_movement_input)
@@ -43,6 +52,7 @@ func update(delta: float) -> void:
 			character.can_jump = false
 			character.velocity.y = -character.jump_speed
 			input_handler.consume_buffered_input("jump")
+			MusicPlayer.play_sfx("Jump")
 			change_state("jump")
 
 func physics_update(_delta: float) -> void:
@@ -69,6 +79,7 @@ func _on_jump_released() -> void:
 	character.can_jump = false
 	character.velocity.y = -character.jump_speed
 	input_handler.consume_buffered_input("jump")
+	MusicPlayer.play_sfx("Jump")
 	change_state("jump")
 	
 
@@ -98,15 +109,21 @@ func _can_jump() -> bool:
 func can_transition_to(_target_state: String) -> bool:
 	return true
 
+
+
 # 更新动画
 func _update_animation() -> void:
 	if not animation:
 		return
 	
-	if character.velocity.is_equal_approx(Vector2.ZERO):
+	if character.velocity.is_equal_approx(Vector2.ZERO) && is_move:
 		animation.play("idle")
-	else:
+		is_move = false
+		MusicPlayer.stop_sfx("Move")
+	elif is_move == false && !character.velocity.is_equal_approx(Vector2.ZERO):
+		is_move = true
 		animation.play("move")
+		MusicPlayer.play_sfx("Move")
 
 # 获取状态数据
 func get_state_data() -> Dictionary:

@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://bx4css8v7617m"]
+
+[ext_resource type="Script" uid="uid://bjy533fgy8gux" path="res://utils/music_player.gd" id="1_gifcd"]
+[ext_resource type="AudioStream" uid="uid://c7mhdkq40c62d" path="res://assets/sfx/build_bridge.wav" id="2_1y1b1"]
+[ext_resource type="AudioStream" uid="uid://cppreamexmul2" path="res://assets/sfx/jump.wav" id="3_tieei"]
+[ext_resource type="AudioStream" uid="uid://d3ovnsbd14sjf" path="res://assets/sfx/dash.wav" id="4_m8nia"]
+[ext_resource type="AudioStream" uid="uid://3ak8nohrrutk" path="res://assets/sfx/death.wav" id="4_tieei"]
+[ext_resource type="AudioStream" uid="uid://c11ostxw66wv1" path="res://assets/sfx/move.ogg" id="5_hqin1"]
+
+[node name="MusicPlayer" type="Node"]
+process_mode = 3
+script = ExtResource("1_gifcd")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="BuildBridge" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("2_1y1b1")
+bus = &"SFX"
+
+[node name="Jump" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("3_tieei")
+bus = &"SFX"
+
+[node name="Damaged" type="AudioStreamPlayer" parent="SFX"]
+bus = &"SFX"
+
+[node name="UIPress" type="AudioStreamPlayer" parent="SFX"]
+bus = &"SFX"
+
+[node name="UIFocus" type="AudioStreamPlayer" parent="SFX"]
+bus = &"SFX"
+
+[node name="Die" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("4_tieei")
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Laser" type="AudioStreamPlayer" parent="SFX"]
+process_mode = 1
+
+[node name="ChangeScene" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Save" type="AudioStreamPlayer" parent="SFX"]
+volume_db = -8.0
+
+[node name="Recover" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Defend" type="AudioStreamPlayer" parent="SFX"]
+volume_db = -20.0
+
+[node name="Kick" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Landatk" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Dash" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("4_m8nia")
+
+[node name="Move" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_hqin1")
+
+[node name="Air" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Land" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Absorb" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"BGM"
