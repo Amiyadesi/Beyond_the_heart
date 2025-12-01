@@ -64,10 +64,15 @@ elif current_npc.current_count == 4:
 	do Global.main.divider_seven()
 elif current_npc.current_count == 5:
 	do Global.main.divider_half()
-	Anchor: 我听说你很喜欢植物，还做过很多标本。
+	Anchor: 我听说你很喜欢去森林里，还做过很多标本。
 	Creep: ……以前是。
-	Creep: 我做标本，是因为我想留住它们最美的样子。可现在……我连自己的视力都留不住了。
-	Anchor: 但是，美不一定要用眼睛才能记住。
+	Creep: 花草、山野、河流，他们很宽容，无论我做错什么，他们总是愿意听我说话，接纳我。
+	Creep: 小时候最大的梦想，就是去世界各地收集各种美丽的植物。
+	Creep: 去看只有在雪山绽放的蓝色罂粟，去冰岛苔原看书上说的“外星人花园”
+	Creep: 去看如油画般的彩虹桉树，去秋季的北海道针叶林……
+	Creep: 当初一个那么小的我，却怀抱着那么大的憧憬，令我扛着父母的压力走到了如今……
+	Creep: 可现在的我，连自己的视力都留不住了。
+	Anchor: 亲爱的，大自然的美不一定要用眼睛才能记住。
 	Anchor: 你仍可听见风声带来的故事，摸得到叶脉的细微纹理，闻得到泥土花草的清香。
 	Anchor: 因为只要你不失去对世界的喜爱，世界的大门永远都会为你敞开呀。
 	do Global.main.divider_seven()
@@ -79,8 +84,9 @@ elif current_npc.current_count == 6:
 	Anchor: 眼睛之所以有神，是因为背后有一个炽热的灵魂。而你的灵魂从未黯淡，它只是被困在自己的小天地中。 
 	Anchor: 如果你愿意，我们可以一起，帮你找到最初的那份火苗。
 	Creep: 我想……继续完善我的标本册。也许我可以用盲文标注。
-	Anchor: 那会是很美的作品，Creep。
-	Creep: 嗯谢谢你来……Anchor。
+	Creep: 也许我真的能触摸到那片雪山罂粟，感受到针叶林凌冽的空气……
+	Anchor: 那将会是很美的作品，Creep。
+	Creep: 嗯，谢谢你来……Anchor。
 => END
 
 

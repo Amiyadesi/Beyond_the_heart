@@ -242,11 +242,11 @@ type = 1
 
 [node name="Delusion7" parent="DelusionParents" instance=ExtResource("14_hk2ub")]
 position = Vector2(1860, 480)
-text = "“看一盆花都能看一下午，还真是目中无人”"
+text = "“看一株野花都能看一下午，还真是目中无人”"
 
 [node name="Delusion8" parent="DelusionParents" instance=ExtResource("14_hk2ub")]
 position = Vector2(1620, 420)
-text = "“来吧……拥抱甜蜜的黑暗”"
+text = "“贵为千金，却如同野人一样……”"
 
 [node name="Delusion9" parent="DelusionParents" instance=ExtResource("14_hk2ub")]
 position = Vector2(1800, -180)
@@ -267,11 +267,11 @@ text = "既然害怕被伤害，为什么还要出去？"
 
 [node name="Delusion17" parent="DelusionParents" instance=ExtResource("14_hk2ub")]
 position = Vector2(4116, 481)
-text = "“你无法逃离囚笼……”"
+text = "“回来吧，拥抱甜蜜的黑暗”"
 
 [node name="Delusion18" parent="DelusionParents" instance=ExtResource("14_hk2ub")]
 position = Vector2(4146, 330)
-text = "“因为，我还深爱着大家！”"
+text = "“因为……我还深爱着大家！”"
 
 [node name="DialogueParents" type="Node2D" parent="."]
 
