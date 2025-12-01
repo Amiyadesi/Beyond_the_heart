@@ -11,6 +11,7 @@ size = Vector2(60, 10)
 size = Vector2(60, 10)
 
 [node name="WeakBridge" type="StaticBody2D"]
+collision_layer = 9
 script = ExtResource("1_ttstm")
 texture = ExtResource("2_ttstm")
 

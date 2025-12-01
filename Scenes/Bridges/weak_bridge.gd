@@ -25,6 +25,9 @@ func on_time_out() -> void:
 	Global.player.current_energy += 1
 	exit()
 
+func die() -> void:
+	exit()
+
 func exit() -> void:
 	var tween = create_tween()
 	tween.tween_property($Sprite2D.material,"shader_parameter/progress", 1.35,.5).from(.4)

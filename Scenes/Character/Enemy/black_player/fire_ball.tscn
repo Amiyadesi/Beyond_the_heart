@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://c7yv2i6hoaxyo"]
 
 [ext_resource type="Script" uid="uid://b52a3hr0fdfoc" path="res://Scenes/Character/Enemy/black_player/fire_ball.gd" id="1_m7d4h"]
-[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/organ/white-circle.png" id="2_2qq1f"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="2_2qq1f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_651i1"]
 radius = 20.0
@@ -22,22 +22,29 @@ curve = SubResource("Curve_wuobg")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5q2v5"]
 particle_flag_disable_z = true
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
 scale_min = 2.0
 scale_max = 2.0
 scale_curve = SubResource("CurveTexture_3mlyp")
 color_ramp = SubResource("GradientTexture1D_efnnv")
+sub_emitter_mode = 4
+sub_emitter_amount_at_start = 2
 
 [node name="FireBall" type="Area2D"]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 10
 script = ExtResource("1_m7d4h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_651i1")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 12
+sub_emitter = NodePath("../GPUParticles2D2")
 texture = ExtResource("2_2qq1f")
-lifetime = 0.5
+lifetime = 0.01
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_5q2v5")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="."]

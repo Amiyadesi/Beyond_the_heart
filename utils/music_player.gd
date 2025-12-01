@@ -47,6 +47,9 @@ func stop_all_sfx() -> void:
 	for i:AudioStreamPlayer in sfx.get_children():
 		i.stop()
 
+func stop_music() -> void:
+	bgm_player.stop()
+
 func get_volume(bus_index: int) -> float:
 	var db: = AudioServer.get_bus_volume_db(bus_index)
 	return db_to_linear(db)

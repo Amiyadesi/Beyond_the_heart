@@ -7,22 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://bfdhmyqiqscx6" path="res://Scenes/Character/Enemy/black_player/fly_idle.tres" id="4_fo4uq"]
 [ext_resource type="Texture2D" uid="uid://bd8ri8gj7jl72" path="res://Scenes/Character/Enemy/black_player/fly_change_idle.tres" id="6_ogns4"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p8bua"]
-atlas = ExtResource("1_c848d")
-region = Rect2(0, 0, 60, 108)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fo4uq"]
-atlas = ExtResource("1_c848d")
-region = Rect2(60, 0, 60, 108)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ogns4"]
-atlas = ExtResource("1_c848d")
-region = Rect2(120, 0, 60, 108)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ai1c4"]
-atlas = ExtResource("1_c848d")
-region = Rect2(180, 0, 60, 108)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_c848d"]
 atlas = ExtResource("1_7eyhg")
 region = Rect2(0, 0, 52, 68)
@@ -38,6 +22,22 @@ region = Rect2(104, 0, 52, 68)
 [sub_resource type="AtlasTexture" id="AtlasTexture_d8vah"]
 atlas = ExtResource("1_7eyhg")
 region = Rect2(156, 0, 52, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8bua"]
+atlas = ExtResource("1_c848d")
+region = Rect2(0, 0, 60, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fo4uq"]
+atlas = ExtResource("1_c848d")
+region = Rect2(60, 0, 60, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogns4"]
+atlas = ExtResource("1_c848d")
+region = Rect2(120, 0, 60, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ai1c4"]
+atlas = ExtResource("1_c848d")
+region = Rect2(180, 0, 60, 108)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fojie"]
 atlas = ExtResource("6_ogns4")
@@ -123,23 +123,6 @@ region = Rect2(192, 0, 64, 124)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p8bua")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fo4uq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ogns4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ai1c4")
-}],
-"loop": false,
-"name": &"cover_change_idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_c848d")
 }, {
 "duration": 1.0,
@@ -153,6 +136,23 @@ animations = [{
 }],
 "loop": true,
 "name": &"cower",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8bua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fo4uq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogns4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ai1c4")
+}],
+"loop": false,
+"name": &"cower_change_idle",
 "speed": 5.0
 }, {
 "frames": [{

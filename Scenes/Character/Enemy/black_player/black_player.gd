@@ -14,19 +14,20 @@ const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.t
 @export var attack_speed:float = 800
 
 var is_start:bool
-var is_attack:bool
 var attack_timer:float
 
 func red_temp() -> void:
 	animated_sprite_2d.modulate = Color.WHITE
 	gpu_particles_2d.emitting = true
 	gpu_particles_2d.emitting = true
+	point_light_2d.visible = true
 	is_start = true
 	change_animate("idle_change_fly")
 	hurt_box.body_entered.connect(on_hurtbox_entered)
 
 func change_animate(ani_name:String) -> void:
-	if ani_name == "cover_change_idle":
+	super.change_animate(ani_name)
+	if ani_name == "cower_change_idle":
 		animated_sprite_2d.position.y -= 20
 		await animated_sprite_2d.animation_finished
 		animated_sprite_2d.play("idle")
@@ -34,25 +35,26 @@ func change_animate(ani_name:String) -> void:
 		await animated_sprite_2d.animation_finished
 		animated_sprite_2d.play("fly_idle")
 		is_start = true
-		is_attack = true
 
 func _physics_process(delta: float) -> void:
 	if is_start:
-		var next_point = follow_points.front()
-		if global_position.is_equal_approx(next_point.global_position):
-			
-			animated_sprite_2d.play("fly_idle")
-			if is_attack && follow_points.size() > 1:
-				attack_timer += delta
-				if attack_timer > attack_cooldown:
-					attack_timer = 0
-					var fire_ball := FireBall.instantiate()
-					fire_ball.set_velocity(Global.player.global_position)
-		else:
-			global_position.lerp(next_point.global_position, delta*8)
-			animated_sprite_2d.play("fly_dash")
-			is_attack = false
-			attack_timer = 0
+		if follow_points.size() != 0:
+			var next_point = follow_points.front()
+			if global_position.is_equal_approx(next_point.global_position):
+				
+				animated_sprite_2d.play("fly_idle")
+				if follow_points.size() > 1:
+					attack_timer += delta
+					if attack_timer > attack_cooldown:
+						attack_timer = 0
+						var fire_ball := FireBall.instantiate()
+						fire_ball.global_position = global_position
+						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
+						get_parent().add_child(fire_ball)
+			else:
+				global_position = global_position.lerp(next_point.global_position, delta * 6)
+				animated_sprite_2d.play("fly_dash")
+				attack_timer = 0
 			
 		
 

@@ -63,12 +63,14 @@ elif current_npc.current_count == 4:
 	旁白: 而同样地，我也从未离开……
 	do Global.main.divider_seven()
 elif current_npc.current_count == 5:
+	do Global.main.divider_half()
 	Anchor: 我听说你很喜欢植物，还做过很多标本。
 	Creep: ……以前是。
 	Creep: 我做标本，是因为我想留住它们最美的样子。可现在……我连自己的视力都留不住了。
 	Anchor: 但是，美不一定要用眼睛才能记住。
 	Anchor: 你仍可听见风声带来的故事，摸得到叶脉的细微纹理，闻得到泥土花草的清香。
 	Anchor: 因为只要你不失去对世界的喜爱，世界的大门永远都会为你敞开呀。
+	do Global.main.divider_seven()
 elif current_npc.current_count == 6:
 	Anchor: 我来了。但看起来…你似乎好多了！
 	Creep: 我能感到，脑中的幻觉正在一点点消失，头疼也消退了

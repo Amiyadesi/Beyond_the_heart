@@ -58,7 +58,7 @@ func _preload_stages() -> void :
 
 
 func change_stage(stage_name: String) -> void :
-	bgm_player.stop()
+	MusicPlayer.stop_music()
 	if _is_transitioning:
 		return
 
@@ -83,8 +83,7 @@ func change_stage(stage_name: String) -> void :
 		current_stage.queue_free()
 		await current_stage.tree_exited
 	Global.main.current_npc = new_stage.current_npc
-	bgm_player.stream = new_stage.stage_bgm
-	bgm_player.play()
+	MusicPlayer.play_bgm(new_stage.stage_bgm)
 	
 	DialogHandler.current_stage = new_stage
 	if old_stage_name != stage_name:

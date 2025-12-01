@@ -1,0 +1,223 @@
+[gd_scene load_steps=16 format=4 uid="uid://rk52tk8ownd3"]
+
+[ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
+[ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
+[ext_resource type="Resource" uid="uid://khf3wsrhj62r" path="res://dialogue/stage3.dialogue" id="3_c6761"]
+[ext_resource type="SpriteFrames" uid="uid://18umy0t52u68" path="res://Scenes/Character/Enemy/black_player/black_player.tres" id="4_1onhf"]
+[ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="4_r1k2m"]
+[ext_resource type="Texture2D" uid="uid://dfci3kxm3l44h" path="res://assets/bg_and_tiles/beijing2.png" id="5_1onhf"]
+[ext_resource type="Texture2D" uid="uid://mpyosjmraym6" path="res://assets/bg_and_tiles/beijing3.png" id="6_aho44"]
+[ext_resource type="Texture2D" uid="uid://cv8pqp7i37jm6" path="res://assets/bg_and_tiles/beijing4.png" id="7_pv2w0"]
+[ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="8_sebl8"]
+[ext_resource type="Texture2D" uid="uid://l3ed5cibplmu" path="res://assets/tiles/dixing1.png" id="9_185rm"]
+[ext_resource type="Texture2D" uid="uid://yfe4uyxjab00" path="res://assets/tiles/dixing2.png" id="10_3u8cs"]
+[ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="11_3o6fj"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_35u1p"]
+texture = ExtResource("9_185rm")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_42qt4"]
+texture = ExtResource("10_3u8cs")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[sub_resource type="TileSet" id="TileSet_xh5vd"]
+tile_size = Vector2i(80, 80)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_35u1p")
+sources/1 = SubResource("TileSetAtlasSource_42qt4")
+
+[node name="stage4" type="Node2D" node_paths=PackedStringArray("current_npc")]
+script = ExtResource("1_2gldb")
+before_boss_dialogue_count = 1
+dialogue_count = 99
+start_emotion = 1
+current_npc = NodePath("BlackPlayer")
+
+[node name="BlackPlayer" parent="." node_paths=PackedStringArray("follow_points") instance=ExtResource("2_3eaiw")]
+position = Vector2(1680, 60)
+follow_points = [NodePath("../BossPath/Node2D"), NodePath("../BossPath/Node2D2"), NodePath("../BossPath/Node2D3"), NodePath("../BossPath/Node2D4")]
+npc_id = "4"
+dialogue_resource = ExtResource("3_c6761")
+sprite_frames = ExtResource("4_1onhf")
+start_animation = &"cower"
+
+[node name="FakeBg" type="Node2D" parent="."]
+position = Vector2(1380, 0)
+
+[node name="Beijing1" type="Sprite2D" parent="FakeBg"]
+position = Vector2(3060, 0)
+texture = ExtResource("4_r1k2m")
+centered = false
+
+[node name="Beijing2" type="Sprite2D" parent="FakeBg"]
+position = Vector2(3060, 0)
+texture = ExtResource("5_1onhf")
+centered = false
+
+[node name="Beijing3" type="Sprite2D" parent="FakeBg"]
+position = Vector2(3060, 0)
+texture = ExtResource("6_aho44")
+centered = false
+
+[node name="Beijing4" type="Sprite2D" parent="FakeBg"]
+position = Vector2(3060, 0)
+texture = ExtResource("7_pv2w0")
+centered = false
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("8_sebl8")]
+layer = -1
+
+[node name="SkyLayer" parent="ParallaxBackground" index="0"]
+position = Vector2(0, -720)
+motion_mirroring = Vector2(1280, 720)
+
+[node name="Sprite2D" parent="ParallaxBackground/SkyLayer" index="0"]
+texture = ExtResource("4_r1k2m")
+
+[node name="SunLayer" parent="ParallaxBackground" index="1"]
+position = Vector2(0, -720)
+motion_mirroring = Vector2(1280, 720)
+
+[node name="Sprite2D" parent="ParallaxBackground/SunLayer" index="0"]
+texture = ExtResource("5_1onhf")
+
+[node name="CloudsLayer" parent="ParallaxBackground" index="2"]
+position = Vector2(0, -720)
+motion_mirroring = Vector2(1280, 720)
+
+[node name="Sprite2D" parent="ParallaxBackground/CloudsLayer" index="0"]
+texture = ExtResource("6_aho44")
+
+[node name="TreesBackLayer" parent="ParallaxBackground" index="3"]
+position = Vector2(0, -720)
+motion_mirroring = Vector2(1280, 720)
+
+[node name="Sprite2D" parent="ParallaxBackground/TreesBackLayer" index="0"]
+texture = ExtResource("7_pv2w0")
+
+[node name="TreesFrontLayer" parent="ParallaxBackground" index="4"]
+position = Vector2(0, -720)
+
+[node name="GroundLayer" parent="ParallaxBackground" index="5"]
+position = Vector2(0, -720)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground"]
+color = Color(0.84032553, 0.84032553, 0.8403255, 1)
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(0.75, 0.75)
+tile_map_data = PackedByteArray("AAD6/wAAAQABAAEAAAD7/wAAAQABAAEAAAD8/wAAAQABAAEAAAD9/wAAAQABAAEAAAD+/wAAAQABAAEAAAD//wAAAQABAAEAAAAAAAAAAQABAAEAAAABAAAAAQABAAEAAAACAAAAAQABAAEAAAADAAEAAQABAAEAAAAEAAEAAQABAAEAAAAFAAEAAQABAAEAAAAGAAEAAQABAAEAAAAHAAEAAQABAAEAAAAIAAEAAQABAAEAAAAJAAEAAQABAAEAAAAKAAEAAQABAAEAAAALAAEAAQABAAEAAAAMAAEAAQABAAEAAAANAAEAAQABAAEAAAAOAAEAAQABAAEAAAAPAAEAAQABAAEAAAAQAAEAAQABAAEAAAARAAEAAQABAAEAAAASAAEAAQABAAEAAAATAAEAAQABAAEAAAAUAAEAAQABAAEAAAAVAAEAAQABAAEAAAAWAAEAAQABAAEAAAAXAAEAAQABAAEAAAAYAAEAAQABAAEAAAAZAAEAAQABAAEAAAAaAAEAAQABAAEAAAAbAAEAAQABAAEAAAAcAAEAAQABAAEAAAAdAAEAAQABAAEAAAACAAEAAQABAAEAAAABAAEAAQABAAEAAAAAAAEAAQABAAEAAAD//wEAAQABAAEAAAD+/wEAAQABAAEAAAD9/wEAAQABAAEAAAD8/wEAAQABAAEAAAD7/wEAAQABAAEAAAD6/wEAAQABAAEAAAAeAAEAAQABAAEAAAAfAAEAAQABAAEAAAAgAAEAAQABAAEAAAAhAAEAAQABAAEAAAAiAPz/AQABAAEAAAAjAPz/AQABAAEAAAAkAPz/AQABAAEAAAAlAPz/AQABAAEAAAAmAPz/AQABAAEAAAAnAPz/AQABAAEAAAAoAPz/AQABAAEAAAApAPz/AQABAAEAAAAqAPz/AQABAAEAAAArAPz/AQABAAEAAAAsAPz/AQABAAEAAAAtAPz/AQABAAEAAAAuAPz/AQABAAEAAAAvAPz/AQABAAEAAAAwAPz/AQABAAEAAAAxAPz/AQABAAEAAAAiAAUAAQABAAEAAAAjAAUAAQABAAEAAAAkAAUAAQABAAEAAAAlAAUAAQABAAEAAAAmAAUAAQABAAEAAAAnAAUAAQABAAEAAAAoAAUAAQABAAEAAAApAAUAAQABAAEAAAAqAAUAAQABAAEAAAArAAUAAQABAAEAAAAsAAUAAQABAAEAAAAtAAUAAQABAAEAAAAuAAUAAQABAAEAAAAvAAUAAQABAAEAAAAwAAUAAQABAAEAAAAxAAUAAQABAAEAAAAyAAUAAQABAAEAAAAhAAIAAQABAAEAAAAhAAMAAQABAAEAAAAhAAQAAQABAAEAAAAhAAUAAQABAAEAAAAyAAEAAQABAAEAAAAzAAEAAQABAAEAAAA0AAEAAQABAAEAAAAyAAIAAQABAAEAAAAyAAMAAQABAAEAAAAyAAQAAQABAAEAAAA=")
+tile_set = SubResource("TileSet_xh5vd")
+
+[node name="SpikeParents" type="Node2D" parent="."]
+
+[node name="SpikeBlock" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2100, -180)
+
+[node name="SpikeBlock2" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2100, -120)
+
+[node name="SpikeBlock3" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2100, -60)
+
+[node name="SpikeBlock4" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2100, 0)
+
+[node name="SpikeBlock5" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2280, 60)
+
+[node name="SpikeBlock6" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2280, 120)
+
+[node name="SpikeBlock7" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2280, 180)
+
+[node name="SpikeBlock8" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2280, 240)
+
+[node name="SpikeBlock9" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2460, -180)
+
+[node name="SpikeBlock10" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2460, -120)
+
+[node name="SpikeBlock11" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2460, -60)
+
+[node name="SpikeBlock12" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2460, 0)
+
+[node name="SpikeBlock13" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2640, 60)
+
+[node name="SpikeBlock14" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2640, 180)
+
+[node name="SpikeBlock15" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2640, 120)
+
+[node name="SpikeBlock16" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2640, 240)
+
+[node name="SpikeBlock17" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2820, 0)
+
+[node name="SpikeBlock18" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2820, -60)
+
+[node name="SpikeBlock19" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2820, -180)
+
+[node name="SpikeBlock20" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(2820, -120)
+
+[node name="BossPath" type="Node2D" parent="."]
+
+[node name="Node2D" type="Node2D" parent="BossPath"]
+position = Vector2(2310, -60)
+
+[node name="Node2D2" type="Node2D" parent="BossPath"]
+position = Vector2(2490, 180)
+
+[node name="Node2D3" type="Node2D" parent="BossPath"]
+position = Vector2(2670, -60)
+
+[node name="Node2D4" type="Node2D" parent="BossPath"]
+position = Vector2(3150, 0)
+
+[editable path="ParallaxBackground"]

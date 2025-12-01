@@ -84,7 +84,7 @@ size = Vector2(660, 5)
 script = ExtResource("1_r460l")
 current_enemy = NodePath("Enemy")
 dialogue_area = [NodePath("DialogueParents/DialogueArea")]
-dialogue_count = 3
+dialogue_count = 7
 start_emotion = 1
 current_npc = NodePath("Npc")
 

@@ -142,7 +142,8 @@ func start(dialogue_resource: DialogueResource, title: String, extra_game_states
 	is_waiting_for_input = false
 	resource = dialogue_resource
 	self.dialogue_line = await resource.get_next_dialogue_line(title, temporary_game_states)
-	change_balloon_visual()
+	if dialogue_line != null:
+		change_balloon_visual()
 	
 
 func change_balloon_visual() -> void:
