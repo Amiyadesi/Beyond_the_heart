@@ -24,7 +24,8 @@ func enter(_data: Dictionary = {}) -> void:
 		is_move = true
 		MusicPlayer.play_sfx("Move")
 	character.can_jump = true
-	character.can_dash = true
+	if character.current_dash_count < 1:
+		character.restore_dash(1)
 	# 获取输入处理器
 	input_handler = character.get_node("InputHandler") as InputHandler
 	if input_handler:

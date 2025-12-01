@@ -75,7 +75,7 @@ func enter(_data: Dictionary = {}) -> void:
 		character.low_gravity = true
 	else:
 		character.no_gravity = true
-	character.can_dash = false
+	character.consume_dash()
 	# 创建计时器
 	_setup_timers()
 	

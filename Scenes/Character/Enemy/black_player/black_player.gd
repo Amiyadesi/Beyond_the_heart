@@ -59,6 +59,7 @@ func _physics_process(delta: float) -> void:
 		
 
 func on_hurtbox_entered(_body:Player) -> void:
+	_body.add_dash()
 	set_physics_process(false)
 	follow_points.reverse()
 	follow_points.pop_back()

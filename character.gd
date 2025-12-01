@@ -73,6 +73,7 @@ func set_dash(bo: bool):
 
 func set_move(bo: bool):
 	can_move = bo
+	
 
 
 

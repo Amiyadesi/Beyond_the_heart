@@ -14,6 +14,7 @@ enum State {
 @export var state_machine:StateMachine
 @export var build_time_scale:float
 @export var push_strength:float = 20
+@export var max_dash_count: int = 2
 
 @onready var sprite_2d: Sprite2D = $Body/Sprite2D
 @onready var input_handler: InputHandler = %InputHandler
@@ -23,6 +24,9 @@ enum State {
 
 var is_dead:bool
 var last_input_position:Vector2
+var current_dash_count: int = 0
+var dash_enabled: bool = true
+
 var in_build:bool:
 	set(v):
 		in_build = v
@@ -73,6 +77,9 @@ func _ready() -> void:
 	
 	await get_parent().ready
 	energy_change.emit(current_energy/max_energy)
+	
+	current_dash_count = 1
+	update_can_dash()
 
 
 
@@ -80,29 +87,39 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if Engine.get_process_frames() % 2 == 0:
 		create_canying()
-	
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
+	if is_on_floor():
+		if current_dash_count < 1:
+			restore_dash(1)
+	
 	#push_blocks()
 
-func push_blocks():
-	var collision:KinematicCollision2D = get_last_slide_collision()
-	if collision:
-		
-		var collider_node = collision.get_collider()
-		
-		if collider_node.is_in_group("pushable"):
-			collider_node.apply_central_force(heading * push_strength * (velocity.length()/speed))
 			
-
-
-
-
 func set_dash(bo: bool):
-	super.set_dash(bo)
-	input_handler.set_ability("dash",bo)
+	dash_enabled = bo
+	update_can_dash()
+
+func update_can_dash():
+	var can = dash_enabled and current_dash_count > 0
+	can_dash = can
+	input_handler.set_ability("dash", can)
+
+func consume_dash():
+	if current_dash_count > 0:
+		current_dash_count -= 1
+	update_can_dash()
+
+func restore_dash(amount: int):
+	current_dash_count = min(current_dash_count + amount, max_dash_count)
+	update_can_dash()
+
+func add_dash():
+	restore_dash(1)
+
+
 
 func set_move(bo: bool):
 	super.set_move(bo)
@@ -111,9 +128,6 @@ func set_move(bo: bool):
 func set_jump(bo: bool):
 	super.set_jump(bo)
 	input_handler.set_ability("jump",bo)
-
-func set_recover(bo: bool):
-	input_handler.set_ability("recover",bo)
 
 func on_interact_pressed() -> void:
 	if can_interact && current_npc != null:

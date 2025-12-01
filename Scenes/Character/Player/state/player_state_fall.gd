@@ -80,9 +80,10 @@ func _update_prejump(delta: float) -> void:
 		
 		# 如果着地了且还在预跳跃时间窗口内，执行跳跃
 		if character.is_on_floor() and prejump_timer > 0:
+			if character.current_dash_count < 1:
+				character.restore_dash(1)
 			character.velocity.y = -character.jump_speed
 			character.can_jump = false
-			character.can_dash = true
 			MusicPlayer.play_sfx("Jump")
 			change_state("jump")
 			return
