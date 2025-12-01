@@ -2,8 +2,8 @@
 extends Area2D
 
 const TEXTURE_BY_TYPE = {
-	"right" = Color.YELLOW,
-	"worse" = Color.CRIMSON
+	"right" = Color.WHITE,
+	"worse" = Color.WHITE
 }
 
 enum TYPE{
