@@ -15,7 +15,7 @@ script = ExtResource("1_ttstm")
 texture = ExtResource("2_ttstm")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.26383066, 1.6260077, 1.6260077, 1)
+modulate = Color(0.264, 1.626, 1.626, 1)
 material = ExtResource("3_s6nff")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ttstm")

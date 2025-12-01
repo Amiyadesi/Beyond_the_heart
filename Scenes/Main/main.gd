@@ -63,7 +63,9 @@ func _process(delta: float) -> void:
 		fack_bridge.global_position = base_pos
 		fack_bridge.texture = ui.get_select_bridge().get_texture()
 		if current_npc.current_emotion == Npc.Emotion.DEPRESSED:
-			fack_bridge
+			fack_bridge.modulate = Color(0.264, 1.626, 1.626)
+		else:
+			fack_bridge.modulate = Color.WHITE
 		
 		# 计算鼠标在格子内的相对位置，决定旋转角度
 		var cell_center = base_pos + BRIDGE_SIZE / 2.0
@@ -99,6 +101,43 @@ func _input(event: InputEvent) -> void:
 	if start_build:
 		if event.is_action_pressed("build"):
 			if Global.player.current_energy > 0:
+				# 在放置前处理 MANIA 规则：仅当四邻域存在 collision_layer==1 的物体时允许放置
+				var allow_place: bool = true
+				if current_npc != null and current_npc.current_emotion == Npc.Emotion.MANIA:
+					allow_place = false
+					var offsets := [Vector2(0,-1), Vector2(0,1), Vector2(-1,0), Vector2(1,0)]
+					var space = get_world_2d().direct_space_state
+					for o in offsets:
+						var cell = Vector2(mouse_cell_pos.x + int(o.x), mouse_cell_pos.y + int(o.y)) * BRIDGE_SIZE + BRIDGE_SIZE/2
+						# 在该点检测 collision_layer == 1 的碰撞体
+						# 使用一个小的查询形状检测指定点上的碰撞（兼容不同 Godot 版本）
+						var params = PhysicsShapeQueryParameters2D.new()
+						var circle = CircleShape2D.new()
+						circle.radius = 6.0
+						params.shape = circle
+						params.transform = Transform2D(0, cell)
+						# 只检测 layer 1
+						params.collision_mask = 1
+						# 同时检测 Area 和 Body，不区分类型
+						params.collide_with_bodies = true
+						params.collide_with_areas = true
+						var res = space.intersect_shape(params, 1)
+						if res.size() > 0:
+							allow_place = true
+							break
+				
+				if not allow_place:
+					# 触发假桥震动提示（短促左右抖动），并阻止放置
+					set_process(false)
+					var orig_x = fack_bridge.global_position.x
+					var tw = create_tween()
+					tw.set_ignore_time_scale()
+					tw.tween_property(fack_bridge, "global_position:x", orig_x + 10, 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+					tw.tween_property(fack_bridge, "global_position:x", orig_x - 8, 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+					tw.tween_property(fack_bridge, "global_position:x", orig_x, 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+					tw.tween_callback(set_process.bind(true))
+					return
+				
 				Global.player.current_energy -= 1
 				var bridge = ui.get_select_bridge().duplicate(DUPLICATE_SCRIPTS)
 				bridge.global_position = fack_bridge.global_position + BRIDGE_SIZE/2

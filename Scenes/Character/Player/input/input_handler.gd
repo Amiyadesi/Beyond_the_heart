@@ -53,6 +53,15 @@ func _process(delta: float) -> void:
 	_update_input_timers(delta)
 	_process_input_buffer(delta)
 
+## 返回当前的移动按键向量（不触发信号）
+func get_current_movement() -> Vector2:
+	if not can_move:
+		return Vector2.ZERO
+	var direction = Vector2.ZERO
+	direction.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+	direction.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+	return direction
+
 # 处理移动输入
 func _handle_movement_input() -> void:
 	if not can_move:

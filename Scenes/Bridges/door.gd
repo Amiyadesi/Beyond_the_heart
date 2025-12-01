@@ -9,7 +9,7 @@ extends StaticBody2D
 	#button.released.connect(_on_button_released)
 
 
-func _on_button_pressed(_body) -> void:
+func _on_button_pressed(_body = null) -> void:
 	var tween = create_tween()
 	tween.tween_property(sprite_2d,"modulate:a",0.0,0.3).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	collision_shape_2d.set_deferred("disabled", true)

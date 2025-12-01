@@ -17,3 +17,6 @@ func bounce(direction: Vector2) -> void:
 
 func on_body_entered(body: Player) -> void:
 	body.die()
+
+func die() -> void:
+	queue_free()
