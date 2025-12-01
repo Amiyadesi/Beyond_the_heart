@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=21 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://l3ed5cibplmu" path="res://assets/tiles/dixing1.png" id="9_185rm"]
 [ext_resource type="Texture2D" uid="uid://yfe4uyxjab00" path="res://assets/tiles/dixing2.png" id="10_3u8cs"]
 [ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="11_3o6fj"]
+[ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="13_pv2w0"]
+[ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="14_sebl8"]
+[ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="15_185rm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_35u1p"]
 texture = ExtResource("9_185rm")
@@ -59,6 +62,12 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_35u1p")
 sources/1 = SubResource("TileSetAtlasSource_42qt4")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u8cs"]
+size = Vector2(20, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3o6fj"]
+size = Vector2(20, 600)
+
 [node name="stage4" type="Node2D" node_paths=PackedStringArray("current_npc")]
 script = ExtResource("1_2gldb")
 before_boss_dialogue_count = 1
@@ -67,7 +76,7 @@ start_emotion = 1
 current_npc = NodePath("BlackPlayer")
 
 [node name="BlackPlayer" parent="." node_paths=PackedStringArray("follow_points") instance=ExtResource("2_3eaiw")]
-position = Vector2(1680, 60)
+position = Vector2(1680, -540)
 follow_points = [NodePath("../BossPath/Node2D"), NodePath("../BossPath/Node2D2"), NodePath("../BossPath/Node2D3"), NodePath("../BossPath/Node2D4")]
 npc_id = "4"
 dialogue_resource = ExtResource("3_c6761")
@@ -75,7 +84,7 @@ sprite_frames = ExtResource("4_1onhf")
 start_animation = &"cower"
 
 [node name="FakeBg" type="Node2D" parent="."]
-position = Vector2(1380, 0)
+position = Vector2(1380, -600)
 
 [node name="Beijing1" type="Sprite2D" parent="FakeBg"]
 position = Vector2(3060, 0)
@@ -138,14 +147,16 @@ position = Vector2(0, -720)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(0, -600)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(0, -600)
 scale = Vector2(0.75, 0.75)
-tile_map_data = PackedByteArray("AAD6/wAAAQABAAEAAAD7/wAAAQABAAEAAAD8/wAAAQABAAEAAAD9/wAAAQABAAEAAAD+/wAAAQABAAEAAAD//wAAAQABAAEAAAAAAAAAAQABAAEAAAABAAAAAQABAAEAAAACAAAAAQABAAEAAAADAAEAAQABAAEAAAAEAAEAAQABAAEAAAAFAAEAAQABAAEAAAAGAAEAAQABAAEAAAAHAAEAAQABAAEAAAAIAAEAAQABAAEAAAAJAAEAAQABAAEAAAAKAAEAAQABAAEAAAALAAEAAQABAAEAAAAMAAEAAQABAAEAAAANAAEAAQABAAEAAAAOAAEAAQABAAEAAAAPAAEAAQABAAEAAAAQAAEAAQABAAEAAAARAAEAAQABAAEAAAASAAEAAQABAAEAAAATAAEAAQABAAEAAAAUAAEAAQABAAEAAAAVAAEAAQABAAEAAAAWAAEAAQABAAEAAAAXAAEAAQABAAEAAAAYAAEAAQABAAEAAAAZAAEAAQABAAEAAAAaAAEAAQABAAEAAAAbAAEAAQABAAEAAAAcAAEAAQABAAEAAAAdAAEAAQABAAEAAAACAAEAAQABAAEAAAABAAEAAQABAAEAAAAAAAEAAQABAAEAAAD//wEAAQABAAEAAAD+/wEAAQABAAEAAAD9/wEAAQABAAEAAAD8/wEAAQABAAEAAAD7/wEAAQABAAEAAAD6/wEAAQABAAEAAAAeAAEAAQABAAEAAAAfAAEAAQABAAEAAAAgAAEAAQABAAEAAAAhAAEAAQABAAEAAAAiAPz/AQABAAEAAAAjAPz/AQABAAEAAAAkAPz/AQABAAEAAAAlAPz/AQABAAEAAAAmAPz/AQABAAEAAAAnAPz/AQABAAEAAAAoAPz/AQABAAEAAAApAPz/AQABAAEAAAAqAPz/AQABAAEAAAArAPz/AQABAAEAAAAsAPz/AQABAAEAAAAtAPz/AQABAAEAAAAuAPz/AQABAAEAAAAvAPz/AQABAAEAAAAwAPz/AQABAAEAAAAxAPz/AQABAAEAAAAiAAUAAQABAAEAAAAjAAUAAQABAAEAAAAkAAUAAQABAAEAAAAhAAIAAQABAAEAAAAhAAMAAQABAAEAAAAhAAQAAQABAAEAAAAhAAUAAQABAAEAAAAlAAUAAQABAAEAAAAmAAUAAQABAAEAAAAnAAUAAQABAAEAAAAoAAUAAQABAAEAAAApAAUAAQABAAEAAAAqAAUAAQABAAEAAAArAAUAAQABAAEAAAAsAAUAAQABAAEAAAAtAAUAAQABAAEAAAAuAAUAAQABAAEAAAAvAAUAAQABAAEAAAAwAAUAAQABAAEAAAAxAAUAAQABAAEAAAAzAAUAAQABAAEAAAA0AAUAAQABAAEAAAA1AAUAAQABAAEAAAAyAAUAAQABAAEAAAAyAPz/AQABAAEAAAAzAPz/AQABAAEAAAA0APz/AQABAAEAAAA1APz/AQABAAEAAAA2APz/AQABAAEAAAA3APz/AQABAAEAAAA4APz/AQABAAEAAAA5APz/AQABAAEAAAA6APz/AQABAAEAAAA7APz/AQABAAEAAAA8APz/AQABAAEAAAA8AP3/AQABAAEAAAA9AP3/AQABAAEAAAA9AP7/AQABAAEAAAA9AP//AQABAAEAAAA9AAAAAQABAAEAAAA9AAEAAQABAAEAAAA+AAEAAQABAAEAAAA+AAIAAQABAAEAAAA+AAMAAQABAAEAAAA+AAQAAQABAAEAAAA+AAUAAQABAAEAAAA+AAYAAQABAAEAAAA+AAcAAQABAAEAAAA+AAgAAQABAAEAAAA+AAkAAQABAAEAAAA+AAoAAQABAAEAAAA2AAUAAQABAAEAAAA3AAUAAQABAAEAAAA4AAUAAQABAAEAAAA5AAUAAQABAAEAAAA6AAUAAQABAAEAAAA2AAQAAQABAAEAAAA2AAMAAQABAAEAAAA2AAIAAQABAAEAAAA3AAIAAQABAAEAAAA4AAIAAQABAAEAAAA5AAMAAQABAAEAAAA6AAMAAQABAAEAAAA6AAQAAQABAAEAAAA5AAQAAQABAAEAAAA=")
+tile_map_data = PackedByteArray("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AABMAAAAAQABAAEAAABMAAEAAQABAAEAAABMAAIAAQABAAEAAABMAAMAAQABAAEAAABMAAQAAQABAAEAAABMAAUAAQABAAEAAABMAAYAAQABAAEAAABMAAcAAQABAAEAAABMAAgAAQABAAEAAABMAAkAAQABAAEAAABMAAoAAQABAAEAAABMAAsAAQABAAEAAABMAAwAAQABAAEAAABMAA0AAQABAAEAAABMAA4AAQABAAEAAABMAA8AAQABAAEAAABMABAAAQABAAEAAABMABEAAQABAAEAAABMABIAAQABAAEAAABMABMAAQABAAEAAABMABQAAQABAAEAAABMABUAAQABAAEAAABDAA8AAQABAAEAAABDABAAAQABAAEAAABDABEAAQABAAEAAABDABIAAQABAAEAAABDABMAAQABAAEAAABDABQAAQABAAEAAABDABUAAQABAAEAAABMABYAAQABAAEAAABMABcAAQABAAEAAABMABgAAQABAAEAAABMABkAAQABAAEAAABMABoAAQABAAEAAABDABYAAQABAAEAAABDABcAAQABAAEAAABDABgAAQABAAEAAABDABkAAQABAAEAAABDABoAAQABAAEAAABVAP3/AQABAAEAAABVAP7/AQABAAEAAABVAP//AQABAAEAAABVAAAAAQABAAEAAABVAAEAAQABAAEAAABVAAIAAQABAAEAAABVAAMAAQABAAEAAABVAAQAAQABAAEAAABVAPr/AQABAAEAAABVAPn/AQABAAEAAABVAPj/AQABAAEAAABVAPf/AQABAAEAAABVAPb/AQABAAEAAABWAPb/AQABAAEAAABXAPb/AQABAAEAAABYAPb/AQABAAEAAABZAPb/AQABAAEAAABaAPb/AQABAAEAAABbAPb/AQABAAEAAABcAPb/AQABAAEAAABdAPb/AQABAAEAAABeAPb/AQABAAEAAABWAAQAAQABAAEAAABXAAQAAQABAAEAAABYAAQAAQABAAEAAABZAAQAAQABAAEAAABaAAQAAQABAAEAAABbAAQAAQABAAEAAABcAAQAAQABAAEAAABdAAQAAQABAAEAAABeAAQAAQABAAEAAABfAAQAAQABAAEAAABgAAQAAQABAAEAAABhAAQAAQABAAEAAABiAAQAAQABAAEAAABjAAQAAQABAAEAAABjAAMAAQABAAEAAABjAAIAAQABAAEAAABjAAEAAQABAAEAAABjAAAAAQABAAEAAABjAP//AQABAAEAAABjAP7/AQABAAEAAABjAP3/AQABAAEAAABjAPz/AQABAAEAAABjAPv/AQABAAEAAABjAPr/AQABAAEAAABjAPn/AQABAAEAAABjAPj/AQABAAEAAABjAPf/AQABAAEAAABjAPb/AQABAAEAAABiAPb/AQABAAEAAABhAPb/AQABAAEAAABgAPb/AQABAAEAAABfAPb/AQABAAEAAAA=")
 tile_set = SubResource("TileSet_xh5vd")
 
 [node name="SpikeParents" type="Node2D" parent="."]
-position = Vector2(60, 0)
+position = Vector2(60, -600)
 
 [node name="SpikeBlock" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
 position = Vector2(2100, -180)
@@ -234,7 +245,35 @@ position = Vector2(3360, 60)
 [node name="SpikeBlock29" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
 position = Vector2(3360, 120)
 
+[node name="SpikeBlock30" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3600, 540)
+
+[node name="SpikeBlock31" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3540, 540)
+
+[node name="SpikeBlock32" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3480, 540)
+
+[node name="SpikeBlock33" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3360, 540)
+
+[node name="SpikeBlock34" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3420, 540)
+
+[node name="SpikeBlock35" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3300, 540)
+
+[node name="SpikeBlock36" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3240, 540)
+
+[node name="SpikeBlock37" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3180, 540)
+
+[node name="SpikeBlock38" parent="SpikeParents" instance=ExtResource("11_3o6fj")]
+position = Vector2(3120, 540)
+
 [node name="BossPath" type="Node2D" parent="."]
+position = Vector2(0, -600)
 
 [node name="Node2D" type="Node2D" parent="BossPath"]
 position = Vector2(2370, -60)
@@ -247,5 +286,88 @@ position = Vector2(3120, 180)
 
 [node name="Node2D4" type="Node2D" parent="BossPath"]
 position = Vector2(3394, 461)
+
+[node name="Node2D5" type="Node2D" parent="BossPath"]
+position = Vector2(3090, 690)
+
+[node name="Node2D6" type="Node2D" parent="BossPath"]
+position = Vector2(3630, 750)
+
+[node name="Node2D7" type="Node2D" parent="BossPath"]
+position = Vector2(4290, 750)
+
+[node name="Node2D8" type="Node2D" parent="BossPath"]
+position = Vector2(4290, 570)
+
+[node name="Node2D9" type="Node2D" parent="BossPath"]
+position = Vector2(4290, 390)
+
+[node name="Node2D10" type="Node2D" parent="BossPath"]
+position = Vector2(4290, 210)
+
+[node name="Node2D11" type="Node2D" parent="BossPath"]
+position = Vector2(4290, 30)
+
+[node name="Node2D12" type="Node2D" parent="BossPath"]
+position = Vector2(4290, -150)
+
+[node name="Node2D13" type="Node2D" parent="BossPath"]
+position = Vector2(5550, -150)
+
+[node name="CheckPointsParents" type="Node2D" parent="."]
+position = Vector2(0, -600)
+
+[node name="CheckPoint" parent="CheckPointsParents" instance=ExtResource("13_pv2w0")]
+position = Vector2(1560, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint"]
+shape = SubResource("RectangleShape2D_3u8cs")
+
+[node name="CheckPoint2" parent="CheckPointsParents" instance=ExtResource("13_pv2w0")]
+position = Vector2(3510, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint2"]
+shape = SubResource("RectangleShape2D_3u8cs")
+
+[node name="CheckPoint3" parent="CheckPointsParents" instance=ExtResource("13_pv2w0")]
+position = Vector2(3780, 780)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint3"]
+shape = SubResource("RectangleShape2D_3u8cs")
+
+[node name="CheckPoint4" parent="CheckPointsParents" instance=ExtResource("13_pv2w0")]
+position = Vector2(5100, -240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint4"]
+shape = SubResource("RectangleShape2D_3u8cs")
+
+[node name="DialogueParents" type="Node2D" parent="."]
+position = Vector2(0, -600)
+
+[node name="DialogueArea" parent="DialogueParents" instance=ExtResource("14_sebl8")]
+position = Vector2(1470, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea"]
+shape = SubResource("RectangleShape2D_3o6fj")
+
+[node name="MovePlatform" parent="." instance=ExtResource("15_185rm")]
+position = Vector2(3060, 240)
+move_distance = 540.0
+move_time = 4.5
+move_dir = Vector2(1, 0)
+sprite_rotation = 90.0
+
+[node name="MovePlatform2" parent="." instance=ExtResource("15_185rm")]
+position = Vector2(4440, 60)
+move_distance = 780.0
+move_time = 6.5
+
+[node name="MovePlatform3" parent="." instance=ExtResource("15_185rm")]
+position = Vector2(4020, -60)
+move_distance = 660.0
+move_time = 5.5
+
+[connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]
+[connection signal="body_entered" from="CheckPointsParents/CheckPoint4" to="." method="_on_check_point_4_body_entered"]
 
 [editable path="ParallaxBackground"]

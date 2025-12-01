@@ -12,9 +12,11 @@ const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.t
 @export var follow_points:Array[Node2D]
 @export var attack_cooldown:float = 3.0
 @export var attack_speed:float = 800
+@export var max_hp:int
 
 var is_start:bool
 var attack_timer:float
+var current_hp:int
 
 func red_temp() -> void:
 	animated_sprite_2d.modulate = Color.WHITE
@@ -22,6 +24,7 @@ func red_temp() -> void:
 	gpu_particles_2d.emitting = true
 	point_light_2d.visible = true
 	is_start = true
+	current_hp = max_hp
 	change_animate("idle_change_fly")
 	hurt_box.body_entered.connect(on_hurtbox_entered)
 
@@ -51,12 +54,28 @@ func _physics_process(delta: float) -> void:
 						fire_ball.global_position = global_position
 						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
 						get_parent().add_child(fire_ball)
+				else:
+					if hurt_box:
+						hurt_box.queue_free()
+					attack_timer += delta
+					if attack_timer > attack_cooldown:
+						attack_timer = 0
+						var fire_ball := FireBall.instantiate()
+						fire_ball.global_position = global_position
+						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
+						get_parent().add_child(fire_ball)
 			else:
 				global_position = global_position.lerp(next_point.global_position, delta * 6)
 				animated_sprite_2d.play("fly_dash")
 				attack_timer = 0
 			
 		
+
+func hurt() -> void:
+	current_hp -= 1
+	var particles :Array = particles_manager.get_children()
+	for i in particles:
+		i.emitting = true
 
 func on_hurtbox_entered(_body:Player) -> void:
 	_body.add_dash()

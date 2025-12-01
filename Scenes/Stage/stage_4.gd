@@ -9,5 +9,21 @@ func on_dialogue_end() -> void:
 	Global.camera.global_position = Global.player.global_position
 	if current_count == before_boss_dialogue_count:
 		current_npc.red_temp()
-		SaveManager.save_game()
 		Global.player.is_dead = false
+
+func delete_dialogue_area(count: int) -> void:
+	super.delete_dialogue_area(count)
+	current_npc.change_animate("cower_change_idle")
+	current_npc.red_temp()
+
+
+func _on_check_point_2_body_entered(body: Player) -> void:
+	body.max_energy += 1
+	current_npc.change_emotion(Npc.Emotion.MANIA)
+	body.current_energy += 1
+
+
+func _on_check_point_4_body_entered(body: Player) -> void:
+	body.max_energy -= 1
+	body.current_energy = body.max_energy
+	current_npc.change_emotion(Npc.Emotion.DEPRESSED)

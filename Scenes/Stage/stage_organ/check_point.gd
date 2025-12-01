@@ -8,5 +8,5 @@ func _ready() -> void:
 func on_body_entered(_body:Player) -> void:
 	SaveManager.save_game()
 	Global.player.is_dead = false
-	Global.player.current_energy += 1
+	Global.player.current_energy = Global.player.max_energy
 	queue_free()
