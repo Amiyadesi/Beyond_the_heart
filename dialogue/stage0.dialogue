@@ -21,6 +21,7 @@ elif current_npc.current_count == 1:
 	旁白: 检测到患者在谈到‘他人期待’时生理指标波动。可能长期依赖他人建立自我价值.
 	旁白: 请继续深入，尝试让他正视自己的感受.
 	旁白: 按下Q进入建造模式,可使内心空间时间流速减缓，并释放“搭桥”的能力越过险境.
+	旁白: 如果在空间里卡死，可以按下R重开本关。
 	旁白: 祝你好运,Anchor.
 	do Global.main.divider_seven()
 elif current_npc.current_count == 2:
