@@ -6,8 +6,6 @@ const TEXTURE_BY_TYPE = {
 	"worse" = Color.CRIMSON
 }
 
-
-
 enum TYPE{
 	RIGHT,
 	WORSE,
