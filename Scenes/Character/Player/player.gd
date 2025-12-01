@@ -127,6 +127,7 @@ func on_pre_build_pressed() -> void:
 		else:
 			Engine.time_scale = build_time_scale
 			in_build = true
+			MusicPlayer.stop_all_sfx()
 		
 
 func bounce(direction: Vector2) -> void:
@@ -182,6 +183,7 @@ func die() -> void:
 		i.emitting = true
 	if !is_dead:
 		GameEvents.player_died.emit()
+		MusicPlayer.play_sfx("Die")
 		is_dead = true
 		freeze()
 		can_pre_build = false

@@ -1,6 +1,7 @@
 ~ start
 do dialogue_st(current_npc.npc_id)
 if current_npc.current_count == 0:
+	do Global.main.divider_half()
 	旁白: "深潜系统已接通"
 	旁白: 目标患者: Lucien, 16岁. 患有名为杜氏肌营养不良的罕见病.
 	旁白: 自12岁起使用轮椅,病情持续加重中.

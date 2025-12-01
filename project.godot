@@ -23,6 +23,7 @@ DialogHandler="*res://utils/dialog_handler.gd"
 GameEvents="*res://utils/game_events.gd"
 SaveManager="*res://utils/save_manager.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+MusicPlayer="*res://utils/music_player.tscn"
 
 [debug]
 
@@ -55,6 +56,7 @@ Can_Save=""
 [gui]
 
 theme/custom="uid://cgyyou5obo2l"
+theme/custom_font="uid://batihmtwwyuam"
 
 [gui_transitions]
 

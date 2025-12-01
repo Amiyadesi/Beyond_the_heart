@@ -239,6 +239,7 @@ func _on_charge_timeout() -> void:
 func _execute_dash() -> void:
 	if not is_charging:
 		return
+	MusicPlayer.play_sfx("Dash")
 	
 	is_charging = false
 	is_dashing = true

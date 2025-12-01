@@ -31,6 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Menu" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,7 +126,6 @@ text = "宝宝模式"
 stream = ExtResource("2_1di0l")
 
 [node name="Thanks" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -211,7 +211,7 @@ theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
-text = "[font_size={40}]Shader:[/font_size][url]https://godotshaders.com/[/url]
+text = "[font_size={40}]Shader:[/font_size][url]https://godotshaders.com/[/url]           [font_size={40}]SFX:[/font_size][url]https://freesound.org//[/url]
 [font_size={40}]Music:[/font_size][url]https://xurai.itch.io/lucidpack[/url]"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
