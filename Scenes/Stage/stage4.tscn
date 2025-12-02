@@ -609,99 +609,98 @@ position = Vector2(30, 30)
 scale = Vector2(0.75, 0.75)
 texture = SubResource("AtlasTexture_3u8cs")
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="phase1" type="Node2D" parent="."]
 
-[node name="Buff" type="Area2D" parent="Node2D"]
+[node name="Buff" type="Area2D" parent="phase1"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff"]
+[node name="Sprite2D" type="Sprite2D" parent="phase1/Buff"]
 position = Vector2(30, 30)
 
-[node name="Buff2" type="Area2D" parent="Node2D"]
+[node name="Buff2" type="Area2D" parent="phase1"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff2"]
-position = Vector2(30, 30)
-shape = SubResource("CircleShape2D_185rm")
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff2"]
-position = Vector2(30, 30)
-
-[node name="Buff3" type="Area2D" parent="Node2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff2"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff3"]
+[node name="Sprite2D" type="Sprite2D" parent="phase1/Buff2"]
 position = Vector2(30, 30)
 
-[node name="Buff4" type="Area2D" parent="Node2D"]
+[node name="Buff3" type="Area2D" parent="phase1"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff3"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff4"]
+[node name="Sprite2D" type="Sprite2D" parent="phase1/Buff3"]
 position = Vector2(30, 30)
 
-[node name="Buff5" type="Area2D" parent="Node2D"]
+[node name="Buff4" type="Area2D" parent="phase1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff4"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="phase1/Buff4"]
+position = Vector2(30, 30)
+
+[node name="phase2" type="Node2D" parent="."]
 visible = false
+
+[node name="Buff5" type="Area2D" parent="phase2"]
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff5"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff5"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff5"]
+[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff5"]
 position = Vector2(30, 30)
 
-[node name="Buff6" type="Area2D" parent="Node2D"]
-visible = false
+[node name="Buff6" type="Area2D" parent="phase2"]
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff6"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff6"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff6"]
+[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff6"]
 position = Vector2(30, 30)
 
-[node name="Buff7" type="Area2D" parent="Node2D"]
-visible = false
+[node name="Buff7" type="Area2D" parent="phase2"]
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff7"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff7"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff7"]
+[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff7"]
 position = Vector2(30, 30)
 
-[node name="Buff8" type="Area2D" parent="Node2D"]
-visible = false
+[node name="Buff8" type="Area2D" parent="phase2"]
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff8"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff8"]
 position = Vector2(30, 30)
 shape = SubResource("CircleShape2D_185rm")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff8"]
+[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff8"]
 position = Vector2(30, 30)
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint3" to="." method="_on_check_point_3_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint4" to="." method="_on_check_point_4_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff2" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff3" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff4" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff5" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff6" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff7" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="Node2D/Buff8" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase1/Buff" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase1/Buff2" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase1/Buff3" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase1/Buff4" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase2/Buff5" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase2/Buff6" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase2/Buff7" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="phase2/Buff8" to="." method="_on_buff_body_entered"]
 
 [editable path="ParallaxBackground"]

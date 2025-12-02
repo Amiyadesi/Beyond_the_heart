@@ -15,6 +15,7 @@ func on_bounce_entered(body:Node2D) -> void:
 	var velocity = Vector2.ZERO
 	if "velocity" in body:
 		velocity = body.velocity
+		body.add_dash()
 	elif "linear_velocity" in body:
 		velocity = body.linear_velocity
 	else:
@@ -24,7 +25,6 @@ func on_bounce_entered(body:Node2D) -> void:
 	var in_dir = velocity.normalized()
 	var normal = Vector2.UP.rotated(rotation)
 	var reflect_dir = in_dir.bounce(normal)
-	body.add_dash()
 	body.bounce(reflect_dir)
 
 func with_move() -> void:

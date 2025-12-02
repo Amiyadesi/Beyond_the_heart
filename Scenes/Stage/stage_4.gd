@@ -8,10 +8,7 @@ extends BaseStage
 @onready var boss_room_spike: Node2D = $BossRoomSpike
 @onready var fake_brick_2: StaticBody2D = $FakeBrick2
 @onready var fake_brick: StaticBody2D = $FakeBrick
-@onready var buff_5: Area2D = $Node2D/Buff5
-@onready var buff_6: Area2D = $Node2D/Buff6
-@onready var buff_7: Area2D = $Node2D/Buff7
-@onready var buff_8: Area2D = $Node2D/Buff8
+@onready var phase_2: Node2D = $phase2
 
 func on_dialogue_end() -> void:
 	super.on_dialogue_end()
@@ -66,7 +63,9 @@ func _on_black_player_half_hp() -> void:
 	for i:Node2D in boss_room_spike.get_children():
 		var tween = create_tween()
 		tween.tween_property(i,"global_position", global_position+Vector2.UP.rotated(i.rotation)*60,.3)
-	
+	for i:Area2D in phase_2.get_children():
+		i.visible = true
+		i.monitoring = true
 
 
 func _on_buff_body_entered(body: Node2D) -> void:
