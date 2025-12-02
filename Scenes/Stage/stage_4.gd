@@ -32,4 +32,8 @@ func _on_check_point_4_body_entered(body: Player) -> void:
 	body.max_energy -= 1
 	body.current_energy = body.max_energy
 	current_npc.change_emotion(Npc.Emotion.DEPRESSED)
+	current_npc.start_index = 12
+
+
+func _on_check_point_3_body_entered(body: Node2D) -> void:
 	current_npc.start_index = 6
