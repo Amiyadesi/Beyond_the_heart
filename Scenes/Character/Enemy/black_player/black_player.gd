@@ -1,6 +1,8 @@
 extends Npc
 class_name BlackPlayer
 
+signal half_hp
+
 const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.tscn")
 
 @onready var gpu_particles_2d: GPUParticles2D = $Body/GPUParticles2D
@@ -42,12 +44,15 @@ func change_animate(ani_name:String) -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_start:
+		set_heading()
 		if follow_points.size() != 0:
 			var next_point = follow_points[start_index]
-			if next_point != null && global_position.is_equal_approx(next_point.global_position):
+			if global_position.is_equal_approx(next_point.global_position):
 				
 				animated_sprite_2d.play("fly_idle")
-				if follow_points.size() > 1:
+				if animated_sprite_2d.position != Vector2(-1,15):
+					animated_sprite_2d.position = Vector2(-1,15)
+				if start_index < follow_points.size()-1:
 					attack_timer += delta
 					if attack_timer > attack_cooldown:
 						attack_timer = 0
@@ -65,15 +70,19 @@ func _physics_process(delta: float) -> void:
 						fire_ball.global_position = global_position
 						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
 						get_parent().add_child(fire_ball)
-			elif next_point != null:
+			else:
 				global_position = global_position.lerp(next_point.global_position, delta * 6)
 				animated_sprite_2d.play("fly_dash")
+				if animated_sprite_2d.position != Vector2(19,15):
+					animated_sprite_2d.position = Vector2(19,15)
 				attack_timer = 0
 			
 		
 
 func hurt() -> void:
 	current_hp -= 1
+	if current_hp == 4:
+		half_hp.emit()
 	var particles :Array = particles_manager.get_children()
 	for i in particles:
 		i.emitting = true

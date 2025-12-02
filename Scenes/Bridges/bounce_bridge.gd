@@ -24,8 +24,7 @@ func on_bounce_entered(body:Node2D) -> void:
 	var in_dir = velocity.normalized()
 	var normal = Vector2.UP.rotated(rotation)
 	var reflect_dir = in_dir.bounce(normal)
-	if body.has_method("add_dash"):
-		body.add_dash()
+	body.add_dash()
 	body.bounce(reflect_dir)
 
 func with_move() -> void:

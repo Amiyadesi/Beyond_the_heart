@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=26 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
@@ -11,10 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="8_sebl8"]
 [ext_resource type="Texture2D" uid="uid://l3ed5cibplmu" path="res://assets/tiles/dixing1.png" id="9_185rm"]
 [ext_resource type="Texture2D" uid="uid://yfe4uyxjab00" path="res://assets/tiles/dixing2.png" id="10_3u8cs"]
+[ext_resource type="PackedScene" uid="uid://dk6ydwwv52y2h" path="res://Scenes/Stage/stage_organ/spike.tscn" id="10_sebl8"]
 [ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="11_3o6fj"]
 [ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="13_pv2w0"]
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="14_sebl8"]
 [ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="15_185rm"]
+[ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="17_185rm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_35u1p"]
 texture = ExtResource("9_185rm")
@@ -67,6 +69,16 @@ size = Vector2(20, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3o6fj"]
 size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sebl8"]
+size = Vector2(60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u8cs"]
+atlas = ExtResource("17_185rm")
+region = Rect2(80, 80, 80, 80)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_185rm"]
+radius = 20.0
 
 [node name="stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_2gldb")
@@ -149,6 +161,204 @@ color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="SpawnPoint" type="Node2D" parent="."]
 position = Vector2(0, -600)
+
+[node name="BossRoomSpike" type="Node2D" parent="."]
+
+[node name="Spike" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -360)
+
+[node name="Spike2" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5220, -360)
+
+[node name="Spike3" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5280, -360)
+
+[node name="Spike4" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5340, -360)
+
+[node name="Spike5" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5400, -360)
+
+[node name="Spike6" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5460, -360)
+
+[node name="Spike7" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5520, -360)
+
+[node name="Spike8" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5580, -360)
+
+[node name="Spike9" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5640, -360)
+
+[node name="Spike10" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5700, -360)
+
+[node name="Spike11" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5760, -360)
+
+[node name="Spike12" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5820, -360)
+
+[node name="Spike13" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -360)
+rotation = -1.5707964
+
+[node name="Spike14" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -420)
+rotation = -1.5707964
+
+[node name="Spike15" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -480)
+rotation = -1.5707964
+
+[node name="Spike16" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -540)
+rotation = -1.5707964
+
+[node name="Spike17" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -600)
+rotation = -1.5707964
+
+[node name="Spike18" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -720)
+rotation = -1.5707964
+
+[node name="Spike19" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -660)
+rotation = -1.5707964
+
+[node name="Spike20" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -840)
+rotation = -1.5707964
+
+[node name="Spike21" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -780)
+rotation = -1.5707964
+
+[node name="Spike22" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -900)
+rotation = -1.5707964
+
+[node name="Spike23" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -960)
+rotation = -1.5707964
+
+[node name="Spike24" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -1020)
+rotation = -1.5707964
+
+[node name="Spike25" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -1140)
+rotation = 3.1415927
+
+[node name="Spike26" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5880, -1140)
+rotation = 3.1415927
+
+[node name="Spike27" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5760, -1140)
+rotation = 3.1415927
+
+[node name="Spike28" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5820, -1140)
+rotation = 3.1415927
+
+[node name="Spike29" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -1080)
+rotation = -1.5707964
+
+[node name="Spike30" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5700, -1140)
+rotation = 3.1415927
+
+[node name="Spike31" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5640, -1140)
+rotation = 3.1415927
+
+[node name="Spike32" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5580, -1140)
+rotation = 3.1415927
+
+[node name="Spike33" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5520, -1140)
+rotation = 3.1415927
+
+[node name="Spike34" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5460, -1140)
+rotation = 3.1415927
+
+[node name="Spike35" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5400, -1140)
+rotation = 3.1415927
+
+[node name="Spike36" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5340, -1140)
+rotation = 3.1415927
+
+[node name="Spike37" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5280, -1140)
+rotation = 3.1415927
+
+[node name="Spike38" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5220, -1140)
+rotation = 3.1415927
+
+[node name="Spike39" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -1140)
+rotation = 1.5707964
+
+[node name="Spike40" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -1080)
+rotation = 1.5707964
+
+[node name="Spike41" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -1020)
+rotation = 1.5707964
+
+[node name="Spike42" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -960)
+rotation = 1.5707964
+
+[node name="Spike43" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+visible = false
+position = Vector2(5160, -900)
+rotation = 1.5707964
+monitoring = false
+
+[node name="Spike44" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+visible = false
+position = Vector2(5160, -840)
+rotation = 1.5707964
+monitoring = false
+
+[node name="Spike45" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -780)
+rotation = 1.5707964
+
+[node name="Spike46" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -720)
+rotation = 1.5707964
+
+[node name="Spike47" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -660)
+rotation = 1.5707964
+
+[node name="Spike48" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -600)
+rotation = 1.5707964
+
+[node name="Spike49" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -540)
+rotation = 1.5707964
+
+[node name="Spike50" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -480)
+rotation = 1.5707964
+
+[node name="Spike51" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5160, -420)
+rotation = 1.5707964
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 position = Vector2(0, -600)
@@ -371,8 +581,127 @@ position = Vector2(4020, -60)
 move_distance = 660.0
 move_time = 5.5
 
+[node name="FakeBrick2" type="StaticBody2D" parent="."]
+process_mode = 4
+visible = false
+position = Vector2(5100, -840)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick2"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_sebl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="FakeBrick2"]
+position = Vector2(30, 30)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("AtlasTexture_3u8cs")
+
+[node name="FakeBrick" type="StaticBody2D" parent="."]
+process_mode = 4
+visible = false
+position = Vector2(5100, -900)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick"]
+position = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_sebl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="FakeBrick"]
+position = Vector2(30, 30)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("AtlasTexture_3u8cs")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Buff" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff"]
+position = Vector2(30, 30)
+
+[node name="Buff2" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff2"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff2"]
+position = Vector2(30, 30)
+
+[node name="Buff3" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff3"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff3"]
+position = Vector2(30, 30)
+
+[node name="Buff4" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff4"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff4"]
+position = Vector2(30, 30)
+
+[node name="Buff5" type="Area2D" parent="Node2D"]
+visible = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff5"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff5"]
+position = Vector2(30, 30)
+
+[node name="Buff6" type="Area2D" parent="Node2D"]
+visible = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff6"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff6"]
+position = Vector2(30, 30)
+
+[node name="Buff7" type="Area2D" parent="Node2D"]
+visible = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff7"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff7"]
+position = Vector2(30, 30)
+
+[node name="Buff8" type="Area2D" parent="Node2D"]
+visible = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Buff8"]
+position = Vector2(30, 30)
+shape = SubResource("CircleShape2D_185rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Buff8"]
+position = Vector2(30, 30)
+
+[connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint3" to="." method="_on_check_point_3_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint4" to="." method="_on_check_point_4_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff2" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff3" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff4" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff5" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff6" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff7" to="." method="_on_buff_body_entered"]
+[connection signal="body_entered" from="Node2D/Buff8" to="." method="_on_buff_body_entered"]
 
 [editable path="ParallaxBackground"]

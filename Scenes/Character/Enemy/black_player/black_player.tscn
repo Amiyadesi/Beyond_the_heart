@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dumskwuacrle3"]
+[gd_scene load_steps=21 format=3 uid="uid://dumskwuacrle3"]
 
 [ext_resource type="Script" uid="uid://cg2eg5n48mddo" path="res://Scenes/Character/Enemy/black_player/black_player.gd" id="1_k3hka"]
 [ext_resource type="SpriteFrames" uid="uid://18umy0t52u68" path="res://Scenes/Character/Enemy/black_player/black_player.tres" id="2_ir3tv"]
@@ -77,6 +77,8 @@ scale_max = 2.0
 scale_curve = SubResource("CurveTexture_fp5qo")
 color_ramp = SubResource("GradientTexture1D_q2jih")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k8v2"]
+
 [node name="BlackPlayer" type="CharacterBody2D" groups=["Can_Save"]]
 collision_layer = 4
 collision_mask = 0
@@ -93,9 +95,7 @@ position = Vector2(0, -69)
 modulate = Color(0.4922372, 0.49223727, 0.49223727, 1)
 position = Vector2(-1, 35)
 sprite_frames = ExtResource("2_ir3tv")
-animation = &"cower_change_idle"
-frame = 3
-frame_progress = 1.0
+animation = &"fly_dash"
 
 [node name="HealthComponent" parent="Body" instance=ExtResource("5_wavc4")]
 unique_name_in_owner = true
@@ -213,3 +213,10 @@ texture = ExtResource("6_8m3ls")
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_leoiu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_under = SubResource("AtlasTexture_0k8v2")
