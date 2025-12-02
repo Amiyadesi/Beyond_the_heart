@@ -515,7 +515,7 @@ position = Vector2(3630, 804)
 position = Vector2(4200, 780)
 
 [node name="Node2D8" type="Node2D" parent="BossPath"]
-position = Vector2(4200, 480)
+position = Vector2(4200, 540)
 
 [node name="Node2D9" type="Node2D" parent="BossPath"]
 position = Vector2(4200, 240)
@@ -577,12 +577,12 @@ sprite_rotation = 90.0
 
 [node name="MovePlatform2" parent="." instance=ExtResource("15_185rm")]
 position = Vector2(4320, -120)
-move_distance = 780.0
+move_distance = 840.0
 move_time = 6.5
 
 [node name="MovePlatform3" parent="." instance=ExtResource("15_185rm")]
-position = Vector2(4020, -240)
-move_distance = 660.0
+position = Vector2(4020, -300)
+move_distance = 720.0
 move_time = 5.5
 
 [node name="FakeBrick2" type="StaticBody2D" parent="."]
