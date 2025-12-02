@@ -81,6 +81,7 @@ region = Rect2(80, 80, 80, 80)
 radius = 20.0
 
 [node name="stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
+position = Vector2(0, 120)
 script = ExtResource("1_2gldb")
 before_boss_dialogue_count = 1
 dialogue_area = [NodePath("DialogueParents/DialogueArea")]
@@ -123,40 +124,41 @@ centered = false
 layer = -1
 
 [node name="SkyLayer" parent="ParallaxBackground" index="0"]
-position = Vector2(0, -720)
+position = Vector2(0, -600)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/SkyLayer" index="0"]
 texture = ExtResource("4_r1k2m")
 
 [node name="SunLayer" parent="ParallaxBackground" index="1"]
-position = Vector2(0, -720)
+position = Vector2(0, -600)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/SunLayer" index="0"]
 texture = ExtResource("5_1onhf")
 
 [node name="CloudsLayer" parent="ParallaxBackground" index="2"]
-position = Vector2(0, -720)
+position = Vector2(0, -600)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/CloudsLayer" index="0"]
 texture = ExtResource("6_aho44")
 
 [node name="TreesBackLayer" parent="ParallaxBackground" index="3"]
-position = Vector2(0, -720)
+position = Vector2(0, -600)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/TreesBackLayer" index="0"]
 texture = ExtResource("7_pv2w0")
 
 [node name="TreesFrontLayer" parent="ParallaxBackground" index="4"]
-position = Vector2(0, -720)
+position = Vector2(0, -600)
 
 [node name="GroundLayer" parent="ParallaxBackground" index="5"]
-position = Vector2(0, -720)
+position = Vector2(0, -600)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground"]
+position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="SpawnPoint" type="Node2D" parent="."]
@@ -508,22 +510,22 @@ position = Vector2(3030, 720)
 position = Vector2(3630, 804)
 
 [node name="Node2D7" type="Node2D" parent="BossPath"]
-position = Vector2(4290, 750)
+position = Vector2(4200, 780)
 
 [node name="Node2D8" type="Node2D" parent="BossPath"]
-position = Vector2(4290, 570)
+position = Vector2(4200, 480)
 
 [node name="Node2D9" type="Node2D" parent="BossPath"]
-position = Vector2(4290, 390)
+position = Vector2(4200, 240)
 
 [node name="Node2D10" type="Node2D" parent="BossPath"]
-position = Vector2(4290, 210)
+position = Vector2(4200, 0)
 
 [node name="Node2D11" type="Node2D" parent="BossPath"]
-position = Vector2(4290, 30)
+position = Vector2(4200, -240)
 
 [node name="Node2D12" type="Node2D" parent="BossPath"]
-position = Vector2(4290, -150)
+position = Vector2(4380, -300)
 
 [node name="Node2D13" type="Node2D" parent="BossPath"]
 position = Vector2(5550, -150)
@@ -572,7 +574,7 @@ move_dir = Vector2(1, 0)
 sprite_rotation = 90.0
 
 [node name="MovePlatform2" parent="." instance=ExtResource("15_185rm")]
-position = Vector2(4440, 60)
+position = Vector2(4320, 60)
 move_distance = 780.0
 move_time = 6.5
 

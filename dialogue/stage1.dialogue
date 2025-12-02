@@ -2,7 +2,6 @@
 do dialogue_st(current_npc.npc_id)
 if current_npc.current_count == 0:
 	do Global.main.divider_half()
-	旁白: 目标患者陷入躁狂状态,[wait=1]请小心谨慎.
 	Lucien: 我不需要他人的怜悯，包括你![next=auto]
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
