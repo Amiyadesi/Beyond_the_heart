@@ -65,6 +65,7 @@ func enter() -> void:
 		# 设置分辨率
 		DisplayServer.window_set_size(Vector2i(win_size))
 	visible = true
+	MusicPlayer.stop_all_sfx()
 	get_tree().paused = true
 	rand_rotate = deg_to_rad(randf_range(-15,15))
 	var tween = create_tween()

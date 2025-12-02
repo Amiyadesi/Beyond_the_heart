@@ -1,7 +1,7 @@
 [gd_scene load_steps=31 format=4 uid="uid://c1wf20mil3wed"]
 
 [ext_resource type="Script" uid="uid://gi6vsr1r3yvd" path="res://Scenes/Stage/stage_1.gd" id="1_k2plq"]
-[ext_resource type="AudioStream" uid="uid://dv5k0vcmqxeqd" path="res://assets/music/Dreamer's Domain.mp3" id="2_6h8ue"]
+[ext_resource type="AudioStream" uid="uid://cjprglwrdh0w8" path="res://assets/music/Stage1.mp3" id="2_68d1q"]
 [ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="2_yxja1"]
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="3_xnsw0"]
 [ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="4_0ibn3"]
@@ -207,7 +207,7 @@ script = ExtResource("1_k2plq")
 dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoints/DialogueArea2"), NodePath("DialoguePoints/DialogueArea4"), NodePath("DialoguePoints/DialogueArea3")]
 dialogue_count = 5
 current_npc = NodePath("Npc")
-stage_bgm = ExtResource("2_6h8ue")
+stage_bgm = ExtResource("2_68d1q")
 
 [node name="FakeBg" type="Node2D" parent="."]
 position = Vector2(1380, 0)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cucuowp3yplq7"
+path="res://.godot/imported/boss fly.mp3-b682e9683e1be12bc472152f8f9bb065.mp3str"
+
+[deps]
+
+source_file="res://assets/sfx/boss fly.mp3"
+dest_files=["res://.godot/imported/boss fly.mp3-b682e9683e1be12bc472152f8f9bb065.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

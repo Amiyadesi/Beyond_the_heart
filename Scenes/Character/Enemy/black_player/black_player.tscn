@@ -1,9 +1,11 @@
-[gd_scene load_steps=21 format=3 uid="uid://dumskwuacrle3"]
+[gd_scene load_steps=23 format=3 uid="uid://dumskwuacrle3"]
 
 [ext_resource type="Script" uid="uid://cg2eg5n48mddo" path="res://Scenes/Character/Enemy/black_player/black_player.gd" id="1_k3hka"]
 [ext_resource type="SpriteFrames" uid="uid://18umy0t52u68" path="res://Scenes/Character/Enemy/black_player/black_player.tres" id="2_ir3tv"]
+[ext_resource type="AudioStream" uid="uid://ddh7ec5f6peb1" path="res://assets/sfx/hit boss.mp3" id="5_fn2gb"]
 [ext_resource type="PackedScene" uid="uid://d1ot4iwo3y46x" path="res://conpoments/health_component.tscn" id="5_wavc4"]
 [ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="6_8m3ls"]
+[ext_resource type="AudioStream" uid="uid://cucuowp3yplq7" path="res://assets/sfx/boss fly.mp3" id="6_o5ffr"]
 
 [sub_resource type="Gradient" id="Gradient_fd3iu"]
 offsets = PackedFloat32Array(0, 0.2375, 0.7, 1)
@@ -220,3 +222,11 @@ process_material = SubResource("ParticleProcessMaterial_leoiu")
 offset_right = 40.0
 offset_bottom = 40.0
 texture_under = SubResource("AtlasTexture_0k8v2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_fn2gb")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_o5ffr")
+volume_db = 20.0
+bus = &"SFX"

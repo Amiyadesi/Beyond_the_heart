@@ -75,7 +75,7 @@ func enter(_data: Dictionary = {}) -> void:
 		character.low_gravity = true
 	else:
 		character.no_gravity = true
-	character.consume_dash()
+	
 	# 创建计时器
 	_setup_timers()
 	
@@ -125,29 +125,30 @@ func enter(_data: Dictionary = {}) -> void:
 		current_data = _data
 		_execute_dash()
 		return
-
+		
 		# 否则根据当前按键快照来决定（使用 InputHandler 而不是直接调用 Input）
-		var snap_vec = Vector2.ZERO
-		if input_handler:
-			var v = input_handler.get_current_movement()
-			# 量化到 -1/0/1，避免模拟输入的微小值导致误判为斜向
-			var qx = 0
-			if v.x > dash_input_threshold:
-				qx = 1
-			elif v.x < -dash_input_threshold:
-				qx = -1
-			var qy = 0
-			if v.y > dash_input_threshold:
-				qy = 1
-			elif v.y < -dash_input_threshold:
-				qy = -1
-			snap_vec = Vector2(qx, qy)
-		if snap_vec.length() > 0:
-			dash_direction = _snap_to_eight(snap_vec)
-			dash_dir_enum = _vector_to_dir_enum(dash_direction)
-		else:
-			dash_direction = character.heading
-			dash_dir_enum = _vector_to_dir_enum(dash_direction)
+	character.consume_dash()
+	var snap_vec = Vector2.ZERO
+	if input_handler:
+		var v = input_handler.get_current_movement()
+		# 量化到 -1/0/1，避免模拟输入的微小值导致误判为斜向
+		var qx = 0
+		if v.x > dash_input_threshold:
+			qx = 1
+		elif v.x < -dash_input_threshold:
+			qx = -1
+		var qy = 0
+		if v.y > dash_input_threshold:
+			qy = 1
+		elif v.y < -dash_input_threshold:
+			qy = -1
+		snap_vec = Vector2(qx, qy)
+	if snap_vec.length() > 0:
+		dash_direction = _snap_to_eight(snap_vec)
+		dash_dir_enum = _vector_to_dir_enum(dash_direction)
+	else:
+		dash_direction = character.heading
+		dash_dir_enum = _vector_to_dir_enum(dash_direction)
 
 	# 开始计时与播放蓄力动画
 	charge_timer.start()

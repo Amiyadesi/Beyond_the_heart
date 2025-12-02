@@ -2,8 +2,9 @@ extends BaseStage
 
 @export var current_enemy:Enemy
 
+var is_first_entered:bool = true
 
-
+const HalfMusic := preload("res://assets/music/Stage3 4-5.mp3")
 
 func _ready() -> void:
 	super._ready()
@@ -28,8 +29,11 @@ func delete_dialogue_area(count: int) -> void:
 
 func on_chackpoint_entered() -> void:
 	Global.unlock_index = [1,2]
-	Global.player.max_energy += 1
-	Global.player.current_energy += 1
+	Global.player.max_energy = 2
+	Global.player.current_energy = Global.player.max_energy
+	if is_first_entered:
+		is_first_entered = false
+		MusicPlayer.play_bgm(HalfMusic)
 
 #func _on_check_point_body_entered(_body: Node2D) -> void:
 	#current_enemy.set_ai_mode(0)

@@ -1,6 +1,6 @@
 extends Control
 
-
+@export var title:AudioStream
 @export var baby_cry:AudioStream
 @export var baby_laugh:AudioStream
 
@@ -19,6 +19,7 @@ extends Control
 
 
 func _ready() -> void:
+	MusicPlayer.play_bgm(title)
 	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)
 	start_button.pressed.connect(on_start_pressed)

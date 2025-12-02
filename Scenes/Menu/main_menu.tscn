@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=13 format=3 uid="uid://ddso5ahhkhihv"]
 
 [ext_resource type="AudioStream" uid="uid://doqdvvadvyw18" path="res://assets/sfx/baby_cry.mp3" id="2_1di0l"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://b8k6uso07vsop" path="res://Scenes/Menu/thanks.gd" id="5_gpijq"]
 [ext_resource type="PackedScene" uid="uid://dyewngv8fjxvk" path="res://Scenes/UI/setting_conpoment.tscn" id="5_pn3xf"]
 [ext_resource type="Theme" uid="uid://cgyyou5obo2l" path="res://resources/tres/main_theme.tres" id="10_w1xia"]
+[ext_resource type="AudioStream" uid="uid://dyyxwbucdpk8c" path="res://assets/music/title.mp3" id="11_nbh3q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gpijq"]
 shader = ExtResource("5_ab7fb")
@@ -39,6 +40,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_pn3xf")
+title = ExtResource("11_nbh3q")
 baby_cry = ExtResource("2_1di0l")
 baby_laugh = ExtResource("3_w1xia")
 main_scene = "res://Scenes/Main/main.tscn"
@@ -211,8 +213,8 @@ theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
-text = "[font_size={40}]Shader:[/font_size][url]https://godotshaders.com/[/url]           [font_size={40}]SFX:[/font_size][url]https://freesound.org//[/url]
-[font_size={40}]Music:[/font_size][url]https://xurai.itch.io/lucidpack[/url]"
+text = "[font_size={40}]Shader:[/font_size][url]https://godotshaders.com/[/url]       [font_size={40}]SFX:[/font_size][url]https://pixabay.com/sound-effects/[/url]
+[font_size={40}]Music:[/font_size][url]https://pixabay.com/[/url]"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2

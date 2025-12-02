@@ -10,6 +10,7 @@ const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.t
 @onready var point_light_2d: PointLight2D = $Body/PointLight2D
 @onready var hurt_box: Area2D = $Body/HurtBox
 @onready var particles_manager: Node2D = $ParticlesManager
+@onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $AudioStreamPlayer2D2
 
 @export var start_index:int
 @export var follow_points:Array[Node2D]
@@ -67,19 +68,21 @@ func _physics_process(delta: float) -> void:
 					if attack_timer > attack_cooldown:
 						attack_timer = 0
 						var fire_ball := FireBall.instantiate()
-						fire_ball.global_position = global_position
+						fire_ball.global_position = global_position-Vector2(0,60)
 						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
 						get_parent().add_child(fire_ball)
 			else:
 				global_position = global_position.lerp(next_point.global_position, delta * 6)
 				animated_sprite_2d.play("fly_dash")
 				if animated_sprite_2d.position != Vector2(19,15):
+					audio_stream_player_2d_2.play()
 					animated_sprite_2d.position = Vector2(19,15)
 				attack_timer = 0
 			
 		
 
 func hurt() -> void:
+	$AudioStreamPlayer2D.play()
 	current_hp -= 1
 	if current_hp == 4:
 		half_hp.emit()
@@ -88,6 +91,7 @@ func hurt() -> void:
 		i.emitting = true
 
 func on_hurtbox_entered(_body:Player) -> void:
+	$AudioStreamPlayer2D.play()
 	_body.add_dash()
 	set_physics_process(false)
 	start_index += 1

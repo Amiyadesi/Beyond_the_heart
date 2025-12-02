@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=3 uid="uid://br43ptpui8ikh"]
+[gd_scene load_steps=65 format=3 uid="uid://br43ptpui8ikh"]
 
 [ext_resource type="Script" uid="uid://733tdi1nebyt" path="res://Scenes/Character/Player/player.gd" id="1_txux2"]
 [ext_resource type="PackedScene" uid="uid://d2rbvicytbhk" path="res://Scenes/Bridges/bounce_bridge.tscn" id="2_y3ynm"]
@@ -12,10 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://crb1kffot5bhh" path="res://Scenes/Bridges/fly_bridge.tscn" id="5_lyrwg"]
 [ext_resource type="Script" uid="uid://uwejqu23s34n" path="res://state/state_machine.gd" id="8_b5mud"]
 [ext_resource type="Texture2D" uid="uid://bs87ofkpnql2m" path="res://Scenes/Character/Enemy/black_player/idle.tres" id="9_gv4m8"]
-[ext_resource type="Texture2D" uid="uid://bd2lhl38hlvo5" path="res://assets/player/zhujue_luodi-Sheet.png" id="13_4tefb"]
+[ext_resource type="Texture2D" uid="uid://d0hc34u3mvi6n" path="res://assets/player/zhujue_luodi-Sheet.png" id="13_4tefb"]
 [ext_resource type="Texture2D" uid="uid://c3rhh771uflgv" path="res://assets/player/zhujue_chongci1-Sheet.png" id="14_hnqeb"]
 [ext_resource type="Texture2D" uid="uid://cco6r8i271afj" path="res://assets/player/zhujue_chongci-Sheet.png" id="15_8okdc"]
-[ext_resource type="Texture2D" uid="uid://cpl61ppqhmdw5" path="res://assets/player/player_normalize/zhujue_luodi-Sheet.png" id="15_bb8ef"]
+[ext_resource type="Texture2D" uid="uid://dtm81xqxmegdx" path="res://assets/player/player_normalize/zhujue_luodi-Sheet.png" id="15_bb8ef"]
 [ext_resource type="Texture2D" uid="uid://b6dmql3snesr" path="res://assets/player/zhujue_chongci2-Sheet.png" id="16_wdcps"]
 [ext_resource type="Texture2D" uid="uid://c2jblvm5hpaol" path="res://assets/player/player_normalize/zhujue_chongci1-Sheet.png" id="17_dw5p0"]
 [ext_resource type="Texture2D" uid="uid://daqp6mlki0dpd" path="res://assets/player/zhujue_xialuo-Sheet.png" id="17_q2jih"]
@@ -78,10 +78,28 @@ tracks/2/keys = {
 "update": 1,
 "values": [ExtResource("9_gv4m8")]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5, 9)]
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gv4m8"]
+load_path = "res://.godot/imported/zhujue_luodi-Sheet.png-5e4d8a73a93766059d1738d9d9c618a5.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nk55i"]
+load_path = "res://.godot/imported/zhujue_luodi-Sheet.png-b93d74ebe74a9d794b8b40e021aedbb5.ctex"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_7vb7m"]
-diffuse_texture = ExtResource("13_4tefb")
-normal_texture = ExtResource("15_bb8ef")
+diffuse_texture = SubResource("CompressedTexture2D_gv4m8")
+normal_texture = SubResource("CompressedTexture2D_nk55i")
 
 [sub_resource type="Animation" id="Animation_5mjde"]
 resource_name = "dash_charge"
@@ -439,6 +457,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(-10, 9), Vector2(-5, 9)]
 }
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_vm4oo"]

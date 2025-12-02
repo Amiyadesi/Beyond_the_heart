@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bvm2jtlj3vyv3" path="res://Scenes/Stage/stage_2.gd" id="1_f8kco"]
 [ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="2_3sdc0"]
-[ext_resource type="AudioStream" uid="uid://bg3ljb5yk6amw" path="res://assets/music/133_loop.mp3" id="2_f8kco"]
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="2_huch1"]
+[ext_resource type="AudioStream" uid="uid://wpi2uh3o1rej" path="res://assets/music/Stage2.mp3" id="2_ocuqe"]
 [ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="3_68qmd"]
 [ext_resource type="Texture2D" uid="uid://dfci3kxm3l44h" path="res://assets/bg_and_tiles/beijing2.png" id="3_pwohs"]
 [ext_resource type="Texture2D" uid="uid://mpyosjmraym6" path="res://assets/bg_and_tiles/beijing3.png" id="4_huch1"]
@@ -224,7 +224,7 @@ dialogue_area = [NodePath("DialoguePoints/DialogueArea"), NodePath("DialoguePoin
 dialogue_count = 6
 start_emotion = 2
 current_npc = NodePath("Npc")
-stage_bgm = ExtResource("2_f8kco")
+stage_bgm = ExtResource("2_ocuqe")
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("2_huch1")]
 layer = -1
@@ -450,6 +450,7 @@ position = Vector2(6720, 360)
 [node name="Door2" parent="." instance=ExtResource("7_huch1")]
 position = Vector2(6720, 420)
 
+[connection signal="body_entered" from="ChecksPointParent/CheckPoint3" to="." method="_on_check_point_3_body_entered"]
 [connection signal="pressed" from="Button" to="BrickGenerater" method="_on_button_pressed"]
 [connection signal="pressed" from="Button" to="Door" method="_on_button_pressed"]
 [connection signal="pressed" from="Button" to="Door2" method="_on_button_pressed"]

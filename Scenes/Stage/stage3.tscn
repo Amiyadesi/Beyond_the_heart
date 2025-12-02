@@ -1,6 +1,7 @@
-[gd_scene load_steps=29 format=4 uid="uid://ck0qtn1lsvqe4"]
+[gd_scene load_steps=30 format=4 uid="uid://ck0qtn1lsvqe4"]
 
 [ext_resource type="Script" uid="uid://cba0ogu1mvjdo" path="res://Scenes/Stage/stage_3.gd" id="1_r460l"]
+[ext_resource type="AudioStream" uid="uid://b0sppppcb36dc" path="res://assets/music/Stage3 1-3.mp3" id="2_5p1dj"]
 [ext_resource type="Texture2D" uid="uid://bm22lllshywgp" path="res://assets/tiles/2beijing_1.png" id="2_ycy0w"]
 [ext_resource type="Texture2D" uid="uid://wwh5tsyflcre" path="res://assets/tiles/2beijing_2.png" id="3_5p1dj"]
 [ext_resource type="Texture2D" uid="uid://c2r40vgogp8q6" path="res://assets/tiles/2beijing_3.png" id="4_sis2g"]
@@ -87,6 +88,7 @@ dialogue_area = [NodePath("DialogueParents/DialogueArea")]
 dialogue_count = 7
 start_emotion = 1
 current_npc = NodePath("Npc")
+stage_bgm = ExtResource("2_5p1dj")
 
 [node name="FakeBg" type="Node2D" parent="."]
 position = Vector2(5220, 300)
@@ -423,8 +425,6 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(30, -30)
 scale = Vector2(0.5, 0.5)
 
-[connection signal="body_entered" from="CheckPoints/CheckPoint" to="." method="_on_check_point_body_entered"]
-[connection signal="body_entered" from="CheckPoints/CheckPoint2" to="." method="_on_check_point_body_entered"]
 [connection signal="body_entered" from="CheckPoints/CheckPoint3" to="." method="_on_check_point_body_entered"]
 [connection signal="body_entered" from="CheckPoints/CheckPoint4" to="." method="_on_check_point_body_entered"]
 [connection signal="body_entered" from="DelusionParents/Delusion" to="DoorParents/Door" method="_on_button_pressed"]

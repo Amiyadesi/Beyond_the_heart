@@ -1,6 +1,6 @@
 extends BaseStage
 
-
+const Staeg2_4Music := preload("res://assets/music/Stage2_4.mp3")
 
 @export var push_speed:float
 
@@ -31,3 +31,7 @@ func on_timestop_body_entered(body:Node2D) -> void:
 	Global.player.no_gravity = true
 	current_npc.action()
 	time_stop_area.queue_free()
+
+
+func _on_check_point_3_body_entered(body: Node2D) -> void:
+	MusicPlayer.play_bgm(Staeg2_4Music)
