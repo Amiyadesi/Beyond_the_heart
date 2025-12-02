@@ -9,6 +9,7 @@ const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.t
 @onready var hurt_box: Area2D = $Body/HurtBox
 @onready var particles_manager: Node2D = $ParticlesManager
 
+@export var start_index:int
 @export var follow_points:Array[Node2D]
 @export var attack_cooldown:float = 3.0
 @export var attack_speed:float = 800
@@ -42,8 +43,8 @@ func change_animate(ani_name:String) -> void:
 func _physics_process(delta: float) -> void:
 	if is_start:
 		if follow_points.size() != 0:
-			var next_point = follow_points.front()
-			if global_position.is_equal_approx(next_point.global_position):
+			var next_point = follow_points[start_index]
+			if next_point != null && global_position.is_equal_approx(next_point.global_position):
 				
 				animated_sprite_2d.play("fly_idle")
 				if follow_points.size() > 1:
@@ -64,7 +65,7 @@ func _physics_process(delta: float) -> void:
 						fire_ball.global_position = global_position
 						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
 						get_parent().add_child(fire_ball)
-			else:
+			elif next_point != null:
 				global_position = global_position.lerp(next_point.global_position, delta * 6)
 				animated_sprite_2d.play("fly_dash")
 				attack_timer = 0
@@ -80,9 +81,7 @@ func hurt() -> void:
 func on_hurtbox_entered(_body:Player) -> void:
 	_body.add_dash()
 	set_physics_process(false)
-	follow_points.reverse()
-	follow_points.pop_back()
-	follow_points.reverse()
+	start_index += 1
 	var particles :Array = particles_manager.get_children()
 	for i in particles:
 		i.emitting = true

@@ -1,10 +1,10 @@
 [gd_scene load_steps=29 format=4 uid="uid://ck0qtn1lsvqe4"]
 
 [ext_resource type="Script" uid="uid://cba0ogu1mvjdo" path="res://Scenes/Stage/stage_3.gd" id="1_r460l"]
-[ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="2_v732y"]
-[ext_resource type="Texture2D" uid="uid://dfci3kxm3l44h" path="res://assets/bg_and_tiles/beijing2.png" id="3_r460l"]
-[ext_resource type="Texture2D" uid="uid://mpyosjmraym6" path="res://assets/bg_and_tiles/beijing3.png" id="4_xy0lw"]
-[ext_resource type="Texture2D" uid="uid://cv8pqp7i37jm6" path="res://assets/bg_and_tiles/beijing4.png" id="5_hk2ub"]
+[ext_resource type="Texture2D" uid="uid://bm22lllshywgp" path="res://assets/tiles/2beijing_1.png" id="2_ycy0w"]
+[ext_resource type="Texture2D" uid="uid://wwh5tsyflcre" path="res://assets/tiles/2beijing_2.png" id="3_5p1dj"]
+[ext_resource type="Texture2D" uid="uid://c2r40vgogp8q6" path="res://assets/tiles/2beijing_3.png" id="4_sis2g"]
+[ext_resource type="Texture2D" uid="uid://b8cvff58a4dg5" path="res://assets/tiles/2beijing_4.png" id="5_vnxol"]
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="6_ow2au"]
 [ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="9_0frlw"]
 [ext_resource type="SpriteFrames" uid="uid://dnowlviw2bqg" path="res://Scenes/Npc/Creep/creep.tres" id="9_3kgcl"]
@@ -89,64 +89,60 @@ start_emotion = 1
 current_npc = NodePath("Npc")
 
 [node name="FakeBg" type="Node2D" parent="."]
-position = Vector2(1380, 0)
+position = Vector2(5220, 300)
 
-[node name="Beijing1" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("2_v732y")
-centered = false
+[node name="2Beijing1" type="Sprite2D" parent="FakeBg"]
+texture = ExtResource("2_ycy0w")
 
-[node name="Beijing2" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("3_r460l")
-centered = false
+[node name="2Beijing2" type="Sprite2D" parent="FakeBg"]
+texture = ExtResource("3_5p1dj")
 
-[node name="Beijing3" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("4_xy0lw")
-centered = false
+[node name="2Beijing3" type="Sprite2D" parent="FakeBg"]
+texture = ExtResource("4_sis2g")
 
-[node name="Beijing4" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("5_hk2ub")
-centered = false
+[node name="2Beijing4" type="Sprite2D" parent="FakeBg"]
+texture = ExtResource("5_vnxol")
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("6_ow2au")]
 layer = -1
 
 [node name="SkyLayer" parent="ParallaxBackground" index="0"]
-position = Vector2(0, -720)
+position = Vector2(-420, -900)
+motion_scale = Vector2(0.1, 0.5)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/SkyLayer" index="0"]
-texture = ExtResource("2_v732y")
+texture = ExtResource("2_ycy0w")
 
 [node name="SunLayer" parent="ParallaxBackground" index="1"]
-position = Vector2(0, -720)
+position = Vector2(-420, -900)
+motion_scale = Vector2(0.2, 0.5)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/SunLayer" index="0"]
-texture = ExtResource("3_r460l")
+texture = ExtResource("3_5p1dj")
 
 [node name="CloudsLayer" parent="ParallaxBackground" index="2"]
-position = Vector2(0, -720)
+position = Vector2(-420, -900)
+motion_scale = Vector2(0.3, 0.5)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/CloudsLayer" index="0"]
-texture = ExtResource("4_xy0lw")
+texture = ExtResource("4_sis2g")
 
 [node name="TreesBackLayer" parent="ParallaxBackground" index="3"]
-position = Vector2(0, -720)
+position = Vector2(-420, -900)
+motion_scale = Vector2(0.6, 0.5)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/TreesBackLayer" index="0"]
-texture = ExtResource("5_hk2ub")
+texture = ExtResource("5_vnxol")
 
 [node name="TreesFrontLayer" parent="ParallaxBackground" index="4"]
-position = Vector2(0, -720)
+position = Vector2(0, -240)
 
 [node name="GroundLayer" parent="ParallaxBackground" index="5"]
-position = Vector2(0, -720)
+position = Vector2(0, -240)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground"]
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)

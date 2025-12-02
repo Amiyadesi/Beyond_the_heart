@@ -60,6 +60,8 @@ func _process(delta: float) -> void:
 		mouse_cell_pos = Vector2i(get_global_mouse_position()/BRIDGE_SIZE)
 		if mouse_cell_pos.x < 0:
 			mouse_cell_pos.x -= 1 
+		if mouse_cell_pos.y < 0:
+			mouse_cell_pos.y -= 1
 		var base_pos = mouse_cell_pos*BRIDGE_SIZE.x
 		fack_bridge.global_position = base_pos
 		fack_bridge.texture = ui.get_select_bridge().get_texture()

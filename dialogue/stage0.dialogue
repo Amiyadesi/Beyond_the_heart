@@ -8,7 +8,7 @@ if current_npc.current_count == 0:
 	旁白: 据家属报道,Lucien近期时常出现极端情绪，时而狂躁，时而抑郁.
 	旁白: 确认...已进入患者的"内心拟象空间".
 	旁白: 放心,Anchor,我会在外协助你脱离可能的风险.
-	Lucien: "...有人来了..."
+	Lucien: [do current_balloon.change_texture("SW")]"...有人来了..."
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
 	do Global.main.divider_half()

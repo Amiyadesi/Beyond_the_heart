@@ -8,9 +8,8 @@ func _ready() -> void:
 	tween.tween_property(self,"global_position",global_position+Vector2(0,10),.5)
 	tween.tween_property(self,"global_position",global_position+Vector2(0,-10),.5)
 
-func on_body_entered(body: Character) -> void:
-	if body.has_method("add_dash"):
-		body.add_dash()
+func on_body_entered(body: Player) -> void:
+	body.add_dash()
 	exit()
 
 

@@ -8,6 +8,7 @@ signal dialogue_end(id:String)
 var star:int
 var current_npc:Npc
 var current_stage:BaseStage
+var current_balloon: Balloon
 
 func dialogue_st(id:String, is_pause:bool=true) -> void:
 	dialogue_start.emit(id,is_pause)

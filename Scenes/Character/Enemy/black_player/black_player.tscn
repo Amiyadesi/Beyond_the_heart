@@ -77,7 +77,7 @@ scale_max = 2.0
 scale_curve = SubResource("CurveTexture_fp5qo")
 color_ramp = SubResource("GradientTexture1D_q2jih")
 
-[node name="BlackPlayer" type="CharacterBody2D"]
+[node name="BlackPlayer" type="CharacterBody2D" groups=["Can_Save"]]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_k3hka")

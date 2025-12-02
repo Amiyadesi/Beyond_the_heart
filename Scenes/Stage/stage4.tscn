@@ -68,16 +68,17 @@ size = Vector2(20, 300)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3o6fj"]
 size = Vector2(20, 600)
 
-[node name="stage4" type="Node2D" node_paths=PackedStringArray("current_npc")]
+[node name="stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_2gldb")
 before_boss_dialogue_count = 1
+dialogue_area = [NodePath("DialogueParents/DialogueArea")]
 dialogue_count = 99
 start_emotion = 1
 current_npc = NodePath("BlackPlayer")
 
 [node name="BlackPlayer" parent="." node_paths=PackedStringArray("follow_points") instance=ExtResource("2_3eaiw")]
 position = Vector2(1680, -540)
-follow_points = [NodePath("../BossPath/Node2D"), NodePath("../BossPath/Node2D2"), NodePath("../BossPath/Node2D3"), NodePath("../BossPath/Node2D4")]
+follow_points = [NodePath("../BossPath/Node2D"), NodePath("../BossPath/Node2D2"), NodePath("../BossPath/Node2D3"), NodePath("../BossPath/Node2D4"), NodePath("../BossPath/Node2D5"), NodePath("../BossPath/Node2D6"), NodePath("../BossPath/Node2D7"), NodePath("../BossPath/Node2D8"), NodePath("../BossPath/Node2D9"), NodePath("../BossPath/Node2D10"), NodePath("../BossPath/Node2D11"), NodePath("../BossPath/Node2D12"), NodePath("../BossPath/Node2D13")]
 npc_id = "4"
 dialogue_resource = ExtResource("3_c6761")
 sprite_frames = ExtResource("4_1onhf")
@@ -324,7 +325,7 @@ position = Vector2(1560, 30)
 shape = SubResource("RectangleShape2D_3u8cs")
 
 [node name="CheckPoint2" parent="CheckPointsParents" instance=ExtResource("13_pv2w0")]
-position = Vector2(3510, 150)
+position = Vector2(3540, 150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint2"]
 shape = SubResource("RectangleShape2D_3u8cs")

@@ -1,7 +1,9 @@
 extends CanvasLayer
+class_name Balloon
 
 
 const DIALOGUE_PITCHES = {
+	Creep = 1.1,
 	Anchor = 0.9, 
 	Lucien = 0.8,
 	旁白 = 1.0,
@@ -10,15 +12,30 @@ const DIALOGUE_PITCHES = {
 const DIALOGUE_NAME_POS = {
 	Anchor = Vector2(16,9),
 	Lucien = Vector2(-26,6),
+	Creep = Vector2(-26,6),
 	旁白 = Vector2(32,3),
 }
 
 const DIALOGUE_TEXTURE = {
-	Anchor = preload("res://assets/dialogue/Anchor.png"),
-	Lucien = preload("res://assets/dialogue/Lucien.png")
+	Anchor = {
+		BS = preload("res://assets/dialogue/Anchor.png"),
+		JY = preload("res://assets/dialogue/Anchor/Anchor_jy.png"),
+		O = preload("res://assets/dialogue/Anchor/Anchor_O.png"),
+		Wink = preload("res://assets/dialogue/Anchor/Anchor_Wink.png")
+		},
+	Lucien = {
+		BS = preload("res://assets/dialogue/Lucien.png"),
+		JY = preload("res://assets/dialogue/L/L_jy.png"),
+		KZ = preload("res://assets/dialogue/L/L_kz.png"),
+		SW = preload("res://assets/dialogue/L/L_sw.png"),
+		ZM = preload("res://assets/dialogue/L/L_zm.png")
+		},
+	Creep = {
+		BS = preload("res://assets/dialogue/C-basic.png")
+	}
 }
 
-const DIALOGUE_BG_TEXTRUE = {
+const DIALOGUE_BG_TEXTURE = {
 	Anchor = {
 		BG = preload("res://assets/dialogue/zhujue_duihua.png"),
 		NAME = preload("res://assets/dialogue/zhujue_mingzi.png"),
@@ -59,6 +76,7 @@ var temporary_game_states: Array = []
 
 var is_waiting_for_input: bool = false
 
+var current_str:String
 
 var dialogue_line: DialogueLine:
 	set(next_dialogue_line):
@@ -67,7 +85,6 @@ var dialogue_line: DialogueLine:
 			return
 
 		is_waiting_for_input = false
-
 
 		for child in responses_menu.get_children():
 			responses_menu.remove_child(child)
@@ -80,7 +97,11 @@ var dialogue_line: DialogueLine:
 		if dialogue_line.character.is_empty():
 			character_portrait.texture = null
 		else:
-			character_portrait.texture = DIALOGUE_TEXTURE.get(dialogue_line.character, null)
+			var current_character_texture:Dictionary = DIALOGUE_TEXTURE.get(dialogue_line.character, {})
+			if current_str == "":
+				character_portrait.texture = current_character_texture.get("BS",null)
+			else:
+				character_portrait.texture = current_character_texture.get(current_str,current_character_texture.get("BS",null))
 
 		dialogue_label.modulate.a = 0
 		dialogue_label.custom_minimum_size.x = dialogue_label.get_parent().size.x - 1
@@ -126,7 +147,7 @@ var dialogue_line: DialogueLine:
 func _ready() -> void :
 	response_template.hide()
 	balloon.hide()
-
+	DialogHandler.current_balloon = self
 	dialogue_label.meta_clicked.connect( func(meta): OS.shell_open(str(meta)))
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
@@ -144,22 +165,29 @@ func start(dialogue_resource: DialogueResource, title: String, extra_game_states
 	self.dialogue_line = await resource.get_next_dialogue_line(title, temporary_game_states)
 	if dialogue_line != null:
 		change_balloon_visual()
-	
+
+func change_texture(_str:String) -> void:
+	current_str = _str
+	var current_character_texture :Dictionary = DIALOGUE_TEXTURE.get(dialogue_line.character,{}) 
+	if !current_character_texture.is_empty():
+		var texture = current_character_texture.get(_str,null)
+		if texture != null:
+			character_portrait.texture = texture
+
 
 func change_balloon_visual() -> void:
 	if dialogue_line.character in ["Anchor","旁白"]:
 		change_haeding(Vector2.RIGHT)
-	elif dialogue_line.character == "Lucien":
+	elif dialogue_line.character in ["Lucien", "Creep"]:
 		change_haeding(Vector2.LEFT)
-	var dic :Dictionary = DIALOGUE_BG_TEXTRUE.get(dialogue_line.character,{})
+	var dic :Dictionary = DIALOGUE_BG_TEXTURE.get(dialogue_line.character,{})
 	if !dic.is_empty():
 		bg_texture.texture = dic.get("BG",null)
 		name_texture.texture = dic.get("NAME",null)
 		head_texture.texture = dic.get("HEAD",null)
 	character_label.position = DIALOGUE_NAME_POS.get(dialogue_line.character, Vector2.ZERO)
-	var texture :Texture2D= DIALOGUE_TEXTURE.get(dialogue_line.character, null)
-	if texture != null:
-		character_portrait.texture = texture
+
+
 
 func next(next_id: String) -> void :
 	self.dialogue_line = await resource.get_next_dialogue_line(next_id, temporary_game_states)

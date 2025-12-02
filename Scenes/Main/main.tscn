@@ -1,18 +1,13 @@
-[gd_scene load_steps=26 format=3 uid="uid://dsekjwh6ip5pc"]
+[gd_scene load_steps=21 format=3 uid="uid://dsekjwh6ip5pc"]
 
 [ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/Main/main.gd" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://bb87458onlh5t" path="res://Scenes/Main/stage_manager.gd" id="2_b3802"]
 [ext_resource type="PackedScene" uid="uid://dkig6wtuhkv4l" path="res://Scenes/Main/divider_line.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://ey4w23h8n0qk" path="res://Scenes/Main/sub_viewport.gd" id="7_hptm8"]
-[ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="7_tdwxr"]
-[ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="8_4o5wv"]
 [ext_resource type="Script" uid="uid://cxg45a8cavanl" path="res://Scenes/Main/npc_camera.gd" id="8_ynf5e"]
-[ext_resource type="Texture2D" uid="uid://dfci3kxm3l44h" path="res://assets/bg_and_tiles/beijing2.png" id="9_4a3kt"]
 [ext_resource type="Script" uid="uid://t447cl6igoq" path="res://Scenes/Main/viewport_texture.gd" id="9_hptm8"]
-[ext_resource type="Texture2D" uid="uid://mpyosjmraym6" path="res://assets/bg_and_tiles/beijing3.png" id="10_ifk88"]
 [ext_resource type="Script" uid="uid://cnntl68qsan3g" path="res://Scenes/Main/line_manager.gd" id="11_6iyac"]
-[ext_resource type="Texture2D" uid="uid://cv8pqp7i37jm6" path="res://assets/bg_and_tiles/beijing4.png" id="11_8sujb"]
 [ext_resource type="PackedScene" uid="uid://dyewngv8fjxvk" path="res://Scenes/UI/setting_conpoment.tscn" id="11_koken"]
 [ext_resource type="Script" uid="uid://x2qfafdigxee" path="res://conpoments/animate_line.gd" id="12_fdnlq"]
 [ext_resource type="Shader" uid="uid://bj0advjqurg3n" path="res://resources/shader/vignette.gdshader" id="12_koken"]
@@ -40,6 +35,7 @@ script = ExtResource("1_jjvhh")
 
 [node name="StageManager" type="Node2D" parent="."]
 script = ExtResource("2_b3802")
+debug = true
 debug_stage_name = "stage4"
 
 [node name="BgmPlayer" type="AudioStreamPlayer" parent="StageManager"]
@@ -73,46 +69,6 @@ script = ExtResource("7_hptm8")
 position = Vector2(1696, 426)
 limit_bottom = 720
 script = ExtResource("8_ynf5e")
-
-[node name="ParallaxBackground" parent="SubLayer/SubViewportContainer/SubViewport" instance=ExtResource("7_tdwxr")]
-layer = -1
-
-[node name="SkyLayer" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground" index="0"]
-position = Vector2(0, -720)
-motion_mirroring = Vector2(1280, 720)
-
-[node name="Sprite2D" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground/SkyLayer" index="0"]
-texture = ExtResource("8_4o5wv")
-
-[node name="SunLayer" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground" index="1"]
-position = Vector2(0, -720)
-motion_mirroring = Vector2(1280, 720)
-
-[node name="Sprite2D" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground/SunLayer" index="0"]
-texture = ExtResource("9_4a3kt")
-
-[node name="CloudsLayer" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground" index="2"]
-position = Vector2(0, -720)
-motion_mirroring = Vector2(1280, 720)
-
-[node name="Sprite2D" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground/CloudsLayer" index="0"]
-texture = ExtResource("10_ifk88")
-
-[node name="TreesBackLayer" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground" index="3"]
-position = Vector2(0, -720)
-motion_mirroring = Vector2(1280, 720)
-
-[node name="Sprite2D" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground/TreesBackLayer" index="0"]
-texture = ExtResource("11_8sujb")
-
-[node name="TreesFrontLayer" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground" index="4"]
-position = Vector2(0, -720)
-
-[node name="GroundLayer" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground" index="5"]
-position = Vector2(0, -720)
-
-[node name="CanvasModulate" type="CanvasModulate" parent="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground"]
-color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="TextureRect" type="TextureRect" parent="SubLayer"]
 offset_left = 650.0
@@ -201,5 +157,3 @@ shape = SubResource("RectangleShape2D_2ok46")
 [connection signal="hidden" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/TextureRect" method="_on_divider_line_position_change"]
-
-[editable path="SubLayer/SubViewportContainer/SubViewport/ParallaxBackground"]

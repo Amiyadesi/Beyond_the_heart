@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dgfboho0yj6vi" path="res://Scenes/Stage/stage_organ/spike_block.gd" id="1_opl2r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2yq7d"]
-size = Vector2(45, 45)
+size = Vector2(30, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cou47"]
 size = Vector2(60, 60)
@@ -17,7 +17,6 @@ position = Vector2(30, 30)
 shape = SubResource("RectangleShape2D_2yq7d")
 
 [node name="Area2D" type="Area2D" parent="."]
-collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
