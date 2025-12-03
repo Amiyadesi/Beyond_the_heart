@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=40 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
@@ -142,11 +142,13 @@ region = Rect2(160, 0, 72, 92)
 atlas = ExtResource("22_1d886")
 region = Rect2(384, 0, 80, 96)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lodxs"]
+size = Vector2(20, 600)
+
 [node name="Stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_2gldb")
 main_menu = "res://Scenes/Menu/main_menu.tscn"
 before_boss_dialogue_count = 2
-push_speed = null
 dialogue_area = [NodePath("DialogueParents/DialogueArea5"), NodePath("DialogueParents/DialogueArea"), NodePath("DialogueParents/DialogueArea2"), NodePath("DialogueParents/DialogueArea3"), NodePath("DialogueParents/DialogueArea4")]
 dialogue_count = 99
 start_emotion = 1
@@ -814,6 +816,15 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(5220, -1020)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-30, 60)
+shape = SubResource("RectangleShape2D_lodxs")
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]

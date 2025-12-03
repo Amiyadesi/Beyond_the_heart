@@ -13,11 +13,13 @@ const Transiton := preload("res://Scenes/UI/TransitionScene.tscn")
 @onready var fake_brick: StaticBody2D = $FakeBrick
 @onready var node_2d: Node2D = $Node2D
 @onready var phase_2: Node2D = $phase2
+@onready var area_2d: Area2D = $Area2D
 
 func _ready() -> void:
 	super._ready()
 	Global.main.sub_layer.visible = false
 	Global.main.ui.visible = false
+	area_2d.body_entered.connect(on_tmpe_entered.unbind(1))
 
 func show_sprite(index:int) -> void:
 	var tween = create_tween()
@@ -81,13 +83,14 @@ func _on_check_point_4_body_entered(body: Player) -> void:
 	current_npc.start_index = 12
 	await get_tree().create_timer(.7).timeout
 	Global.player.velocity = Vector2.RIGHT * push_speed
-	await get_tree().create_timer(.2).timeout
+	
+	
+	
+func on_tmpe_entered() -> void:
 	fake_brick.visible = true
 	fake_brick_2.visible = true
 	fake_brick.process_mode = Node.PROCESS_MODE_INHERIT
 	fake_brick_2.process_mode = Node.PROCESS_MODE_INHERIT
-	
-
 
 func _on_check_point_3_body_entered(body: Node2D) -> void:
 	current_npc.change_emotion(Npc.Emotion.MANIA)
