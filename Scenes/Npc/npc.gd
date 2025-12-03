@@ -34,6 +34,7 @@ var current_count: int = 0
 
 
 func _ready() -> void:
+	animated_sprite_2d.scale = custom_scale
 	animated_sprite_2d.sprite_frames = sprite_frames
 	animated_sprite_2d.play(start_animation)
 	#animated_sprite_2d.material = DissolveShader.duplicate(true)
@@ -52,7 +53,6 @@ func change_animate(ani_name:String) -> void:
 		await animated_sprite_2d.animation_finished
 
 func _physics_process(delta: float) -> void:
-	set_heading()
 	velocity += get_gravity() * delta
 	if is_on_floor():
 		velocity = Vector2.ZERO
@@ -60,9 +60,9 @@ func _physics_process(delta: float) -> void:
 func set_heading() -> void :
 	if Global.player != null:
 		var direction : = (Global.player.global_position - global_position).normalized()
-		if direction.x > 0:
+		if direction.x < 0:
 			body.scale.x = custom_scale.x
-		elif direction.x < 0:
+		elif direction.x > 0:
 			body.scale.x = - custom_scale.x
 
 func change_emotion(emo: Emotion) -> void:

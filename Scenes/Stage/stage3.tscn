@@ -461,8 +461,6 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(30, -30)
 scale = Vector2(0.5, 0.5)
 
-[connection signal="body_entered" from="CheckPoints/CheckPoint3" to="." method="_on_check_point_body_entered"]
-[connection signal="body_entered" from="CheckPoints/CheckPoint4" to="." method="_on_check_point_body_entered"]
 [connection signal="body_entered" from="DelusionParents/Delusion" to="DoorParents/Door" method="_on_button_pressed"]
 [connection signal="body_entered" from="DelusionParents/Delusion4" to="DoorParents/Door2" method="_on_button_pressed"]
 [connection signal="body_entered" from="DelusionParents/Delusion5" to="DoorParents/Door8" method="_on_button_pressed"]

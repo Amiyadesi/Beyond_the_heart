@@ -1,30 +1,67 @@
 extends BaseStage
 
+const Transiton := preload("res://Scenes/UI/TransitionScene.tscn")
+
+@export var main_menu:String
 @export var before_boss_dialogue_count:int
-@export var push_speed:float = 600
+@export var push_speed:float = 1200
 
 @onready var spike_43: Area2D = $BossRoomSpike/Spike43
 @onready var spike_44: Area2D = $BossRoomSpike/Spike44
 @onready var boss_room_spike: Node2D = $BossRoomSpike
 @onready var fake_brick_2: StaticBody2D = $FakeBrick2
 @onready var fake_brick: StaticBody2D = $FakeBrick
+@onready var node_2d: Node2D = $Node2D
 @onready var phase_2: Node2D = $phase2
+
+func _ready() -> void:
+	super._ready()
+	Global.main.sub_layer.visible = false
+	Global.main.ui.visible = false
+
+func show_sprite(index:int) -> void:
+	var tween = create_tween()
+	tween.tween_property(node_2d.get_child(index),"modulate:a",1,.3)
+	await tween.finished
+
+func _process(delta: float) -> void:
+	if Global.player.global_position.distance_squared_to($FakeBg.global_position) < pow(640,2):
+		$FakeBg.queue_free()
+		set_process(false)
+
+func queue_free_sprite() -> void:
+	var tween = create_tween()
+	tween.tween_property(node_2d,"modulate:a",0,.3)
+	await tween.finished
+	node_2d.queue_free()
 
 func on_dialogue_end() -> void:
 	super.on_dialogue_end()
-	Global.camera.top_level = false
-	Global.camera.offset = Vector2.ZERO
-	if current_count == before_boss_dialogue_count:
+	if current_count == 1:
+		$ColorRect.queue_free()
+		Global.main.sub_layer.visible = true
+		Global.main.ui.visible = true
+	elif current_count == before_boss_dialogue_count:
 		current_npc.red_temp()
 		Global.player.is_dead = false
+		Global.camera.top_level = false
+		Global.camera.offset = Vector2.ZERO
+	elif current_count == 6:
+		var trasition :Transition= Transiton.instantiate()
+		trasition.next_scene_path = main_menu
+		add_child(trasition)
 
 func delete_dialogue_area(count: int) -> void:
+	Global.main.sub_layer.visible = true
+	Global.main.ui.visible = true
 	super.delete_dialogue_area(count)
 	current_npc.change_animate("cower_change_idle")
 	current_npc.red_temp()
-	await get_tree().create_timer(.6).timeout
-	Global.camera.top_level = false
-	Global.camera.offset = Vector2.ZERO
+	$ColorRect.queue_free()
+	if count >= 2:
+		await get_tree().create_timer(.7).timeout
+		Global.camera.top_level = false
+		Global.camera.offset = Vector2.ZERO
 	
 
 
@@ -40,9 +77,11 @@ func _on_check_point_4_body_entered(body: Player) -> void:
 	body.max_energy = 1
 	body.current_energy = body.max_energy
 	current_npc.change_emotion(Npc.Emotion.DEPRESSED)
+	current_npc.hurt_box.queue_free()
 	current_npc.start_index = 12
+	await get_tree().create_timer(.7).timeout
 	Global.player.velocity = Vector2.RIGHT * push_speed
-	await get_tree().create_timer(.3).timeout
+	await get_tree().create_timer(.2).timeout
 	fake_brick.visible = true
 	fake_brick_2.visible = true
 	fake_brick.process_mode = Node.PROCESS_MODE_INHERIT
@@ -61,10 +100,9 @@ func _on_black_player_half_hp() -> void:
 	spike_43.monitoring = true
 	spike_44.monitoring = true
 	for i:Node2D in boss_room_spike.get_children():
-		var tween = create_tween()
-		tween.tween_property(i,"global_position", global_position+Vector2.UP.rotated(i.rotation)*60,.3)
+		i.move_up()
+	phase_2.visible = true
 	for i:Area2D in phase_2.get_children():
-		i.visible = true
 		i.monitoring = true
 
 

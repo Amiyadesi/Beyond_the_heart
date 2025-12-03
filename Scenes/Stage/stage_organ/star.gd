@@ -5,5 +5,6 @@ func _ready() -> void:
 
 
 func on_body_entered(body: Node2D) -> void:
+	MusicPlayer.play_sfx("Star")
 	DialogHandler.star += 1
 	queue_free()

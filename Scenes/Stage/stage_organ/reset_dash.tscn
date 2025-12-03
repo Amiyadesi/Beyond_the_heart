@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://iosjf8t63ods"]
+[gd_scene load_steps=7 format=3 uid="uid://iosjf8t63ods"]
 
 [ext_resource type="Script" uid="uid://ck3oic1veio70" path="res://Scenes/Stage/stage_organ/reset_dash.gd" id="1_mhjck"]
 [ext_resource type="Texture2D" uid="uid://b40ktri7lmeqj" path="res://assets/organ/ResetDash.png" id="2_s20fl"]
+[ext_resource type="AudioStream" uid="uid://dvavjjwmklir4" path="res://assets/sfx/Obtain crystal.mp3" id="3_nxe7h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vynh8"]
 radius = 15.0
@@ -32,3 +33,7 @@ shape = SubResource("CircleShape2D_vynh8")
 position = Vector2(30, 30)
 texture = SubResource("GradientTexture2D_nxe7h")
 texture_scale = 2.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_nxe7h")
+bus = &"SFX"

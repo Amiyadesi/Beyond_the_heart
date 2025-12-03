@@ -81,11 +81,12 @@ color_ramp = SubResource("GradientTexture1D_q2jih")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0k8v2"]
 
-[node name="BlackPlayer" type="CharacterBody2D" groups=["Can_Save"]]
+[node name="BlackPlayer" type="CharacterBody2D" groups=["Can_Save", "npc"]]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_k3hka")
 attack_speed = 500.0
+npc_id = "4"
 custom_scale = Vector2(1, 1)
 metadata/_custom_type_script = "uid://clrsa27r3i4wu"
 

@@ -202,12 +202,12 @@ func die() -> void:
 		freeze()
 		can_pre_build = false
 		health_component.damage(health_component.max_health)
-		set_paused(true)
 
 func on_stage_entered() -> void:
 	health_component.damage(-health_component.max_health)
 	current_energy = max_energy
 	can_pre_build = true
+	await get_tree().create_timer(.8).timeout
 	set_paused(false)
 
 func freeze() -> void:

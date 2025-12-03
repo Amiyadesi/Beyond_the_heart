@@ -1,23 +1,29 @@
-[gd_scene load_steps=27 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=38 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
 [ext_resource type="AudioStream" uid="uid://b86vgmv62ud8x" path="res://assets/music/Stage4.mp3" id="2_3u8cs"]
 [ext_resource type="Resource" uid="uid://khf3wsrhj62r" path="res://dialogue/stage3.dialogue" id="3_c6761"]
 [ext_resource type="SpriteFrames" uid="uid://18umy0t52u68" path="res://Scenes/Character/Enemy/black_player/black_player.tres" id="4_1onhf"]
-[ext_resource type="Texture2D" uid="uid://b7kah6gl6x1k1" path="res://assets/bg_and_tiles/beijing1.png" id="4_r1k2m"]
-[ext_resource type="Texture2D" uid="uid://dfci3kxm3l44h" path="res://assets/bg_and_tiles/beijing2.png" id="5_1onhf"]
-[ext_resource type="Texture2D" uid="uid://mpyosjmraym6" path="res://assets/bg_and_tiles/beijing3.png" id="6_aho44"]
-[ext_resource type="Texture2D" uid="uid://cv8pqp7i37jm6" path="res://assets/bg_and_tiles/beijing4.png" id="7_pv2w0"]
+[ext_resource type="Texture2D" uid="uid://bl1yui2p5otkl" path="res://assets/tiles/bg3 (1).png" id="7_xh5vd"]
+[ext_resource type="Texture2D" uid="uid://clyq4tw8syvpp" path="res://assets/tiles/bg3 (2).png" id="8_407et"]
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="8_sebl8"]
+[ext_resource type="Texture2D" uid="uid://dmneyu4bm2043" path="res://assets/tiles/bg3 (3).png" id="9_1d886"]
 [ext_resource type="Texture2D" uid="uid://l3ed5cibplmu" path="res://assets/tiles/dixing1.png" id="9_185rm"]
 [ext_resource type="Texture2D" uid="uid://yfe4uyxjab00" path="res://assets/tiles/dixing2.png" id="10_3u8cs"]
+[ext_resource type="Texture2D" uid="uid://cn4qhw154jyvh" path="res://assets/tiles/bg3 (4).png" id="10_lodxs"]
 [ext_resource type="PackedScene" uid="uid://dk6ydwwv52y2h" path="res://Scenes/Stage/stage_organ/spike.tscn" id="10_sebl8"]
 [ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="11_3o6fj"]
 [ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="13_pv2w0"]
+[ext_resource type="Texture2D" uid="uid://b3s12mm7cteui" path="res://assets/tiles/dixing3.png" id="14_1d886"]
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="14_sebl8"]
 [ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="15_185rm"]
+[ext_resource type="Texture2D" uid="uid://n72ax7bgrkvd" path="res://assets/tiles/waijiao3.png" id="15_lodxs"]
 [ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="17_185rm"]
+[ext_resource type="Script" uid="uid://1awy2sd7r1ww" path="res://Scenes/Stage/buff.gd" id="19_3o6fj"]
+[ext_resource type="Texture2D" uid="uid://bn1r0shoyxo5n" path="res://assets/player/zhujue_feiqi-Sheet.png" id="20_xh5vd"]
+[ext_resource type="Texture2D" uid="uid://d0hc34u3mvi6n" path="res://assets/player/zhujue_luodi-Sheet.png" id="21_407et"]
+[ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="22_1d886"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_35u1p"]
 texture = ExtResource("9_185rm")
@@ -59,11 +65,53 @@ texture_region_size = Vector2i(80, 80)
 3:2/0 = 0
 3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ywx1g"]
+texture = ExtResource("14_1d886")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_egeim"]
+texture = ExtResource("15_lodxs")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
 [sub_resource type="TileSet" id="TileSet_xh5vd"]
 tile_size = Vector2i(80, 80)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_35u1p")
 sources/1 = SubResource("TileSetAtlasSource_42qt4")
+sources/2 = SubResource("TileSetAtlasSource_ywx1g")
+sources/3 = SubResource("TileSetAtlasSource_egeim")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3u8cs"]
 size = Vector2(20, 300)
@@ -81,82 +129,75 @@ region = Rect2(80, 80, 80, 80)
 [sub_resource type="CircleShape2D" id="CircleShape2D_185rm"]
 radius = 20.0
 
-[node name="stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lodxs"]
+atlas = ExtResource("20_xh5vd")
+region = Rect2(0, 0, 64, 124)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywx1g"]
+atlas = ExtResource("21_407et")
+region = Rect2(160, 0, 72, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xh5vd"]
+atlas = ExtResource("22_1d886")
+region = Rect2(384, 0, 80, 96)
+
+[node name="Stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_2gldb")
-before_boss_dialogue_count = 1
-dialogue_area = [NodePath("DialogueParents/DialogueArea")]
+main_menu = "res://Scenes/Menu/main_menu.tscn"
+before_boss_dialogue_count = 2
+dialogue_area = [NodePath("DialogueParents/DialogueArea5"), NodePath("DialogueParents/DialogueArea"), NodePath("DialogueParents/DialogueArea2"), NodePath("DialogueParents/DialogueArea3"), NodePath("DialogueParents/DialogueArea4")]
 dialogue_count = 99
 start_emotion = 1
 current_npc = NodePath("BlackPlayer")
 stage_bgm = ExtResource("2_3u8cs")
 
+[node name="FakeBg" type="Node2D" parent="."]
+position = Vector2(1620, -720)
+
 [node name="BlackPlayer" parent="." node_paths=PackedStringArray("follow_points") instance=ExtResource("2_3eaiw")]
 position = Vector2(1680, -720)
 follow_points = [NodePath("../BossPath/Node2D"), NodePath("../BossPath/Node2D2"), NodePath("../BossPath/Node2D3"), NodePath("../BossPath/Node2D4"), NodePath("../BossPath/Node2D5"), NodePath("../BossPath/Node2D6"), NodePath("../BossPath/Node2D7"), NodePath("../BossPath/Node2D8"), NodePath("../BossPath/Node2D9"), NodePath("../BossPath/Node2D10"), NodePath("../BossPath/Node2D11"), NodePath("../BossPath/Node2D12"), NodePath("../BossPath/Node2D13")]
-npc_id = "4"
+max_hp = 8
 dialogue_resource = ExtResource("3_c6761")
 sprite_frames = ExtResource("4_1onhf")
 start_animation = &"cower"
-
-[node name="FakeBg" type="Node2D" parent="."]
-position = Vector2(1380, -780)
-
-[node name="Beijing1" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("4_r1k2m")
-centered = false
-
-[node name="Beijing2" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("5_1onhf")
-centered = false
-
-[node name="Beijing3" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("6_aho44")
-centered = false
-
-[node name="Beijing4" type="Sprite2D" parent="FakeBg"]
-position = Vector2(3060, 0)
-texture = ExtResource("7_pv2w0")
-centered = false
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("8_sebl8")]
 layer = -1
 
 [node name="SkyLayer" parent="ParallaxBackground" index="0"]
-position = Vector2(0, -600)
+position = Vector2(0, -1440)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/SkyLayer" index="0"]
-texture = ExtResource("4_r1k2m")
+texture = ExtResource("7_xh5vd")
 
 [node name="SunLayer" parent="ParallaxBackground" index="1"]
-position = Vector2(0, -600)
+position = Vector2(0, -1440)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/SunLayer" index="0"]
-texture = ExtResource("5_1onhf")
+texture = ExtResource("10_lodxs")
 
 [node name="CloudsLayer" parent="ParallaxBackground" index="2"]
-position = Vector2(0, -600)
+position = Vector2(0, -1440)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/CloudsLayer" index="0"]
-texture = ExtResource("6_aho44")
+texture = ExtResource("9_1d886")
 
 [node name="TreesBackLayer" parent="ParallaxBackground" index="3"]
-position = Vector2(0, -600)
+position = Vector2(0, -1440)
 motion_mirroring = Vector2(1280, 720)
 
 [node name="Sprite2D" parent="ParallaxBackground/TreesBackLayer" index="0"]
-texture = ExtResource("7_pv2w0")
+texture = ExtResource("8_407et")
 
 [node name="TreesFrontLayer" parent="ParallaxBackground" index="4"]
-position = Vector2(0, -600)
+position = Vector2(0, -1440)
 
 [node name="GroundLayer" parent="ParallaxBackground" index="5"]
-position = Vector2(0, -600)
+position = Vector2(0, -1440)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground"]
 position = Vector2(0, 120)
@@ -167,9 +208,6 @@ position = Vector2(0, -780)
 
 [node name="BossRoomSpike" type="Node2D" parent="."]
 position = Vector2(0, -180)
-
-[node name="Spike" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5160, -360)
 
 [node name="Spike2" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5220, -360)
@@ -203,10 +241,6 @@ position = Vector2(5760, -360)
 
 [node name="Spike12" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5820, -360)
-
-[node name="Spike13" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5940, -360)
-rotation = -1.5707964
 
 [node name="Spike14" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5940, -420)
@@ -252,10 +286,6 @@ rotation = -1.5707964
 position = Vector2(5940, -1020)
 rotation = -1.5707964
 
-[node name="Spike25" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5940, -1140)
-rotation = 3.1415927
-
 [node name="Spike26" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5880, -1140)
 rotation = 3.1415927
@@ -267,10 +297,6 @@ rotation = 3.1415927
 [node name="Spike28" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5820, -1140)
 rotation = 3.1415927
-
-[node name="Spike29" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5940, -1080)
-rotation = -1.5707964
 
 [node name="Spike30" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5700, -1140)
@@ -307,14 +333,6 @@ rotation = 3.1415927
 [node name="Spike38" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5220, -1140)
 rotation = 3.1415927
-
-[node name="Spike39" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5160, -1140)
-rotation = 1.5707964
-
-[node name="Spike40" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5160, -1080)
-rotation = 1.5707964
 
 [node name="Spike41" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5160, -1020)
@@ -358,10 +376,6 @@ rotation = 1.5707964
 
 [node name="Spike50" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5160, -480)
-rotation = 1.5707964
-
-[node name="Spike51" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(5160, -420)
 rotation = 1.5707964
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
@@ -548,7 +562,7 @@ position = Vector2(3540, 150)
 shape = SubResource("RectangleShape2D_3u8cs")
 
 [node name="CheckPoint3" parent="CheckPointsParents" instance=ExtResource("13_pv2w0")]
-position = Vector2(3780, 780)
+position = Vector2(3900, 780)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint3"]
 shape = SubResource("RectangleShape2D_3u8cs")
@@ -566,6 +580,30 @@ position = Vector2(0, -780)
 position = Vector2(1470, 30)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea"]
+shape = SubResource("RectangleShape2D_3o6fj")
+
+[node name="DialogueArea5" parent="DialogueParents" instance=ExtResource("14_sebl8")]
+position = Vector2(0, -120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea5"]
+shape = SubResource("RectangleShape2D_3o6fj")
+
+[node name="DialogueArea2" parent="DialogueParents" instance=ExtResource("14_sebl8")]
+position = Vector2(3230, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea2"]
+shape = SubResource("RectangleShape2D_3o6fj")
+
+[node name="DialogueArea3" parent="DialogueParents" instance=ExtResource("14_sebl8")]
+position = Vector2(3780, 780)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea3"]
+shape = SubResource("RectangleShape2D_3o6fj")
+
+[node name="DialogueArea4" parent="DialogueParents" instance=ExtResource("14_sebl8")]
+position = Vector2(5040, -240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea4"]
 shape = SubResource("RectangleShape2D_3o6fj")
 
 [node name="MovePlatform" parent="." instance=ExtResource("15_185rm")]
@@ -588,7 +626,7 @@ move_time = 5.5
 [node name="FakeBrick2" type="StaticBody2D" parent="."]
 process_mode = 4
 visible = false
-position = Vector2(5100, -840)
+position = Vector2(5100, -1020)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick2"]
 position = Vector2(30, 30)
@@ -602,7 +640,7 @@ texture = SubResource("AtlasTexture_3u8cs")
 [node name="FakeBrick" type="StaticBody2D" parent="."]
 process_mode = 4
 visible = false
-position = Vector2(5100, -900)
+position = Vector2(5100, -1080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick"]
 position = Vector2(30, 30)
@@ -618,6 +656,9 @@ position = Vector2(0, -180)
 
 [node name="Buff" type="Area2D" parent="phase1"]
 position = Vector2(5280, -1020)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff"]
 position = Vector2(30, 30)
@@ -627,7 +668,10 @@ shape = SubResource("CircleShape2D_185rm")
 position = Vector2(30, 30)
 
 [node name="Buff2" type="Area2D" parent="phase1"]
-position = Vector2(5280, -1020)
+position = Vector2(5280, -540)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff2"]
 position = Vector2(30, 30)
@@ -637,7 +681,10 @@ shape = SubResource("CircleShape2D_185rm")
 position = Vector2(30, 30)
 
 [node name="Buff3" type="Area2D" parent="phase1"]
-position = Vector2(5280, -1020)
+position = Vector2(5760, -1020)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff3"]
 position = Vector2(30, 30)
@@ -647,7 +694,10 @@ shape = SubResource("CircleShape2D_185rm")
 position = Vector2(30, 30)
 
 [node name="Buff4" type="Area2D" parent="phase1"]
-position = Vector2(5280, -1020)
+position = Vector2(5760, -540)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase1/Buff4"]
 position = Vector2(30, 30)
@@ -658,9 +708,14 @@ position = Vector2(30, 30)
 
 [node name="phase2" type="Node2D" parent="."]
 visible = false
+position = Vector2(5220, -960)
 
 [node name="Buff5" type="Area2D" parent="phase2"]
+position = Vector2(300, -300)
+collision_layer = 0
+collision_mask = 2
 monitoring = false
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff5"]
 position = Vector2(30, 30)
@@ -670,7 +725,11 @@ shape = SubResource("CircleShape2D_185rm")
 position = Vector2(30, 30)
 
 [node name="Buff6" type="Area2D" parent="phase2"]
+position = Vector2(600, 0)
+collision_layer = 0
+collision_mask = 2
 monitoring = false
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff6"]
 position = Vector2(30, 30)
@@ -680,7 +739,11 @@ shape = SubResource("CircleShape2D_185rm")
 position = Vector2(30, 30)
 
 [node name="Buff7" type="Area2D" parent="phase2"]
+position = Vector2(300, 300)
+collision_layer = 0
+collision_mask = 2
 monitoring = false
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff7"]
 position = Vector2(30, 30)
@@ -690,7 +753,10 @@ shape = SubResource("CircleShape2D_185rm")
 position = Vector2(30, 30)
 
 [node name="Buff8" type="Area2D" parent="phase2"]
+collision_layer = 0
+collision_mask = 2
 monitoring = false
+script = ExtResource("19_3o6fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff8"]
 position = Vector2(30, 30)
@@ -698,6 +764,37 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase2/Buff8"]
 position = Vector2(30, 30)
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(3180, -480)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-60, -120)
+texture = SubResource("AtlasTexture_lodxs")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(120, -60)
+texture = SubResource("AtlasTexture_ywx1g")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 60)
+texture = SubResource("AtlasTexture_xh5vd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1140.0
+offset_top = -1440.0
+offset_right = 140.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+color = Color(0, 0, 0, 1)
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]

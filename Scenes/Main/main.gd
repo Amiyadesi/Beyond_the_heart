@@ -6,6 +6,7 @@ const BRIDGE_SIZE :Vector2= Vector2(60,60)
 
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var divider_line: DividerLine = $SubLayer/DividerLine
+@onready var sub_layer: CanvasLayer = $SubLayer
 @onready var sub_viewport: SubViewport = $SubLayer/SubViewportContainer/SubViewport
 @onready var camera_2d_2: Camera2D = $SubLayer/SubViewportContainer/SubViewport/Camera2D
 @onready var subviewport_texture: TextureRect = $SubLayer/TextureRect

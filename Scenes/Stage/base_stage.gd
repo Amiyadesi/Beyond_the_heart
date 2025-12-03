@@ -14,6 +14,7 @@ class_name BaseStage
 var current_count:int = 0
 
 func _ready() -> void:
+	MusicPlayer.play_bgm(stage_bgm)
 	fake_bg.visible = true
 	Global.player.global_position = spawn_point.global_position
 	current_npc.change_emotion(start_emotion)

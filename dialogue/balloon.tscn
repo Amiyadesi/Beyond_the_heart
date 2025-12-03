@@ -77,10 +77,10 @@ layout_mode = 2
 self_modulate = Color(3, 3, 3, 1)
 z_index = 1
 layout_mode = 0
-offset_left = 32.0
-offset_top = 3.0
-offset_right = 986.0
-offset_bottom = 31.0
+offset_left = -26.0
+offset_top = 12.0
+offset_right = 928.0
+offset_bottom = 40.0
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 20
@@ -94,6 +94,7 @@ scroll_active = false
 
 [node name="DialogueLabel" parent="Balloon/Margin/HBox/VBox" instance=ExtResource("4_m3ccg")]
 unique_name_in_owner = true
+z_index = 9
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 35
 theme_override_font_sizes/bold_font_size = 35
@@ -128,17 +129,22 @@ custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
 [node name="HeadTexture" type="TextureRect" parent="Balloon/Margin/HBox/Portrait"]
+z_index = 9
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -2.0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_w8vuf")
 expand_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="Balloon/Margin/HBox/Portrait"]
+z_index = 9
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 0
 offset_right = 150.0
@@ -149,10 +155,10 @@ stretch_mode = 6
 
 [node name="NameTexture" type="TextureRect" parent="Balloon/Margin/HBox/Portrait"]
 layout_mode = 0
-offset_left = 149.0
-offset_top = 2.0
-offset_right = 225.0
-offset_bottom = 42.0
+offset_left = 155.0
+offset_top = 6.0
+offset_right = 231.0
+offset_bottom = 46.0
 scale = Vector2(1.28, 1.2)
 texture = ExtResource("4_5t74j")
 

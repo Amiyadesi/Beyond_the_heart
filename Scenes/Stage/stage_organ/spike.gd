@@ -10,3 +10,7 @@ func on_body_entered(body: Player) -> void:
 	body.die()
 	for i in get_tree().get_nodes_in_group("spike"):
 		i.collision_polygon_2d.set_deferred("disabled",true)
+
+func move_up() -> void:
+	var tween = create_tween()
+	tween.tween_property(self,"position",position + Vector2.UP.rotated(rotation)*60,.3)

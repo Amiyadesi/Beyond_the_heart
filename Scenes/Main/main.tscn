@@ -36,7 +36,7 @@ script = ExtResource("1_jjvhh")
 [node name="StageManager" type="Node2D" parent="."]
 script = ExtResource("2_b3802")
 debug = true
-debug_stage_name = "stage3"
+debug_stage_name = "stage4"
 
 [node name="BgmPlayer" type="AudioStreamPlayer" parent="StageManager"]
 process_mode = 3
@@ -78,13 +78,6 @@ texture = SubResource("ViewportTexture_344ge")
 script = ExtResource("9_hptm8")
 
 [node name="DividerLine" parent="SubLayer" instance=ExtResource("2_bo1nx")]
-
-[node name="TransitionParent" type="Control" parent="SubLayer"]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1280.0
-offset_bottom = 720.0
 
 [node name="BlackRect" type="ColorRect" parent="SubLayer"]
 visible = false
@@ -146,6 +139,8 @@ position = Vector2(0, 660)
 offset = Vector2(320, 0)
 limit_bottom = 720
 script = ExtResource("16_2ok46")
+dynamic_enabled = true
+dynamic_factor = 0.3
 target = NodePath("../Entities/Player")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
@@ -153,6 +148,16 @@ position = Vector2(0, 720)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("RectangleShape2D_2ok46")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="TransitionParent" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
 
 [connection signal="hidden" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]

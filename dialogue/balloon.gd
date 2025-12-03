@@ -9,29 +9,44 @@ const DIALOGUE_PITCHES = {
 	旁白 = 1.0,
 }
 
+const DIALOGUE_HEAD_POS = {
+	Anchor = Vector2(4,-1),
+	旁白 = Vector2(4,-1)
+}
+
+const DIALOGUE_NAME_SCALE = {
+	Creep = Vector2(.9,.7)
+}
+
 const DIALOGUE_NAME_POS = {
 	Anchor = Vector2(16,9),
 	Lucien = Vector2(-26,6),
-	Creep = Vector2(-26,6),
-	旁白 = Vector2(32,3),
+	Creep = Vector2(-26,12),
+	旁白 = Vector2(25,11),
 }
 
 const DIALOGUE_TEXTURE = {
 	Anchor = {
 		BS = preload("res://assets/dialogue/Anchor.png"),
-		JY = preload("res://assets/dialogue/Anchor/Anchor_jy.png"),
-		O = preload("res://assets/dialogue/Anchor/Anchor_O.png"),
-		Wink = preload("res://assets/dialogue/Anchor/Anchor_Wink.png")
+		JY = preload("res://assets/dialogue/Anchor/Anchor_jy.png"), ##坚毅,但感觉好像没差和BS比?
+		O = preload("res://assets/dialogue/Anchor/Anchor_O.png"), ##😮
+		Wink = preload("res://assets/dialogue/Anchor/Anchor_Wink.png") ##Wink~
 		},
 	Lucien = {
 		BS = preload("res://assets/dialogue/Lucien.png"),
-		JY = preload("res://assets/dialogue/L/L_jy.png"),
-		KZ = preload("res://assets/dialogue/L/L_kz.png"),
-		SW = preload("res://assets/dialogue/L/L_sw.png"),
-		ZM = preload("res://assets/dialogue/L/L_zm.png")
+		JY = preload("res://assets/dialogue/L/L_jy.png"), ##惊讶
+		KZ = preload("res://assets/dialogue/L/L_kz.png"), ##狂躁
+		SW = preload("res://assets/dialogue/L/L_sw.png"), ##失望
+		ZM = preload("res://assets/dialogue/L/L_zm.png"), ##皱眉
+		SR = preload("res://assets/dialogue/L/L_sr.png") ##释然
 		},
 	Creep = {
-		BS = preload("res://assets/dialogue/C-basic.png")
+		BS = preload("res://assets/dialogue/C-basic.png"),
+		SR = preload("res://assets/dialogue/C/C_sr.png"), ##释然
+		HAN = preload("res://assets/dialogue/C/C_han.png"), ##汗😓
+		HJ = preload("res://assets/dialogue/C/C_hj.png"), ##幻觉
+		ZZ = preload("res://assets/dialogue/C/C_zz.png"), ##自责
+		KX = preload("res://assets/dialogue/C/C_kx.png") ##苦笑
 	}
 }
 
@@ -41,11 +56,21 @@ const DIALOGUE_BG_TEXTURE = {
 		NAME = preload("res://assets/dialogue/zhujue_mingzi.png"),
 		HEAD = preload("res://assets/dialogue/zhujue_touxiang.png")
 		},
+	旁白 = {
+		BG = preload("res://assets/dialogue/zhujue_duihua.png"),
+		NAME = preload("res://assets/dialogue/zhujue_mingzi.png"),
+		HEAD = preload("res://assets/dialogue/zhujue_touxiang.png")
+	},
 	Lucien = {
 		BG = preload("res://assets/dialogue/lucien_duihua.png"),
 		NAME = preload("res://assets/dialogue/L_mingzi.png"),
 		HEAD = preload("res://assets/dialogue/L_touxiang.png")
 		},
+	Creep = {
+		BG = preload("res://assets/dialogue/C/C_bg.png"),
+		NAME = preload("res://assets/dialogue/C/C_name.png"),
+		HEAD = preload("res://assets/dialogue/C/C_head.png")
+	}
 }
 
 
@@ -178,7 +203,7 @@ func change_texture(_str:String) -> void:
 func change_balloon_visual() -> void:
 	if dialogue_line.character in ["Anchor","旁白"]:
 		change_haeding(Vector2.RIGHT)
-	elif dialogue_line.character in ["Lucien", "Creep"]:
+	else:
 		change_haeding(Vector2.LEFT)
 	var dic :Dictionary = DIALOGUE_BG_TEXTURE.get(dialogue_line.character,{})
 	if !dic.is_empty():
@@ -186,6 +211,8 @@ func change_balloon_visual() -> void:
 		name_texture.texture = dic.get("NAME",null)
 		head_texture.texture = dic.get("HEAD",null)
 	character_label.position = DIALOGUE_NAME_POS.get(dialogue_line.character, Vector2.ZERO)
+	#name_texture.scale = DIALOGUE_NAME_SCALE.get(dialogue_line.character,Vector2(1.28,1.2))
+	head_texture.position = DIALOGUE_HEAD_POS.get(dialogue_line.character, Vector2.ZERO)
 
 
 

@@ -7,7 +7,15 @@ const Staeg2_4Music := preload("res://assets/music/Stage2_4.mp3")
 @onready var push_brick: StaticBody2D = $PushBrick
 @onready var time_stop_area: Area2D = $TimeStopArea
 
-
+func _ready() -> void:
+	fake_bg.visible = true
+	Global.player.global_position = spawn_point.global_position
+	current_npc.change_emotion(start_emotion)
+	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
+	GameEvents.stage_entered.emit()
+	SaveManager.save_game()
+	if MusicPlayer.bgm_player.stream != Staeg2_4Music:
+		MusicPlayer.play_bgm(stage_bgm)
 
 func on_dialogue_end() -> void:
 	super.on_dialogue_end()

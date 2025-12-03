@@ -33,8 +33,8 @@ func _preload_pngs() -> void:
 
 func rand_shader_fade(number: int = -1) -> void:
 	if number < 0:
-		number = randi_range(0,8)
-	if number == 8:
+		number = randi_range(1,9)
+	if number == 9:
 		color_rect.set_instance_shader_parameter("fade", true)
 	else:
 		color_rect.material.set_shader_parameter("dissolve_texture", _png_cache.get(str(number)))

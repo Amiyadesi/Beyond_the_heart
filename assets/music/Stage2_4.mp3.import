@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/Stage2_4.mp3-6fb5a1a250769cfd19593e5e7ab5ef92
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

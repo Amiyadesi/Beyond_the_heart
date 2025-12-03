@@ -58,7 +58,6 @@ func _preload_stages() -> void :
 
 
 func change_stage(stage_name: String) -> void :
-	MusicPlayer.stop_music()
 	if _is_transitioning:
 		return
 
@@ -83,14 +82,14 @@ func change_stage(stage_name: String) -> void :
 		current_stage.queue_free()
 		await current_stage.tree_exited
 	Global.main.current_npc = new_stage.current_npc
-	MusicPlayer.play_bgm(new_stage.stage_bgm)
+	
 	
 	DialogHandler.current_stage = new_stage
 	if old_stage_name != stage_name:
 		GameEvents.stage_changed.emit()
+	Global.current_stage_name = stage_name
 	add_child(new_stage)
 	current_stage = new_stage
-	Global.current_stage_name = stage_name
 
 		
 	
@@ -124,3 +123,5 @@ func next_stage() -> void :
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("relode"):
 		relode_current_stage()
+	elif event.is_action_pressed("4"):
+		next_stage()

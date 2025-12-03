@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://bx4css8v7617m"]
+[gd_scene load_steps=9 format=3 uid="uid://bx4css8v7617m"]
 
 [ext_resource type="Script" uid="uid://bjy533fgy8gux" path="res://utils/music_player.gd" id="1_gifcd"]
 [ext_resource type="AudioStream" uid="uid://c7mhdkq40c62d" path="res://assets/sfx/build_bridge.wav" id="2_1y1b1"]
 [ext_resource type="AudioStream" uid="uid://b8vmyoideq1d2" path="res://assets/sfx/jump.mp3" id="3_tieei"]
+[ext_resource type="AudioStream" uid="uid://dvavjjwmklir4" path="res://assets/sfx/Obtain crystal.mp3" id="4_hqin1"]
 [ext_resource type="AudioStream" uid="uid://d3ovnsbd14sjf" path="res://assets/sfx/dash.wav" id="4_m8nia"]
 [ext_resource type="AudioStream" uid="uid://3ak8nohrrutk" path="res://assets/sfx/death.wav" id="4_tieei"]
+[ext_resource type="AudioStream" uid="uid://blpld126b1w2x" path="res://assets/sfx/get star.mp3" id="5_aoqw1"]
 [ext_resource type="AudioStream" uid="uid://c11ostxw66wv1" path="res://assets/sfx/move.ogg" id="5_hqin1"]
 
 [node name="MusicPlayer" type="Node"]
@@ -22,10 +24,12 @@ stream = ExtResource("3_tieei")
 volume_db = 10.0
 bus = &"SFX"
 
-[node name="Damaged" type="AudioStreamPlayer" parent="SFX"]
+[node name="ResetDash" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("4_hqin1")
 bus = &"SFX"
 
-[node name="UIPress" type="AudioStreamPlayer" parent="SFX"]
+[node name="Star" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_aoqw1")
 bus = &"SFX"
 
 [node name="UIFocus" type="AudioStreamPlayer" parent="SFX"]

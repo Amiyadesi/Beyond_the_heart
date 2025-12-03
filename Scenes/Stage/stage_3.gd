@@ -2,18 +2,26 @@ extends BaseStage
 
 @export var current_enemy:Enemy
 
-var is_first_entered:bool = true
 
 const HalfMusic := preload("res://assets/music/Stage3 4-5.mp3")
 
 func _ready() -> void:
-	super._ready()
+	fake_bg.visible = true
+	Global.player.global_position = spawn_point.global_position
+	current_npc.change_emotion(start_emotion)
+	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
+	GameEvents.stage_entered.emit()
+	SaveManager.save_game()
+	if MusicPlayer.bgm_player.stream != HalfMusic:
+		MusicPlayer.play_bgm(stage_bgm)
 	$CheckPoints/CheckPoint3.body_entered.connect(on_chackpoint_entered.unbind(1))
 	$CheckPoints/CheckPoint4.body_entered.connect(func(_body): 
 		current_enemy.set_ai_mode(1)
 		current_enemy.die()
-		Global.player.current_energy += 1
+		Global.player.max_energy = 2
+		Global.player.current_energy = Global.player.max_energy
 		Global.unlock_index = [1,2]
+		MusicPlayer.play_bgm(HalfMusic)
 	)
 
 func on_dialogue_end() -> void:
@@ -31,9 +39,7 @@ func on_chackpoint_entered() -> void:
 	Global.unlock_index = [1,2]
 	Global.player.max_energy = 2
 	Global.player.current_energy = Global.player.max_energy
-	if is_first_entered:
-		is_first_entered = false
-		MusicPlayer.play_bgm(HalfMusic)
+	MusicPlayer.play_bgm(HalfMusic)
 
 #func _on_check_point_body_entered(_body: Node2D) -> void:
 	#current_enemy.set_ai_mode(0)
