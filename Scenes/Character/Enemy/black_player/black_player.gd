@@ -22,6 +22,10 @@ var is_start:bool
 var attack_timer:float
 var current_hp:int
 
+func _ready() -> void:
+	super._ready()
+	DialogHandler.dialogue_start.connect(on_dialogue_start.unbind(2))
+
 func red_temp() -> void:
 	animated_sprite_2d.modulate = Color.WHITE
 	gpu_particles_2d.emitting = true
@@ -31,6 +35,13 @@ func red_temp() -> void:
 	current_hp = max_hp
 	change_animate("idle_change_fly")
 	hurt_box.body_entered.connect(on_hurtbox_entered)
+
+func on_dialogue_start() -> void:
+	attack_cooldown = INF
+
+func on_dialogue_end(cur_id: String) -> void:
+	attack_timer = 0
+	attack_cooldown = 3.0
 
 func change_animate(ani_name:String) -> void:
 	super.change_animate(ani_name)
