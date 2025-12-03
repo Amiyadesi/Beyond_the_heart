@@ -6,7 +6,6 @@ const ButtonShader := preload("uid://b3o26w6ijhf1i")
 @export var v_expend:float = 5
 
 @onready var text_label: Label = $Label
-@onready var button_bg: ColorRect = $ButtonBg
 
 
 var _exit_tween: Tween  # 退出动画的补间动画引用
@@ -19,8 +18,7 @@ func _ready():
 	text_label.text = text
 	text = ""
 	material = ButtonShader.duplicate()
-	button_bg.material.set("shader_parameter/sharpness", randf_range(3,10))
-	button_bg.material.set("shader_parameter/hScrollSpeedFactor", randf_range(0,2))
+
 	material.set("shader_parameter/size", size); material.set("shader_parameter/time1", 1.0); material.set("shader_parameter/time2", 0.0)  # 初始化着色器参数
 	pressed.connect(_on_pressed); mouse_exited.connect(_on_mouse_exited); mouse_entered.connect(_on_mouse_entered)  # 连接按钮信号到处理函数
 	material.set("shader_parameter/center1", _center1); material.set("shader_parameter/center2", _center2)  # 设置中心点参数
@@ -76,6 +74,5 @@ func _get_all_children(node: Node) -> Array:
 func _on_label_resized() -> void:
 	if text_label != null:
 		size = text_label.size + Vector2(h_expend*2,v_expend*2)
-		button_bg.size = text_label.size + Vector2(h_expend*2,v_expend*2)
 		text_label.position += Vector2(h_expend,v_expend)
 		

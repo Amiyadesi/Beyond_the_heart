@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=39 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bn1r0shoyxo5n" path="res://assets/player/zhujue_feiqi-Sheet.png" id="20_xh5vd"]
 [ext_resource type="Texture2D" uid="uid://d0hc34u3mvi6n" path="res://assets/player/zhujue_luodi-Sheet.png" id="21_407et"]
 [ext_resource type="Texture2D" uid="uid://cm0ql32s31vrh" path="res://assets/player/zhujue_paobu-Sheet.png" id="22_1d886"]
+[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="22_lodxs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_35u1p"]
 texture = ExtResource("9_185rm")
@@ -145,6 +146,7 @@ region = Rect2(384, 0, 80, 96)
 script = ExtResource("1_2gldb")
 main_menu = "res://Scenes/Menu/main_menu.tscn"
 before_boss_dialogue_count = 2
+push_speed = null
 dialogue_area = [NodePath("DialogueParents/DialogueArea5"), NodePath("DialogueParents/DialogueArea"), NodePath("DialogueParents/DialogueArea2"), NodePath("DialogueParents/DialogueArea3"), NodePath("DialogueParents/DialogueArea4")]
 dialogue_count = 99
 start_emotion = 1
@@ -666,6 +668,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase1/Buff"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Buff2" type="Area2D" parent="phase1"]
 position = Vector2(5280, -540)
@@ -679,6 +683,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase1/Buff2"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Buff3" type="Area2D" parent="phase1"]
 position = Vector2(5760, -1020)
@@ -692,6 +698,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase1/Buff3"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Buff4" type="Area2D" parent="phase1"]
 position = Vector2(5760, -540)
@@ -705,13 +713,15 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase1/Buff4"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="phase2" type="Node2D" parent="."]
 visible = false
 position = Vector2(5220, -960)
 
 [node name="Buff5" type="Area2D" parent="phase2"]
-position = Vector2(300, -300)
+position = Vector2(0, -60)
 collision_layer = 0
 collision_mask = 2
 monitoring = false
@@ -723,6 +733,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase2/Buff5"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Buff6" type="Area2D" parent="phase2"]
 position = Vector2(600, 0)
@@ -737,6 +749,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase2/Buff6"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Buff7" type="Area2D" parent="phase2"]
 position = Vector2(300, 300)
@@ -751,6 +765,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase2/Buff7"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Buff8" type="Area2D" parent="phase2"]
 collision_layer = 0
@@ -764,6 +780,8 @@ shape = SubResource("CircleShape2D_185rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="phase2/Buff8"]
 position = Vector2(30, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("22_lodxs")
 
 [node name="Node2D" type="Node2D" parent="."]
 position = Vector2(3180, -480)
@@ -794,6 +812,7 @@ offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]

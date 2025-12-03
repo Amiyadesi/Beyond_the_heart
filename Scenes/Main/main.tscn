@@ -38,10 +38,6 @@ script = ExtResource("2_b3802")
 debug = true
 debug_stage_name = "stage4"
 
-[node name="BgmPlayer" type="AudioStreamPlayer" parent="StageManager"]
-process_mode = 3
-bus = &"BGM"
-
 [node name="Entities" type="Node2D" parent="."]
 
 [node name="Player" parent="Entities" instance=ExtResource("1_jjgbg")]
@@ -57,6 +53,7 @@ offset_left = 1468.0
 offset_top = 1390.0
 offset_right = 2108.0
 offset_bottom = 2110.0
+mouse_filter = 2
 
 [node name="SubViewport" type="SubViewport" parent="SubLayer/SubViewportContainer"]
 disable_3d = true
@@ -74,10 +71,12 @@ script = ExtResource("8_ynf5e")
 offset_left = 650.0
 offset_right = 1280.0
 offset_bottom = 720.0
+mouse_filter = 2
 texture = SubResource("ViewportTexture_344ge")
 script = ExtResource("9_hptm8")
 
 [node name="DividerLine" parent="SubLayer" instance=ExtResource("2_bo1nx")]
+mouse_filter = 2
 
 [node name="BlackRect" type="ColorRect" parent="SubLayer"]
 visible = false
@@ -86,11 +85,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
 script = ExtResource("13_koken")
-
-[node name="SettingConpoment" parent="SubLayer" instance=ExtResource("11_koken")]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="SubLayer"]
 material = SubResource("ShaderMaterial_es6iu")
@@ -123,6 +120,7 @@ offset_bottom = -840.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(30, 30)
+mouse_filter = 2
 texture = ExtResource("14_2ok46")
 expand_mode = 1
 script = ExtResource("14_jkdf5")
@@ -158,6 +156,11 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1280.0
 offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="SettingConpoment" parent="CanvasLayer" instance=ExtResource("11_koken")]
+visible = false
+mouse_filter = 1
 
 [connection signal="hidden" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]

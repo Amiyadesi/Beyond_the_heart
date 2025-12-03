@@ -140,7 +140,7 @@ func exit() -> void:
 		transition.is_show_prograss = true
 		add_child(transition)
 		
-func _unhandled_input(event: InputEvent) -> void:
+func _shortcut_input(event: InputEvent) -> void:
 	if event.is_action_pressed("set") && is_in_game:
 		if visible:
 			exit()

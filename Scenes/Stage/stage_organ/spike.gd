@@ -14,3 +14,7 @@ func on_body_entered(body: Player) -> void:
 func move_up() -> void:
 	var tween = create_tween()
 	tween.tween_property(self,"position",position + Vector2.UP.rotated(rotation)*60,.3)
+
+func move_down() -> void:
+	var tween = create_tween()
+	tween.tween_property(self,"position",position - Vector2.UP.rotated(rotation)*60,.3)

@@ -23,6 +23,7 @@ const DIALOGUE_NAME_POS = {
 	Lucien = Vector2(-26,6),
 	Creep = Vector2(-26,12),
 	旁白 = Vector2(25,11),
+	"？？？" = Vector2(-14,12),
 }
 
 const DIALOGUE_TEXTURE = {
@@ -70,6 +71,12 @@ const DIALOGUE_BG_TEXTURE = {
 		BG = preload("res://assets/dialogue/C/C_bg.png"),
 		NAME = preload("res://assets/dialogue/C/C_name.png"),
 		HEAD = preload("res://assets/dialogue/C/C_head.png")
+	},
+	"？？？" = {
+		BG = preload("res://assets/dialogue/B/B_duihua.png"),
+		NAME = preload("res://assets/dialogue/B/B_xingming.png"),
+		HEAD = preload("res://assets/dialogue/B/B_touxiang.png")
+		
 	}
 }
 

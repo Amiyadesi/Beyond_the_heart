@@ -22,7 +22,6 @@ var _is_transitioning: = false
 @export var debug_stage_name: String
 
 
-@onready var bgm_player: AudioStreamPlayer = $BgmPlayer
 
 func _ready() -> void :
 	await get_parent().ready

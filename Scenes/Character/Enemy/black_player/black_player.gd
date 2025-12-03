@@ -82,10 +82,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			animated_sprite_2d.play("idle")
 			velocity += get_gravity() * delta
+			move_and_slide()
 			if is_on_floor_only():
 				is_start = false
 				action()
-		
+	
 
 func hurt() -> void:
 	$AudioStreamPlayer2D.play()

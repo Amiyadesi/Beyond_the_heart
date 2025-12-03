@@ -1,9 +1,15 @@
-[gd_scene load_steps=7 format=3 uid="uid://dyewngv8fjxvk"]
+[gd_scene load_steps=9 format=3 uid="uid://dyewngv8fjxvk"]
 
 [ext_resource type="Script" uid="uid://bmbw5iom6jnln" path="res://Scenes/UI/setting_conpoment.gd" id="1_yw523"]
 [ext_resource type="Shader" uid="uid://cq47flgpwnp23" path="res://resources/shader/container.gdshader" id="2_d4j1j"]
 [ext_resource type="Theme" uid="uid://8u7g4ayxit8k" path="res://resources/tres/theme.tres" id="3_d4j1j"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="4_2efm4"]
+[ext_resource type="Shader" uid="uid://cw3aq1ce0etbn" path="res://Scenes/UI/blur.gdshader" id="5_sxh1b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_54uur"]
+shader = ExtResource("5_sxh1b")
+shader_parameter/strength = 4.329000202367619
+shader_parameter/mix_percentage = 0.1450000068875
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2efm4"]
 shader = ExtResource("2_d4j1j")
@@ -30,6 +36,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yw523")
 
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_54uur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="MarginContainer2" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -44,6 +60,7 @@ theme_override_constants/margin_right = 256
 theme_override_constants/margin_bottom = 144
 
 [node name="Panel" type="Panel" parent="MarginContainer2"]
+visible = false
 material = SubResource("ShaderMaterial_2efm4")
 layout_mode = 2
 mouse_filter = 2
@@ -59,7 +76,6 @@ theme_override_constants/margin_bottom = 72
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer2/MarginContainer/Control"]
-modulate = Color(0.28544995, 0.5046141, 0.5089514, 1)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

@@ -1,34 +1,14 @@
-[gd_scene load_steps=6 format=3 uid="uid://dssid7iw4aqb6"]
+[gd_scene load_steps=4 format=3 uid="uid://dssid7iw4aqb6"]
 
-[ext_resource type="Shader" uid="uid://c7qlna4obsec" path="res://resources/shader/noise_bg.gdshader" id="2_sdwkj"]
 [ext_resource type="Script" uid="uid://c5porif4p807m" path="res://Scenes/Menu/shader_button.gd" id="2_vjkvl"]
 [ext_resource type="AudioStream" uid="uid://boa6wnlnjf1af" path="res://assets/sfx/click.wav" id="3_x65wi"]
 [ext_resource type="AudioStream" uid="uid://busbbqdu83o20" path="res://assets/sfx/blipSelect.wav" id="4_ovhm0"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vjkvl"]
-resource_local_to_scene = true
-shader = ExtResource("2_sdwkj")
-shader_parameter/colorMode = 1
-shader_parameter/color = Color(0.7373294, 0.7373294, 0.735357, 1)
-shader_parameter/timescale = 0.2
-shader_parameter/hScrollSpeedFactor = 1.0
-shader_parameter/vScrollSpeedFactor = 0.0
-shader_parameter/entropyFactor = 2.0
-shader_parameter/sharpness = 3.445
-shader_parameter/decrease_alpha = 0.0
 
 [node name="Button" type="Button"]
 offset_right = 64.0
 offset_bottom = 23.0
 text = "开始游戏"
 script = ExtResource("2_vjkvl")
-
-[node name="ButtonBg" type="ColorRect" parent="."]
-show_behind_parent = true
-material = SubResource("ShaderMaterial_vjkvl")
-layout_mode = 0
-mouse_filter = 2
-color = Color(1, 1, 1, 0.22100002)
 
 [node name="Label" type="Label" parent="."]
 modulate = Color(1, 1, 0.69789743, 1)

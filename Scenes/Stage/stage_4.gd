@@ -108,3 +108,6 @@ func _on_black_player_half_hp() -> void:
 
 func _on_buff_body_entered(body: Node2D) -> void:
 	current_npc.hurt()
+	if current_npc.current_hp == 0:
+		for i:Node2D in boss_room_spike.get_children():
+			i.move_down()

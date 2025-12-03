@@ -85,7 +85,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
-	if Engine.get_process_frames() % 2 == 0:
+	if Engine.get_process_frames() % int(2/Engine.time_scale) == 0:
 		create_canying()
 
 func _physics_process(delta: float) -> void:
