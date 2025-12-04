@@ -5,7 +5,7 @@ if current_npc.current_count == 0:
 	旁白: 已连接至深潜系统。
 	旁白: Creep，17岁，莱伯先天性黑蒙（亚型）患者，视力将随年龄缓慢而不可逆地丧失，同时伴有严重的畏光。
 	旁白: 患者目前处于高度警觉状态，内心空间似乎长久地受到自身幻觉的扭曲。建议缓慢接近，避免刺激。
-	Anchor: 好冷...以及...为什么我在空中？
+	Anchor: 好冷..以及.为什么我在空中？
 	Creep: 新的幻觉吗……
 	Anchor: [do current_balloon.change_texture("O")]啊，你好，Creep。我叫Anchor，我是来……
 	Creep: [do current_balloon.change_texture("HAN")]别靠近了！我……我看不清你。
@@ -15,8 +15,8 @@ elif current_npc.current_count == 1:
 	Anchor: 好疼...
 	旁白: Anchor，我逆向解析出了刚才在你脚下碎裂的结构，现在你可以随时按Q搭建临时踏板“脆弱桥”。
 	旁白: 脆弱桥在短时间后便会消散，但可以方便地回收再利用。
-	旁白: 不对，怎么突然有这么多的数据流同时进入空间...
-	旁白: Anchor，患者内心的幻听程度似乎比想象中更加严重，甚至可能波及到你自己！
+	旁白: 不对，怎么突然有这么多的数据流..
+	旁白: Anchor，患者内心的幻听程度似乎比想象中更加严重.甚至可能波及到你自己！
 	旁白: 不要回头，保护好%&=@！
 	旁白: ...
 	Anchor: [do current_balloon.change_texture("O")]搭档？
@@ -26,7 +26,7 @@ elif current_npc.current_count == 2:
 	do Global.main.divider_half()
 	Anchor: [do current_balloon.change_texture("JY")]这个追杀我的黑影究竟是谁……
 	Anchor: [do current_balloon.change_texture("JY")]复制我的路径，连我的缓时都被复制了……
-	Creep: [do current_balloon.change_texture("HJ")]对不起...对不起...
+	Creep: [do current_balloon.change_texture("HJ")]对不起.对不起...
 	旁白: 她脑子里飘着很多无法沉淀的“思维”，其中有好的，也有坏的。
 	旁白: 把那些幻觉干掉，别碰好的就行。
 	旁白: 别让我失望。
@@ -37,7 +37,7 @@ elif current_npc.current_count == 3:
 	Anchor: [do current_balloon.change_texture("JY")]不要听进这些话，Creep，这些不是你家人的本意！
 	Creep: [do current_balloon.change_texture("ZZ")]可他们说的对……
 	Creep: [do current_balloon.change_texture("ZZ")]如果我从未出生，姐姐已经在大西洋彼岸留学归来。母亲不会彻夜不眠。父亲不会盯着账本皱眉。
-	幻觉: （合唱般的低语）"罪人...傲慢的罪人...连累所有人的罪人..."
+	幻觉: （合唱般的低语）"罪人.傲慢的罪人..连累所有人的罪人..."
 	Creep: [do current_balloon.change_texture("HAN")]是我……毁了这个家庭。
 	Anchor: 听我说，亲爱的，你并不背负任何罪恶。
 	Anchor: 家人们各自做出牺牲自己的选择，在我看来，这些恰恰是深爱你的证明。
@@ -52,7 +52,7 @@ elif current_npc.current_count == 4:
 	Anchor: 是啊，事实是她为你跑了很多地方；感受是她有时会因为疲惫而生气。
 	Anchor: 两个都是真的，但它们不等于你就是什么‘罪人’。
 	Anchor: 再比如，在你专心培养盆栽时，同学们在旁边笑？
-	Creep: [do current_balloon.change_texture("ZZ")]虽然我听不清他们在笑什么，但总感觉他们就是在笑我...
+	Creep: [do current_balloon.change_texture("ZZ")]虽然我听不清他们在笑什么，但总感觉他们就是在笑我..
 	Anchor: 那是你的解读。事实是，这只是你听到的声音，但这些不一定关于你，也许他们只是在聊自己的事。
 	旁白: 场上出现会动的移动平台，依靠平台通关。
 	Anchor: 怎么让它动起来？
