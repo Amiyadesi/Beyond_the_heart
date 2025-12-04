@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://dsekjwh6ip5pc"]
+[gd_scene load_steps=24 format=3 uid="uid://dsekjwh6ip5pc"]
 
 [ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/Main/main.gd" id="1_jjvhh"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://drfrgix0ue2oh" path="res://Scenes/Main/black_rect.gd" id="13_koken"]
 [ext_resource type="Texture2D" uid="uid://boe6tohddt3hq" path="res://assets/bridge/qiao1.png" id="14_2ok46"]
 [ext_resource type="Script" uid="uid://c0t73qhci726b" path="res://Scenes/Main/fake_texture.gd" id="14_jkdf5"]
+[ext_resource type="Shader" uid="uid://druvkul7eqr6" path="res://Scenes/Main/annimate_dotted.gdshader" id="15_es6iu"]
 [ext_resource type="Script" uid="uid://dr6xmkyflongs" path="res://Scenes/Main/camera_2d.gd" id="16_2ok46"]
 [ext_resource type="PackedScene" uid="uid://684hyjtt5w1m" path="res://Scenes/UI/tip_book.tscn" id="17_koken"]
 
@@ -26,6 +27,15 @@ shader = ExtResource("12_koken")
 shader_parameter/alpha = 0.05
 shader_parameter/inner_radius = 0.7
 shader_parameter/outer_radius = 0.795
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c4b4r"]
+shader = ExtResource("15_es6iu")
+shader_parameter/color = Color(0.25323758, 0.25323758, 0.25323758, 1)
+shader_parameter/inner_stroke_thickness = 0.355
+shader_parameter/inner_stroke_opacity = 0.975
+shader_parameter/inside_opacity = 3.095
+shader_parameter/frequency = 8.0
+shader_parameter/phase_speed = 800.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wliom"]
 
@@ -125,6 +135,28 @@ mouse_filter = 2
 texture = ExtResource("14_2ok46")
 expand_mode = 1
 script = ExtResource("14_jkdf5")
+
+[node name="Label" type="Label" parent="FackBridge"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "⬆"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="FackBridge"]
+material = SubResource("ShaderMaterial_c4b4r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="KillZone" type="Area2D" parent="."]
 collision_mask = 18

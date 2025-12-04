@@ -56,6 +56,7 @@ texture = ExtResource("7_4qbh4")
 expand_mode = 1
 
 [node name="Menu" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -155,7 +156,6 @@ text = "宝宝模式"
 stream = ExtResource("2_1di0l")
 
 [node name="Thanks" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
