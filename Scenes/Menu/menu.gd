@@ -15,10 +15,13 @@ extends Control
 @onready var setting_conpoment: Setting = $SettingConpoment
 @onready var mode_button: Button = %ModeButton
 @onready var baby_stream: AudioStreamPlayer = $BabyStream
+@onready var bg_texture: TextureRect = $"../BgTexture"
 
 
 
 func _ready() -> void:
+	var tween = create_tween()
+	tween.tween_property(bg_texture,"modulate:a",1.0,.5).from(0).set_ease(Tween.EASE_OUT)
 	MusicPlayer.play_bgm(title)
 	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)

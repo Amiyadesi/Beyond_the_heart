@@ -17,6 +17,7 @@ const Transiton := preload("res://Scenes/UI/TransitionScene.tscn")
 
 func _ready() -> void:
 	super._ready()
+	Global.camera.top_level = false
 	Global.main.sub_layer.visible = false
 	Global.main.ui.visible = false
 	area_2d.body_entered.connect(on_tmpe_entered.unbind(1))
@@ -62,6 +63,8 @@ func delete_dialogue_area(count: int) -> void:
 	$ColorRect.queue_free()
 	if count >= 2:
 		await get_tree().create_timer(.7).timeout
+		Global.main.sub_layer.visible = true
+		Global.main.ui.visible = true
 		Global.camera.top_level = false
 		Global.camera.offset = Vector2.ZERO
 	

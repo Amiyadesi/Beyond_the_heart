@@ -154,7 +154,7 @@ position = Vector2(5406, 423)
 npc_id = "2"
 dialogue_resource = ExtResource("10_xy0lw")
 sprite_frames = ExtResource("9_3kgcl")
-custom_scale = Vector2(-1, 1)
+custom_scale = Vector2(1, 1)
 
 [node name="SpawnPoint" type="Node2D" parent="."]
 position = Vector2(-300, 0)

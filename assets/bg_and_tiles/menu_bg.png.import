@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2yvm3w1ut61"
-path="res://.godot/imported/Sprite-0003-Sheet.png-21ba5f9e73555e005accb2f1201d5faa.ctex"
+uid="uid://bn44y3f7lvvd1"
+path="res://.godot/imported/menu_bg.png-4e5c126d65ccb27a8c16c6e12b1fdccb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprite-0003-Sheet.png"
-dest_files=["res://.godot/imported/Sprite-0003-Sheet.png-21ba5f9e73555e005accb2f1201d5faa.ctex"]
+source_file="res://assets/bg_and_tiles/menu_bg.png"
+dest_files=["res://.godot/imported/menu_bg.png-4e5c126d65ccb27a8c16c6e12b1fdccb.ctex"]
 
 [params]
 

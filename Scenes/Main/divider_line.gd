@@ -4,6 +4,7 @@ class_name DividerLine
 enum Type{HALF, SEVEN}
 
 signal position_change(change_pos:Vector2)
+signal hided
 
 const HalfPosition := Vector2(630.0,0.0)
 const SevenPosition := Vector2(886.0,0.0)
@@ -57,3 +58,8 @@ func on_current_npc_in_screen() -> void:
 	tween.chain()
 	tween.tween_callback(hide)
 	
+
+
+func _on_visibility_changed() -> void:
+	if visible == false:
+		hided.emit()

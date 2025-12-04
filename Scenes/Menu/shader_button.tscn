@@ -11,10 +11,15 @@ text = "开始游戏"
 script = ExtResource("2_vjkvl")
 
 [node name="Label" type="Label" parent="."]
-modulate = Color(1, 1, 0.69789743, 1)
 layout_mode = 0
 offset_right = 1.0
 offset_bottom = 23.0
+theme_type_variation = &"ThanksLable"
+theme_override_colors/font_outline_color = Color(0.12323087, 0.1232309, 1.2032688e-08, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
 
 [node name="PressAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_x65wi")

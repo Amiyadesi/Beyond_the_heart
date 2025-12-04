@@ -208,7 +208,7 @@ position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="SpawnPoint" type="Node2D" parent="."]
-position = Vector2(0, -780)
+position = Vector2(1080, -720)
 
 [node name="BossRoomSpike" type="Node2D" parent="."]
 position = Vector2(0, -180)
@@ -587,7 +587,7 @@ position = Vector2(1470, 30)
 shape = SubResource("RectangleShape2D_3o6fj")
 
 [node name="DialogueArea5" parent="DialogueParents" instance=ExtResource("14_sebl8")]
-position = Vector2(0, -120)
+position = Vector2(1080, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea5"]
 shape = SubResource("RectangleShape2D_3o6fj")
@@ -807,9 +807,9 @@ texture = SubResource("AtlasTexture_xh5vd")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1140.0
+offset_left = -480.0
 offset_top = -1440.0
-offset_right = 140.0
+offset_right = 800.0
 offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -825,6 +825,10 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(-30, 60)
 shape = SubResource("RectangleShape2D_lodxs")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+position = Vector2(0, 120)
+color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]

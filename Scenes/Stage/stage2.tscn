@@ -226,6 +226,22 @@ start_emotion = 2
 current_npc = NodePath("Npc")
 stage_bgm = ExtResource("2_ocuqe")
 
+[node name="Label4" type="Label" parent="."]
+offset_left = 3540.0
+offset_top = -120.0
+offset_right = 3644.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 191
+text = "⬇"
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 4800.0
+offset_top = -60.0
+offset_right = 4904.0
+offset_bottom = 195.0
+theme_override_font_sizes/font_size = 191
+text = "⬇"
+
 [node name="ParallaxBackground" parent="." instance=ExtResource("2_huch1")]
 layer = -1
 
@@ -300,7 +316,7 @@ npc_id = "1"
 dialogue_resource = ExtResource("9_o5ury")
 sprite_frames = ExtResource("10_amqu5")
 start_animation = &"think"
-custom_scale = Vector2(-1, 1)
+custom_scale = Vector2(1, 1)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.33333334, 0.33333334, 1)

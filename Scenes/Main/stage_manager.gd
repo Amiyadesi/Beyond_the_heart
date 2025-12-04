@@ -41,18 +41,19 @@ func _ready() -> void :
 
 
 func _preload_stages() -> void :
-	var dir = DirAccess.open(STAGE_PATH)
-	if dir:
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		while file_name != "":
-			if file_name.ends_with(".tscn"):
-				var stage_name = file_name.get_basename()
-				var stage_path = STAGE_PATH + file_name
-				_stage_array.append(stage_path)
-				_stage_cache[stage_name] = _stage_array[-1]
-			file_name = dir.get_next()
-		dir.list_dir_end()
+	# 使用 ResourceLoader 逐个尝试加载按序号命名的场景（stage1, stage2, ...）
+	# 这样在导出后也能可靠地找到资源路径（避免部分平台上 DirAccess 无法列出导出资源的问题）
+	var idx: int = 1
+	while true:
+		var file_name = STAGE_NAME + str(idx) + ".tscn"
+		var stage_path = STAGE_PATH + file_name
+		# 如果资源不存在则认为序列结束
+		if not ResourceLoader.exists(stage_path):
+			break
+		_stage_array.append(stage_path)
+		var stage_name = file_name.get_basename()
+		_stage_cache[stage_name] = stage_path
+		idx += 1
 
 
 

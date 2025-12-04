@@ -300,8 +300,6 @@ position = Vector2(2940, 0)
 [node name="Door2" parent="." instance=ExtResource("7_ohbut")]
 position = Vector2(2940, 60)
 
-[node name="Area2D" type="Area2D" parent="."]
-
 [node name="DialoguePoints" type="Node2D" parent="."]
 
 [node name="DialogueArea" parent="DialoguePoints" instance=ExtResource("15_5mx17")]
@@ -361,6 +359,13 @@ position = Vector2(1680, 420)
 position = Vector2(85, -120)
 shape = SubResource("RectangleShape2D_68d1q")
 
+[node name="CheckPoint3" parent="." instance=ExtResource("21_kw137")]
+position = Vector2(180, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPoint3"]
+position = Vector2(85, -120)
+shape = SubResource("RectangleShape2D_68d1q")
+
 [node name="CheckPoint2" parent="." instance=ExtResource("21_kw137")]
 position = Vector2(2580, 420)
 
@@ -378,31 +383,47 @@ shape = SubResource("RectangleShape2D_kw137")
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="Label" parent="." instance=ExtResource("22_ydioa")]
-offset_left = 960.0
+offset_left = 720.0
 offset_top = 360.0
-offset_right = 1190.0
+offset_right = 973.0
 offset_bottom = 424.0
 theme_override_font_sizes/font_size = 46
 text = "按空格跳跃"
 script = ExtResource("23_01yud")
 
 [node name="Label2" parent="." instance=ExtResource("22_ydioa")]
-offset_left = 1260.0
+offset_left = 1140.0
 offset_top = 300.0
-offset_right = 1490.0
+offset_right = 1496.0
 offset_bottom = 364.0
 theme_override_font_sizes/font_size = 46
 text = "按鼠标右键冲刺"
 script = ExtResource("23_01yud")
 
 [node name="Label3" parent="." instance=ExtResource("22_ydioa")]
-offset_left = 1860.0
+offset_left = 1800.0
 offset_top = 300.0
-offset_right = 2182.0
+offset_right = 2156.0
 offset_bottom = 364.0
 theme_override_font_sizes/font_size = 46
 text = "按鼠标左键放置"
 script = ExtResource("23_01yud")
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 3540.0
+offset_top = -120.0
+offset_right = 3644.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 191
+text = "⬇"
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 2700.0
+offset_top = -60.0
+offset_right = 2889.0
+offset_bottom = 195.0
+theme_override_font_sizes/font_size = 31
+text = "按钮?踩一下"
 
 [connection signal="pressed" from="Button" to="BrickGenerater" method="_on_button_pressed"]
 [connection signal="pressed" from="Button" to="Door" method="_on_button_pressed"]

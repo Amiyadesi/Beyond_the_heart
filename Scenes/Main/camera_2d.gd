@@ -89,7 +89,8 @@ func _process(delta):
 		set_offset(get_offset() - _last_offset)
 		
 func follow_target(delta: float) -> void:
-	global_position = lerp(global_position, target.global_position, 12.0*delta)
+	if top_level == false:
+		global_position = lerp(global_position, target.global_position, 12.0*delta)
 
 func reset_camera() -> void:
 	global_position = normal_position

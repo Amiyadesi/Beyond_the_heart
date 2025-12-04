@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=14 format=3 uid="uid://ddso5ahhkhihv"]
 
 [ext_resource type="AudioStream" uid="uid://doqdvvadvyw18" path="res://assets/sfx/baby_cry.mp3" id="2_1di0l"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
@@ -9,6 +9,7 @@
 [ext_resource type="Shader" uid="uid://c7qlna4obsec" path="res://resources/shader/noise_bg.gdshader" id="5_ab7fb"]
 [ext_resource type="Script" uid="uid://b8k6uso07vsop" path="res://Scenes/Menu/thanks.gd" id="5_gpijq"]
 [ext_resource type="PackedScene" uid="uid://dyewngv8fjxvk" path="res://Scenes/UI/setting_conpoment.tscn" id="5_pn3xf"]
+[ext_resource type="Texture2D" uid="uid://bn44y3f7lvvd1" path="res://assets/bg_and_tiles/menu_bg.png" id="7_4qbh4"]
 [ext_resource type="Theme" uid="uid://cgyyou5obo2l" path="res://resources/tres/main_theme.tres" id="10_w1xia"]
 [ext_resource type="AudioStream" uid="uid://dyyxwbucdpk8c" path="res://assets/music/title.mp3" id="11_nbh3q"]
 
@@ -31,8 +32,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BgTexture" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_4qbh4")
+expand_mode = 1
+
 [node name="Menu" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,59 +69,61 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -152.0
-offset_right = 152.0
-offset_bottom = 105.0
+offset_left = -183.0
+offset_top = 73.0
+offset_right = 146.0
+offset_bottom = 178.0
 grow_horizontal = 2
+theme_type_variation = &"ThanksLable"
 theme_override_font_sizes/font_size = 76
 text = "心之彼方"
 
 [node name="StartButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 545.0
-offset_top = 156.0
-offset_right = 617.0
-offset_bottom = 187.0
+offset_left = 1005.0
+offset_top = 196.0
+offset_right = 1085.0
+offset_bottom = 227.0
 scale = Vector2(2.4399977, 2.4399977)
 
 [node name="ContinueButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 545.0
-offset_top = 264.0
-offset_right = 617.0
-offset_bottom = 295.0
+offset_left = 1005.0
+offset_top = 304.0
+offset_right = 1086.0
+offset_bottom = 335.0
 scale = Vector2(2.4399977, 2.4399977)
 text = "继续游戏"
 
 [node name="QuitButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 545.0
-offset_top = 485.0
-offset_right = 617.0
-offset_bottom = 516.0
+offset_left = 1005.0
+offset_top = 525.0
+offset_right = 1084.0
+offset_bottom = 556.0
 scale = Vector2(2.4399977, 2.4399977)
 text = "退出游戏"
 
 [node name="SettingButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 545.0
-offset_top = 370.0
-offset_right = 617.0
-offset_bottom = 401.0
+offset_left = 1005.0
+offset_top = 410.0
+offset_right = 1085.0
+offset_bottom = 441.0
 scale = Vector2(2.4399977, 2.4399977)
 text = "设置游戏"
 
 [node name="ThanksButton" parent="Menu" instance=ExtResource("2_47vwc")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 546.00006
-offset_top = 589.00006
-offset_right = 618.00006
-offset_bottom = 620.00006
+offset_left = 1006.0
+offset_top = 629.00006
+offset_right = 1086.0
+offset_bottom = 660.00006
 scale = Vector2(2.4399977, 2.4399977)
 text = "致谢名单"
 
@@ -128,6 +141,7 @@ text = "宝宝模式"
 stream = ExtResource("2_1di0l")
 
 [node name="Thanks" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

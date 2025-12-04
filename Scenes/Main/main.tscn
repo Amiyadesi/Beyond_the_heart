@@ -35,7 +35,6 @@ script = ExtResource("1_jjvhh")
 
 [node name="StageManager" type="Node2D" parent="."]
 script = ExtResource("2_b3802")
-debug = true
 debug_stage_name = "stage4"
 
 [node name="Entities" type="Node2D" parent="."]
@@ -162,6 +161,7 @@ mouse_filter = 2
 visible = false
 mouse_filter = 1
 
-[connection signal="hidden" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
+[connection signal="hided" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/TextureRect" method="_on_divider_line_position_change"]
+[connection signal="visibility_changed" from="SubLayer/DividerLine" to="SubLayer/DividerLine" method="_on_visibility_changed"]
