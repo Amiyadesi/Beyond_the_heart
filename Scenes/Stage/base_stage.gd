@@ -21,6 +21,7 @@ func _ready() -> void:
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
+	Global.player.is_dead = false
 
 
 
@@ -45,4 +46,5 @@ func delete_dialogue_area(count: int) -> void:
 func on_dialogue_end() -> void:
 	current_count += 1
 	if current_count >= dialogue_count:
+		Global.player.is_dead = true
 		get_parent().stage_end.emit()

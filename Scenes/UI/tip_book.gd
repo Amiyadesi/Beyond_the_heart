@@ -18,8 +18,8 @@ func enter() -> void:
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 
 func on_stage_entered() -> void:
-	for i in v_box_container.get_children():
-		i.visible = false
+	for i in range(2,v_box_container.get_child_count()):
+		v_box_container.get_child(i).visible = false
 	match Global.current_stage_name:
 		"stage1":
 			for i in range(2,5):

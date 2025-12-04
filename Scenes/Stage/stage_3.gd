@@ -12,6 +12,7 @@ func _ready() -> void:
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
+	Global.player.is_dead = false
 	if MusicPlayer.bgm_player.stream != HalfMusic:
 		MusicPlayer.play_bgm(stage_bgm)
 	$CheckPoints/CheckPoint3.body_entered.connect(on_chackpoint_entered.unbind(1))
