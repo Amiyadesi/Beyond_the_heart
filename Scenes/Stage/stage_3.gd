@@ -15,10 +15,13 @@ func _ready() -> void:
 	if MusicPlayer.bgm_player.stream != HalfMusic:
 		MusicPlayer.play_bgm(stage_bgm)
 	$CheckPoints/CheckPoint3.body_entered.connect(on_chackpoint_entered.unbind(1))
-	$CheckPoints/CheckPoint4.body_entered.connect(func(_body): 
+	$CheckPoints/CheckPoint4.body_entered.connect(func(body): 
 		current_enemy.set_ai_mode(1)
 		current_enemy.die()
-		Global.player.max_energy = 2
+		if Global.current_setting.get("MODE",1)==1:
+			body.max_energy = 2
+		else:
+			body.max_energy = 3
 		Global.player.current_energy = Global.player.max_energy
 		Global.unlock_index = [1,2]
 		MusicPlayer.play_bgm(HalfMusic)
@@ -37,7 +40,10 @@ func delete_dialogue_area(count: int) -> void:
 
 func on_chackpoint_entered() -> void:
 	Global.unlock_index = [1,2]
-	Global.player.max_energy = 2
+	if Global.current_setting.get("MODE",1)==1:
+		Global.player.max_energy = 2
+	else:
+		Global.player.max_energy = 3
 	Global.player.current_energy = Global.player.max_energy
 	MusicPlayer.play_bgm(HalfMusic)
 

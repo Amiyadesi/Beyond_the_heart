@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=16 format=3 uid="uid://ddso5ahhkhihv"]
 
 [ext_resource type="AudioStream" uid="uid://doqdvvadvyw18" path="res://assets/sfx/baby_cry.mp3" id="2_1di0l"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
@@ -12,11 +12,23 @@
 [ext_resource type="Texture2D" uid="uid://bn44y3f7lvvd1" path="res://assets/bg_and_tiles/menu_bg.png" id="7_4qbh4"]
 [ext_resource type="Theme" uid="uid://cgyyou5obo2l" path="res://resources/tres/main_theme.tres" id="10_w1xia"]
 [ext_resource type="AudioStream" uid="uid://dyyxwbucdpk8c" path="res://assets/music/title.mp3" id="11_nbh3q"]
+[ext_resource type="Script" uid="uid://cyathfj37burd" path="res://Scenes/Menu/choson.gd" id="13_3ko7u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ko7u"]
+shader = ExtResource("5_ab7fb")
+shader_parameter/colorMode = 2
+shader_parameter/color = Color(0.41761413, 0.06454519, 0.41563323, 0.72156864)
+shader_parameter/timescale = 0.2
+shader_parameter/hScrollSpeedFactor = 0.0
+shader_parameter/vScrollSpeedFactor = 0.0
+shader_parameter/entropyFactor = 0.845
+shader_parameter/sharpness = 10.0
+shader_parameter/decrease_alpha = 0.515
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gpijq"]
 shader = ExtResource("5_ab7fb")
 shader_parameter/colorMode = 2
-shader_parameter/color = Color(0.3836396, 0.00010073766, 0.38363677, 0.72156864)
+shader_parameter/color = Color(0.0472956, 0.280019, 0.39223972, 0.72156864)
 shader_parameter/timescale = 0.2
 shader_parameter/hScrollSpeedFactor = 0.0
 shader_parameter/vScrollSpeedFactor = 0.0
@@ -61,6 +73,8 @@ transition_packed = ExtResource("2_fssr0")
 script = ExtResource("3_ab7fb")
 animation_enter = 0
 animation_leave = 1
+transition_type = "CUBIC"
+ease_type = "IN_OUT"
 layout = NodePath("..")
 metadata/_custom_type_script = "uid://bimelmc1ce1b2"
 
@@ -154,11 +168,13 @@ script = ExtResource("5_gpijq")
 script = ExtResource("3_ab7fb")
 animation_enter = 5
 animation_leave = 4
+transition_type = "CUBIC"
+ease_type = "IN_OUT"
 layout = NodePath("..")
 metadata/_custom_type_script = "uid://bimelmc1ce1b2"
 
 [node name="Panel" type="Panel" parent="Thanks"]
-material = SubResource("ShaderMaterial_gpijq")
+material = SubResource("ShaderMaterial_3ko7u")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -264,3 +280,79 @@ scale = Vector2(2.3200026, 2.3200026)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "返回菜单"
+
+[node name="Choson" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_3ko7u")
+transition_packed = ExtResource("2_fssr0")
+main_scene = "res://Scenes/Main/main.tscn"
+
+[node name="GuiTransition" type="Node" parent="Choson"]
+script = ExtResource("3_ab7fb")
+animation_enter = 7
+animation_leave = 7
+layout = NodePath("..")
+metadata/_custom_type_script = "uid://bimelmc1ce1b2"
+
+[node name="Panel" type="Panel" parent="Choson"]
+material = SubResource("ShaderMaterial_gpijq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+mouse_filter = 2
+
+[node name="Start" parent="Choson" instance=ExtResource("2_47vwc")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 226.00002
+offset_top = -54.0
+offset_right = 305.0
+offset_bottom = -29.0
+grow_vertical = 2
+scale = Vector2(2.475, 2.475)
+text = "剧情模式"
+
+[node name="Challenge" parent="Choson" instance=ExtResource("2_47vwc")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -481.0
+offset_top = -50.0
+offset_right = -402.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2.475, 2.475)
+text = "挑战模式"
+
+[node name="Return" parent="Choson" instance=ExtResource("2_47vwc")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = -90.0
+offset_right = -52.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2.475, 2.475)
+text = "返回菜单
+"

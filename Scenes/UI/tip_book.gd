@@ -1,5 +1,12 @@
 extends Control
 
+@onready var v_box_container: VBoxContainer = $MarginContainer/ScrollContainer/VBoxContainer
+
+
+func _ready() -> void:
+	GameEvents.stage_entered.connect(on_stage_entered)
+	GameEvents.unlock_tip.connect(func(index): v_box_container.get_child(index).visible = true)
+
 func enter() -> void:
 	visible = true
 	MusicPlayer.stop_all_sfx()
@@ -10,6 +17,25 @@ func enter() -> void:
 	tween.tween_property(self,"modulate:a",1,0.5).from(0)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 
+func on_stage_entered() -> void:
+	for i in v_box_container.get_children():
+		i.visible = false
+	match Global.current_stage_name:
+		"stage1":
+			for i in range(2,5):
+				v_box_container.get_child(i).visible = true
+		"stage2":
+			for i in range(2,8):
+				v_box_container.get_child(i).visible = true
+		"stage3":
+			for i in range(2,9):
+				v_box_container.get_child(i).visible = true
+		"stage4":
+			for i in range(2,14):
+				v_box_container.get_child(i).visible = true
+		"stage5":
+			v_box_container.get_child(15).visible = true
+			
 
 func exit() -> void:
 	var tween = create_tween()

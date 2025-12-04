@@ -1,6 +1,6 @@
 extends BaseBridge
 
-const FLY_DISTANCE := 160
+const FLY_DISTANCE := 300
 
 func _ready() -> void:
 	super._ready()

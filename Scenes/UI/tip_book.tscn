@@ -38,32 +38,144 @@ grow_vertical = 2
 theme_override_constants/margin_left = 128
 theme_override_constants/margin_right = 128
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="Tip1" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Tip1" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
-text = "操作提示"
+text = "提示笔记"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 100)
+[node name="Control2" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Tip2" type="Label" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"ThanksLable"
-text = "离地瞬间可以起跳、触碰水晶获得额外冲刺等等……"
-
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-
-[node name="Tip3" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Tip2" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
-text = "踩上压力板可使发射器发射方块，压力板遇到方块即可打开大门。"
+theme_override_constants/line_spacing = 18
+text = "1.空格键/K：跳跃，高度一格；鼠标右键/L：冲刺，固定为2格距离"
+autowrap_mode = 3
+
+[node name="Tip3" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "2.SHIFT/Q：进入建造模式，出现搭桥的网格。缓时的效果在需要微操的地方有奇效；鼠标左键：搭桥"
+autowrap_mode = 3
+
+[node name="Tip4" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "3.R可以重开关卡"
+autowrap_mode = 3
+
+[node name="Tip5" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "4.踩上压力板可使发射器发射方块，压力板遇到方块即可打开大门"
+autowrap_mode = 3
+
+[node name="Tip6" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "5.离地瞬间可以在空中起跳"
+autowrap_mode = 3
+
+[node name="Tip7" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "6.触碰水晶获得额外一段冲刺"
+autowrap_mode = 3
+
+[node name="Tip8" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "7.“冲动桥”可以反弹外部物体的速度，遇到玩家会赋予其额外一段冲刺"
+autowrap_mode = 3
+
+[node name="Tip9" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "8.脆弱桥在短时间后便会消散，但可以方便地回收再利用"
+autowrap_mode = 3
+
+[node name="Tip10" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "9.场上还出现了追逐的黑影……？"
+autowrap_mode = 3
+
+[node name="Tip11" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "10.Creep内心有许多漂浮的思维，只有打破全部负面的“幻觉”才能更进一步，请仔细辨别"
+autowrap_mode = 3
+
+[node name="Tip12" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "11.移动平台会在附上“冲动桥”后按一定路径来回移动"
+autowrap_mode = 3
+
+[node name="Tip13" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "12.现在黑影出现在前方每3秒发射火球，但触碰能击退她"
+autowrap_mode = 3
+
+[node name="Tip14" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "13.搭档投放了8个能有效伤害她的“稳定锚点”，需要全部集齐它"
+autowrap_mode = 3
+
+[node name="Tip15" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/line_spacing = 18
+text = "14. 你还想看啥？都选择挑战模式了，自己跑酷！"
 autowrap_mode = 3

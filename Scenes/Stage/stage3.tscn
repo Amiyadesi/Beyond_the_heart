@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=4 uid="uid://ck0qtn1lsvqe4"]
+[gd_scene load_steps=31 format=4 uid="uid://ck0qtn1lsvqe4"]
 
 [ext_resource type="Script" uid="uid://cba0ogu1mvjdo" path="res://Scenes/Stage/stage_3.gd" id="1_r460l"]
 [ext_resource type="AudioStream" uid="uid://b0sppppcb36dc" path="res://assets/music/Stage3 1-3.mp3" id="2_5p1dj"]
@@ -28,6 +28,9 @@ size = Vector2(20, 600)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ufgim"]
 size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p1dj"]
+size = Vector2(20, 300)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ycy0w"]
 texture = ExtResource("15_6yc83")
@@ -292,7 +295,7 @@ position = Vector2(420, 0)
 shape = SubResource("RectangleShape2D_ufgim")
 
 [node name="DialogueArea4" parent="DialogueParents" instance=ExtResource("15_ow2au")]
-position = Vector2(1620, 120)
+position = Vector2(1620, 60)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea4"]
 shape = SubResource("RectangleShape2D_ufgim")
@@ -301,7 +304,8 @@ shape = SubResource("RectangleShape2D_ufgim")
 position = Vector2(2160, 300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea5"]
-shape = SubResource("RectangleShape2D_ufgim")
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_5p1dj")
 
 [node name="DialogueArea6" parent="DialogueParents" instance=ExtResource("15_ow2au")]
 position = Vector2(3240, 360)

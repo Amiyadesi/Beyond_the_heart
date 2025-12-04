@@ -74,6 +74,7 @@ func _ready() -> void:
 	if Global.current_setting.get("MODE",1) == 0:
 		jump_speed *= 1.1
 		dash_speed *= 1.1
+		max_energy += 1
 	
 	await get_parent().ready
 	energy_change.emit(current_energy/max_energy)
@@ -217,6 +218,8 @@ func freeze() -> void:
 
 func on_dialogue_start(_id:String, bo: bool) -> void:
 	if bo:
+		if in_build:
+			on_pre_build_pressed()
 		is_in_dia = true
 		freeze()
 		can_pre_build = false

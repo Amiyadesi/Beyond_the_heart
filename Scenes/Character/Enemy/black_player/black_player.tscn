@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dumskwuacrle3"]
+[gd_scene load_steps=22 format=3 uid="uid://dumskwuacrle3"]
 
 [ext_resource type="Script" uid="uid://cg2eg5n48mddo" path="res://Scenes/Character/Enemy/black_player/black_player.gd" id="1_k3hka"]
 [ext_resource type="SpriteFrames" uid="uid://18umy0t52u68" path="res://Scenes/Character/Enemy/black_player/black_player.tres" id="2_ir3tv"]
@@ -78,8 +78,6 @@ scale_min = 2.0
 scale_max = 2.0
 scale_curve = SubResource("CurveTexture_fp5qo")
 color_ramp = SubResource("GradientTexture1D_q2jih")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0k8v2"]
 
 [node name="BlackPlayer" type="CharacterBody2D" groups=["Can_Save", "npc"]]
 collision_layer = 4
@@ -222,7 +220,6 @@ process_material = SubResource("ParticleProcessMaterial_leoiu")
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
 offset_right = 40.0
 offset_bottom = 40.0
-texture_under = SubResource("AtlasTexture_0k8v2")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_fn2gb")

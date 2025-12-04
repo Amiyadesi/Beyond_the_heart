@@ -36,10 +36,8 @@ func _ready() -> void:
 
 
 func on_start_pressed() -> void:
-	var transition :Transition= transition_packed.instantiate()
-	transition.is_show_prograss = true
-	transition.next_scene_path = main_scene
-	add_child(transition)
+	GuiTransitions.go_to("Choson")
+	
 
 func on_setting_pressed() -> void:
 	if setting_conpoment.visible:

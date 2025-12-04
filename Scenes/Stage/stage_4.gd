@@ -71,7 +71,10 @@ func delete_dialogue_area(count: int) -> void:
 
 
 func _on_check_point_2_body_entered(body: Player) -> void:
-	body.max_energy = 2
+	if Global.current_setting.get("MODE",1)==1:
+		body.max_energy = 2
+	else:
+		body.max_energy = 3
 	current_npc.change_emotion(Npc.Emotion.MANIA)
 	body.current_energy = body.max_energy
 	current_npc.start_index = 3
@@ -79,7 +82,10 @@ func _on_check_point_2_body_entered(body: Player) -> void:
 
 
 func _on_check_point_4_body_entered(body: Player) -> void:
-	body.max_energy = 1
+	if Global.current_setting.get("MODE",1)==1:
+		body.max_energy = 1
+	else:
+		body.max_energy = 2
 	body.current_energy = body.max_energy
 	current_npc.change_emotion(Npc.Emotion.DEPRESSED)
 	current_npc.hurt_box.queue_free()

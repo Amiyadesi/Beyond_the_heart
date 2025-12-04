@@ -50,6 +50,7 @@ func _on_health_changed(cur_percent: float) -> void:
 
 func _on_character_energy_change(cur_percent:float) -> void:
 	var tween := create_tween()
+	tween.set_ignore_time_scale()
 	tween.tween_property(energy_bar,"value",cur_percent,0.2)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 
