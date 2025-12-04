@@ -23,6 +23,7 @@ enum State {
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 var is_dead:bool
+var is_in_dia:bool
 var last_input_position:Vector2
 var current_dash_count: int = 0
 var dash_enabled: bool = true
@@ -61,7 +62,6 @@ func _ready() -> void:
 		current_npc = null
 		)
 	
-	current_energy = max_energy
 
 	
 	state_machine.add_state("move", PlayerStateMove.new())
@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
-	if is_on_floor():
+	if is_on_floor_only():
 		if current_dash_count < 1:
 			restore_dash(1)
 	
@@ -208,7 +208,8 @@ func on_stage_entered() -> void:
 	current_energy = max_energy
 	can_pre_build = true
 	await get_tree().create_timer(.8).timeout
-	set_paused(false)
+	if !is_in_dia:
+		set_paused(false)
 
 func freeze() -> void:
 	velocity = Vector2.ZERO
@@ -216,11 +217,13 @@ func freeze() -> void:
 
 func on_dialogue_start(_id:String, bo: bool) -> void:
 	if bo:
+		is_in_dia = true
 		freeze()
 		can_pre_build = false
 
 
 func on_dialogue_end() -> void:
-	if is_pause:
+	if is_in_dia:
+		is_in_dia = false
 		set_paused(false)
 		can_pre_build = true

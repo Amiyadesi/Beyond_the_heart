@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dsekjwh6ip5pc"]
+[gd_scene load_steps=22 format=3 uid="uid://dsekjwh6ip5pc"]
 
 [ext_resource type="PackedScene" uid="uid://br43ptpui8ikh" path="res://Scenes/Character/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://nftt6xxx60gr" path="res://Scenes/Main/main.gd" id="1_jjvhh"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://boe6tohddt3hq" path="res://assets/bridge/qiao1.png" id="14_2ok46"]
 [ext_resource type="Script" uid="uid://c0t73qhci726b" path="res://Scenes/Main/fake_texture.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://dr6xmkyflongs" path="res://Scenes/Main/camera_2d.gd" id="16_2ok46"]
+[ext_resource type="PackedScene" uid="uid://684hyjtt5w1m" path="res://Scenes/UI/tip_book.tscn" id="17_koken"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_344ge"]
 viewport_path = NodePath("SubLayer/SubViewportContainer/SubViewport")
@@ -160,6 +161,9 @@ mouse_filter = 2
 [node name="SettingConpoment" parent="CanvasLayer" instance=ExtResource("11_koken")]
 visible = false
 mouse_filter = 1
+
+[node name="TipBook" parent="CanvasLayer" instance=ExtResource("17_koken")]
+visible = false
 
 [connection signal="hided" from="SubLayer/DividerLine" to="." method="_on_divider_line_hidden"]
 [connection signal="position_change" from="SubLayer/DividerLine" to="SubLayer/SubViewportContainer/SubViewport" method="_on_divider_line_position_change"]

@@ -102,7 +102,7 @@ theme = ExtResource("4_6gv0b")
 theme_override_styles/fill = SubResource("StyleBoxTexture_ui2yr")
 max_value = 1.0
 step = 0.001
-value = 0.455
+value = 1.0
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 2

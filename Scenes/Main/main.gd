@@ -129,6 +129,22 @@ func _input(event: InputEvent) -> void:
 						if res.size() > 0:
 							allow_place = true
 							break
+				var space = get_world_2d().direct_space_state
+				var cell_center = mouse_cell_pos * BRIDGE_SIZE + BRIDGE_SIZE / 2.0
+				var params = PhysicsShapeQueryParameters2D.new()
+				var circle = CircleShape2D.new()
+				circle.radius = 6.0
+				params.shape = circle
+				params.transform = Transform2D(0, cell_center)
+				# 只检测 layer 1
+				params.collision_mask = 1
+				# 同时检测 Area 和 Body，不区分类型
+				params.collide_with_bodies = true
+				params.collide_with_areas = true
+				var res = space.intersect_shape(params, 1)
+				if res.size() > 0:
+					allow_place = false
+				
 				
 				if not allow_place:
 					# 触发假桥震动提示（短促左右抖动），并阻止放置
@@ -156,7 +172,6 @@ func _input(event: InputEvent) -> void:
 				bridge.rotation_degrees = fack_bridge.rotation_degrees
 				MusicPlayer.play_sfx("BuildBridge")
 				add_child(bridge)
-				Global.player.on_pre_build_pressed()
 				if Global.unlock_index != []:
 					Global.unlock_index.erase(current_npc.current_emotion as int)
 					ui.player_container.on_bridge_switched(Global.unlock_index.front() if !Global.unlock_index.is_empty() else current_npc.current_emotion as int)      

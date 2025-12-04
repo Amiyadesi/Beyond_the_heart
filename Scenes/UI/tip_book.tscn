@@ -1,0 +1,69 @@
+[gd_scene load_steps=4 format=3 uid="uid://684hyjtt5w1m"]
+
+[ext_resource type="Script" uid="uid://dvakx54p1o3hw" path="res://Scenes/UI/tip_book.gd" id="1_qvuk4"]
+[ext_resource type="Shader" uid="uid://cw3aq1ce0etbn" path="res://Scenes/UI/blur.gdshader" id="2_do0i1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yuf2k"]
+shader = ExtResource("2_do0i1")
+shader_parameter/strength = 4.329000202367619
+shader_parameter/mix_percentage = 0.1450000068875
+
+[node name="TipBook" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qvuk4")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_yuf2k")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_right = 128
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Tip1" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+text = "操作提示"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Tip2" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+text = "离地瞬间可以起跳、触碰水晶获得额外冲刺等等……"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Tip3" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+text = "踩上压力板可使发射器发射方块，压力板遇到方块即可打开大门。"
+autowrap_mode = 3

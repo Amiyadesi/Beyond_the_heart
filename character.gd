@@ -31,8 +31,19 @@ var can_jump: bool = true
 ## Energy
 var current_energy := 0.0:
 	set(v):
-		current_energy = clampi(v,0,max_energy)
-		energy_change.emit(current_energy/max_energy)
+		if v >= current_energy:
+			if Global.current_setting.get("MODE",1) == 1:
+				current_energy = clampf(v,0,max_energy)
+				energy_change.emit(current_energy/max_energy)
+			else:
+				current_energy = clampf(v+1,0,max_energy+1)
+				energy_change.emit(current_energy/(max_energy+1))
+		else:
+			current_energy = v
+			if Global.current_setting.get("MODE",1) == 1:
+				energy_change.emit(v/max_energy)
+			else:
+				energy_change.emit(v/(max_energy+1))
 
 
 

@@ -49,7 +49,10 @@ func _on_health_changed(cur_percent: float) -> void:
 
 
 func _on_character_energy_change(cur_percent:float) -> void:
-	energy_bar.value = cur_percent
+	var tween := create_tween()
+	tween.tween_property(energy_bar,"value",cur_percent,0.2)\
+	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+
 
 func _on_character_bridge_changed(cur_index:int) -> void:
 	# 安全检查：确保character不为null

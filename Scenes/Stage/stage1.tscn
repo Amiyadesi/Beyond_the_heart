@@ -388,7 +388,7 @@ offset_top = 360.0
 offset_right = 973.0
 offset_bottom = 424.0
 theme_override_font_sizes/font_size = 46
-text = "按空格跳跃"
+text = "按空格/K跳跃"
 script = ExtResource("23_01yud")
 
 [node name="Label2" parent="." instance=ExtResource("22_ydioa")]
@@ -397,7 +397,7 @@ offset_top = 300.0
 offset_right = 1496.0
 offset_bottom = 364.0
 theme_override_font_sizes/font_size = 46
-text = "按鼠标右键冲刺"
+text = "按鼠标右键/L冲刺"
 script = ExtResource("23_01yud")
 
 [node name="Label3" parent="." instance=ExtResource("22_ydioa")]
@@ -416,14 +416,6 @@ offset_right = 3644.0
 offset_bottom = 135.0
 theme_override_font_sizes/font_size = 191
 text = "⬇"
-
-[node name="Label5" type="Label" parent="."]
-offset_left = 2700.0
-offset_top = -60.0
-offset_right = 2889.0
-offset_bottom = 195.0
-theme_override_font_sizes/font_size = 31
-text = "按钮?踩一下"
 
 [connection signal="pressed" from="Button" to="BrickGenerater" method="_on_button_pressed"]
 [connection signal="pressed" from="Button" to="Door" method="_on_button_pressed"]

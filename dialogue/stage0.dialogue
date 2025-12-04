@@ -18,7 +18,7 @@ elif current_npc.current_count == 1:
 	Anchor: 但是不用担心!我是来帮助你的!
 	Anchor: 这里只有你和我,所以有什么想说的话,你尽管说就好啦
 	Lucien: [do current_balloon.change_texture("ZM")]...
-	旁白: 按下Q进入建造模式,可使内心空间时间流速减缓，并释放“搭桥”的能力越过险境.
+	旁白: 按下Q/Shift进入建造模式,可使内心空间时间流速减缓，并释放“搭桥”的能力越过险境.
 	旁白: 如果在空间里卡死，可以按下R重开本关。
 	旁白: 祝你好运,Anchor.
 	do Global.main.divider_seven()

@@ -23,7 +23,7 @@ func enter(_data: Dictionary = {}) -> void:
 		animation.play("move")
 		is_move = true
 		MusicPlayer.play_sfx("Move")
-	character.can_jump = true
+	character.can_jump = false
 	if character.current_dash_count < 1:
 		character.restore_dash(1)
 	# 获取输入处理器
@@ -105,7 +105,7 @@ func _check_fall_transition() -> void:
 
 # 检查是否可以跳跃
 func _can_jump() -> bool:
-	return (coyote_timer > 0.0 or input_handler.has_buffered_input("jump")) && character.can_jump
+	return (coyote_timer > 0.0 && input_handler.has_buffered_input("jump")) && character.can_jump
 
 func can_transition_to(_target_state: String) -> bool:
 	return true

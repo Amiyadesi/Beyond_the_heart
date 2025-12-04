@@ -8,6 +8,9 @@ func _ready() -> void:
 func on_body_entered(_body:Player) -> void:
 	SaveManager.save_game()
 	Global.player.is_dead = false
-	Global.player.current_energy = Global.player.max_energy
+	if Global.current_setting.get("MODE",1)==1:
+		Global.player.current_energy = Global.player.max_energy
+	else:
+		Global.player.current_energy = Global.player.max_energy+1
 	Global.player.set_paused(false)
 	queue_free()
