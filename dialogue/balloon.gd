@@ -48,6 +48,12 @@ const DIALOGUE_TEXTURE = {
 		HJ = preload("res://assets/dialogue/C/C_hj.png"), ##幻觉
 		ZZ = preload("res://assets/dialogue/C/C_zz.png"), ##自责
 		KX = preload("res://assets/dialogue/C/C_kx.png") ##苦笑
+	},
+	"？？？" = {
+		BS = preload("res://assets/dialogue/B/black.png")
+	},
+	旁白 = {
+		BS = preload("res://assets/dialogue/pb.png")
 	}
 }
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bx4css8v7617m"]
+[gd_scene load_steps=13 format=3 uid="uid://bx4css8v7617m"]
 
 [ext_resource type="Script" uid="uid://bjy533fgy8gux" path="res://utils/music_player.gd" id="1_gifcd"]
 [ext_resource type="AudioStream" uid="uid://c7mhdkq40c62d" path="res://assets/sfx/build_bridge.wav" id="2_1y1b1"]
@@ -8,6 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://3ak8nohrrutk" path="res://assets/sfx/death.wav" id="4_tieei"]
 [ext_resource type="AudioStream" uid="uid://blpld126b1w2x" path="res://assets/sfx/get star.mp3" id="5_aoqw1"]
 [ext_resource type="AudioStream" uid="uid://c11ostxw66wv1" path="res://assets/sfx/move.ogg" id="5_hqin1"]
+[ext_resource type="AudioStream" uid="uid://ohv4l7bsojqm" path="res://assets/sfx/269315__kwahmah_02__swoosh17.wav" id="6_yd3a0"]
+[ext_resource type="AudioStream" uid="uid://dl3nclia15imd" path="res://assets/sfx/whisper2.mp3" id="7_4pekk"]
+[ext_resource type="AudioStream" uid="uid://bvu3q3avowk34" path="res://assets/sfx/whisper.mp3" id="8_raqbm"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_e78l4"]
+streams_count = 3
+stream_0/stream = ExtResource("6_yd3a0")
+stream_1/stream = ExtResource("7_4pekk")
+stream_2/stream = ExtResource("8_raqbm")
 
 [node name="MusicPlayer" type="Node"]
 process_mode = 3
@@ -32,7 +41,9 @@ bus = &"SFX"
 stream = ExtResource("5_aoqw1")
 bus = &"SFX"
 
-[node name="UIFocus" type="AudioStreamPlayer" parent="SFX"]
+[node name="Delusion" type="AudioStreamPlayer" parent="SFX"]
+stream = SubResource("AudioStreamRandomizer_e78l4")
+volume_db = 10.0
 bus = &"SFX"
 
 [node name="Die" type="AudioStreamPlayer" parent="SFX"]

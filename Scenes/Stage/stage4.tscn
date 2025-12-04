@@ -842,6 +842,7 @@ position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
+[connection signal="body_entered" from="CheckPointsParents/CheckPoint5" to="." method="_on_check_point_5_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint3" to="." method="_on_check_point_3_body_entered"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint4" to="." method="_on_check_point_4_body_entered"]

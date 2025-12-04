@@ -373,6 +373,13 @@ position = Vector2(5520, 540)
 position = Vector2(0, -300)
 shape = SubResource("RectangleShape2D_o5ury")
 
+[node name="DialogueArea5" parent="DialoguePoints" instance=ExtResource("15_bswcx")]
+position = Vector2(8040, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialoguePoints/DialogueArea5"]
+position = Vector2(0, -300)
+shape = SubResource("RectangleShape2D_o5ury")
+
 [node name="TimeStopArea" type="Area2D" parent="."]
 position = Vector2(2220, 600)
 collision_layer = 0

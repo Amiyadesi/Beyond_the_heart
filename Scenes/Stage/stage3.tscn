@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=4 uid="uid://ck0qtn1lsvqe4"]
+[gd_scene load_steps=33 format=4 uid="uid://ck0qtn1lsvqe4"]
 
 [ext_resource type="Script" uid="uid://cba0ogu1mvjdo" path="res://Scenes/Stage/stage_3.gd" id="1_r460l"]
 [ext_resource type="AudioStream" uid="uid://b0sppppcb36dc" path="res://assets/music/Stage3 1-3.mp3" id="2_5p1dj"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cyhb2p087x10c" path="res://Scenes/Bridges/door.tscn" id="17_1q1y5"]
 [ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="19_3kgcl"]
 [ext_resource type="PackedScene" uid="uid://dk6ydwwv52y2h" path="res://Scenes/Stage/stage_organ/spike.tscn" id="20_3kgcl"]
+[ext_resource type="PackedScene" uid="uid://cpwwjavsa764b" path="res://Scenes/Stage/stage_organ/star.tscn" id="23_sis2g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hk2ub"]
 size = Vector2(20, 600)
@@ -31,6 +32,9 @@ size = Vector2(20, 600)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5p1dj"]
 size = Vector2(20, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sis2g"]
+size = Vector2(20, 600)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ycy0w"]
 texture = ExtResource("15_6yc83")
@@ -106,6 +110,22 @@ texture = ExtResource("3_5p1dj")
 texture = ExtResource("4_sis2g")
 
 [node name="2Beijing4" type="Sprite2D" parent="FakeBg"]
+texture = ExtResource("5_vnxol")
+
+[node name="2Beijing5" type="Sprite2D" parent="FakeBg"]
+position = Vector2(1, -720)
+texture = ExtResource("2_ycy0w")
+
+[node name="2Beijing6" type="Sprite2D" parent="FakeBg"]
+position = Vector2(1, -720)
+texture = ExtResource("3_5p1dj")
+
+[node name="2Beijing7" type="Sprite2D" parent="FakeBg"]
+position = Vector2(1, -720)
+texture = ExtResource("4_sis2g")
+
+[node name="2Beijing8" type="Sprite2D" parent="FakeBg"]
+position = Vector2(1, -720)
 texture = ExtResource("5_vnxol")
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("6_ow2au")]
@@ -320,7 +340,8 @@ shape = SubResource("RectangleShape2D_ufgim")
 position = Vector2(5100, 360)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea7"]
-shape = SubResource("RectangleShape2D_ufgim")
+position = Vector2(1, -184)
+shape = SubResource("RectangleShape2D_sis2g")
 
 [node name="DashParents" type="Node2D" parent="."]
 
@@ -464,18 +485,6 @@ sprite_rotation = 90.0
 position = Vector2(0, -30)
 scale = Vector2(1, 0.5)
 
-[node name="Spike3" parent="MovePlatform2" instance=ExtResource("20_3kgcl")]
-position = Vector2(-2040, 60)
-
-[node name="Spike4" parent="MovePlatform2" instance=ExtResource("20_3kgcl")]
-position = Vector2(-2100, 60)
-
-[node name="Spike5" parent="MovePlatform2" instance=ExtResource("20_3kgcl")]
-position = Vector2(-2160, 60)
-
-[node name="Spike11" parent="MovePlatform2" instance=ExtResource("20_3kgcl")]
-position = Vector2(-2220, 60)
-
 [node name="MovePlatform3" parent="." instance=ExtResource("19_3kgcl")]
 position = Vector2(3360, -120)
 move_distance = 1000.0
@@ -490,11 +499,26 @@ scale = Vector2(1, 0.5)
 [node name="DashGenerate" parent="." instance=ExtResource("14_6yc83")]
 position = Vector2(3300, 180)
 
-[node name="DashGenerate3" parent="." instance=ExtResource("14_6yc83")]
-position = Vector2(3300, -120)
-
 [node name="DashGenerate2" parent="." instance=ExtResource("14_6yc83")]
 position = Vector2(3300, 0)
+
+[node name="Star" parent="." instance=ExtResource("23_sis2g")]
+position = Vector2(1020, 540)
+
+[node name="Star2" parent="." instance=ExtResource("23_sis2g")]
+position = Vector2(4500, 0)
+
+[node name="Spike3" parent="." instance=ExtResource("20_3kgcl")]
+position = Vector2(1320, 540)
+
+[node name="Spike4" parent="." instance=ExtResource("20_3kgcl")]
+position = Vector2(1260, 540)
+
+[node name="Spike5" parent="." instance=ExtResource("20_3kgcl")]
+position = Vector2(1200, 540)
+
+[node name="Spike11" parent="." instance=ExtResource("20_3kgcl")]
+position = Vector2(1140, 540)
 
 [connection signal="body_entered" from="DelusionParents/Delusion" to="DoorParents/Door" method="_on_button_pressed"]
 [connection signal="body_entered" from="DelusionParents/Delusion4" to="DoorParents/Door2" method="_on_button_pressed"]

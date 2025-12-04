@@ -44,6 +44,7 @@ func _process(delta: float) -> void:
 
 
 func on_body_entered(body: Character) -> void:
+	MusicPlayer.play_sfx("Delusion")
 	if type == TYPE.WORSE:
 		body.die()
 	queue_free()

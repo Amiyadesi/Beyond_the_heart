@@ -21,6 +21,7 @@ func _ready() -> void:
 	Global.main.sub_layer.visible = false
 	Global.main.ui.visible = false
 	area_2d.body_entered.connect(on_tmpe_entered.unbind(1))
+	Global.current_stage_name = "stage4"
 
 func show_sprite(index:int) -> void:
 	var tween = create_tween()
@@ -123,3 +124,12 @@ func _on_buff_body_entered(body: Node2D) -> void:
 	if current_npc.current_hp == 0:
 		for i:Node2D in boss_room_spike.get_children():
 			i.move_down()
+
+
+func _on_check_point_5_body_entered(body: Node2D) -> void:
+	if Global.current_setting.get("MODE",1)==1:
+		body.max_energy = 2
+	else:
+		body.max_energy = 3
+	current_npc.change_emotion(Npc.Emotion.MANIA)
+	current_npc.start_index = 3
