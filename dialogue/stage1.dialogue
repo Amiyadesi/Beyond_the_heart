@@ -25,11 +25,11 @@ elif current_npc.current_count == 2:
 elif current_npc.current_count == 3:
 	do Global.main.divider_half()
 	do current_npc.change_animate("up_head")
-	Lucien: [do current_balloon.change_texture("KZ")]还想来救赎我?可笑...[next=auto]
+	Lucien: [do current_balloon.change_texture("KZ")]还想来救赎我?可笑..[next=auto]
 	Lucien: [do current_balloon.change_texture("KZ")]我的人生是一场注定失败的战斗。你也好，我也好，[shake rate=20 level=10]我们都阻止不了这罕见病的摧残！[/shake]
 	do current_npc.change_animate("down_head")
 	do current_npc.change_animate("think")
-	Lucien: [do current_balloon.change_texture("SW")]我已经没什么能失去的了...
+	Lucien: [do current_balloon.change_texture("SW")]我已经没什么能失去的了..
 	Anchor: ...你说的对，很多结果我们已经无法改变。
 	Anchor: [do current_balloon.change_texture("JY")]但正因如此，我们才格外地珍惜还能改变的东西。
 	Lucien: [do current_balloon.change_texture("JY")][shake rate=20 level=10]...[/shake]
@@ -38,7 +38,7 @@ elif current_npc.current_count == 4:
 	do Global.main.divider_half()
 	do current_npc.change_animate("up_head")
 	Lucien: [do current_balloon.change_texture("SW")]...我又梦见了那个可悲的西西弗斯……
-	Lucien: [do current_balloon.change_texture("JY")]何其荒谬...既然他永远都推不上山顶，那他日复一日地推巨石的意义何在？
+	Lucien: [do current_balloon.change_texture("JY")]何其荒谬..既然他永远都推不上山顶，那他日复一日地推巨石的意义何在？
 	Lucien: [do current_balloon.change_texture("JY")]凭什么你们得以安然地作画，自由地在草地里放风筝。而我的那条风筝生来就被掐断了线！
 	Anchor: [do current_balloon.change_texture("JY")]但是，我们的意义可以不由命运赋予.
 	Anchor: [do current_balloon.change_texture("JY")]西西弗斯清醒地知道自己一定无法战胜众神。但他还是每一次都选择拒绝投降。
@@ -51,7 +51,7 @@ elif current_npc.current_count == 4:
 elif current_npc.current_count == 5:
 	do current_npc.change_animate("up_head")
 	do current_npc.change_animate("idle")
-	Lucien: [do current_balloon.change_texture("SW")]所以，我也能为自己创造意义吗...
+	Lucien: [do current_balloon.change_texture("SW")]所以，我也能为自己创造意义吗..
 	Lucien: [do current_balloon.change_texture("JY")]可世界又是如此不公平！我终究还是无法做更多的事，为我也好，为我爱的人也好...
 	Anchor: 也许在茫茫宇宙中，我们就算做再多的事也改变不了什么。
 	Anchor: 世界是荒谬的，毫无预兆的灾祸也许下一秒就会夺走某人的一切美好.

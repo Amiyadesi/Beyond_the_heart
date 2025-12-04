@@ -353,6 +353,7 @@ position = Vector2(480, 180)
 
 [node name="DialogueArea2" parent="DialoguePoints" instance=ExtResource("15_bswcx")]
 position = Vector2(2940, 480)
+unlock_tips = Array[int]([8])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialoguePoints/DialogueArea2"]
 position = Vector2(0, -300)

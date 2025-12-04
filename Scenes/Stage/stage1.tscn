@@ -310,6 +310,7 @@ shape = SubResource("RectangleShape2D_or3l0")
 
 [node name="DialogueArea2" parent="DialoguePoints" instance=ExtResource("15_5mx17")]
 position = Vector2(1680, 480)
+unlock_tips = Array[int]([3, 4])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialoguePoints/DialogueArea2"]
 position = Vector2(0, -300)

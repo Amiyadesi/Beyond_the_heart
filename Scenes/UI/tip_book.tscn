@@ -46,15 +46,13 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Tip1" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
-visible = false
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
-text = "提示笔记"
+text = "笔记"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Control2" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer"]
-visible = false
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
