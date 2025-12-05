@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ddso5ahhkhihv"]
+[gd_scene load_steps=19 format=3 uid="uid://ddso5ahhkhihv"]
 
 [ext_resource type="AudioStream" uid="uid://doqdvvadvyw18" path="res://assets/sfx/baby_cry.mp3" id="2_1di0l"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://Scenes/Menu/shader_button.tscn" id="2_47vwc"]
@@ -13,6 +13,8 @@
 [ext_resource type="Theme" uid="uid://cgyyou5obo2l" path="res://resources/tres/main_theme.tres" id="10_w1xia"]
 [ext_resource type="AudioStream" uid="uid://dyyxwbucdpk8c" path="res://assets/music/title.mp3" id="11_nbh3q"]
 [ext_resource type="Script" uid="uid://cyathfj37burd" path="res://Scenes/Menu/choson.gd" id="13_3ko7u"]
+[ext_resource type="Theme" uid="uid://8u7g4ayxit8k" path="res://resources/tres/theme.tres" id="13_jqrnd"]
+[ext_resource type="Script" uid="uid://b6kxwjr2edqqx" path="res://Scenes/Menu/difficult.gd" id="14_jqrnd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ko7u"]
 shader = ExtResource("5_ab7fb")
@@ -28,13 +30,15 @@ shader_parameter/decrease_alpha = 0.515
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gpijq"]
 shader = ExtResource("5_ab7fb")
 shader_parameter/colorMode = 2
-shader_parameter/color = Color(0.0472956, 0.280019, 0.39223972, 0.72156864)
+shader_parameter/color = Color(0.43152565, 0.36649796, 0.16037956, 0.72156864)
 shader_parameter/timescale = 0.2
 shader_parameter/hScrollSpeedFactor = 0.0
 shader_parameter/vScrollSpeedFactor = 0.0
 shader_parameter/entropyFactor = 0.845
 shader_parameter/sharpness = 10.0
 shader_parameter/decrease_alpha = 0.515
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_2sy2r"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -65,8 +69,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_pn3xf")
 title = ExtResource("11_nbh3q")
-baby_cry = ExtResource("2_1di0l")
-baby_laugh = ExtResource("3_w1xia")
 main_scene = "res://Scenes/Main/main.tscn"
 transition_packed = ExtResource("2_fssr0")
 
@@ -150,12 +152,10 @@ layout_mode = 1
 unique_name_in_owner = true
 layout_mode = 0
 scale = Vector2(2.2799988, 2.2799988)
-text = "宝宝模式"
-
-[node name="BabyStream" type="AudioStreamPlayer" parent="Menu"]
-stream = ExtResource("2_1di0l")
+text = "模式调整"
 
 [node name="Thanks" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -356,3 +356,104 @@ grow_vertical = 0
 scale = Vector2(2.475, 2.475)
 text = "返回菜单
 "
+
+[node name="Difficult" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_jqrnd")
+baby_cry = ExtResource("2_1di0l")
+baby_laugh = ExtResource("3_w1xia")
+
+[node name="GuiTransition" type="Node" parent="Difficult"]
+script = ExtResource("3_ab7fb")
+layout = NodePath("..")
+metadata/_custom_type_script = "uid://bimelmc1ce1b2"
+
+[node name="Panel" type="Panel" parent="Difficult"]
+material = SubResource("ShaderMaterial_gpijq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Difficult"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -323.0
+offset_right = 77.0
+offset_bottom = -101.0
+grow_vertical = 2
+scale = Vector2(3.03, 3.03)
+theme_override_constants/separation = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Difficult/VBoxContainer"]
+layout_mode = 2
+
+[node name="EazyButton" type="Button" parent="Difficult/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("13_jqrnd")
+theme_type_variation = &"FlatButton"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_2sy2r")
+text = "宝宝模式"
+
+[node name="Label" type="Label" parent="Difficult/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "宝宝"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Difficult/VBoxContainer"]
+layout_mode = 2
+
+[node name="NormalButton" type="Button" parent="Difficult/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("13_jqrnd")
+theme_type_variation = &"FlatButton"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_2sy2r")
+text = "普通模式"
+
+[node name="Label2" type="Label" parent="Difficult/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "普通"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Difficult/VBoxContainer"]
+layout_mode = 2
+
+[node name="DiffcultButton" type="Button" parent="Difficult/VBoxContainer/HBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("13_jqrnd")
+theme_type_variation = &"FlatButton"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_2sy2r")
+text = "地狱模式"
+
+[node name="Label3" type="Label" parent="Difficult/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "困难"
+
+[node name="BabyStream" type="AudioStreamPlayer" parent="Difficult"]
+stream = ExtResource("2_1di0l")
+
+[node name="ReturnButton" parent="Difficult" instance=ExtResource("2_47vwc")]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 625.0
+offset_right = 588.0
+offset_bottom = 650.0
+scale = Vector2(3.03, 3.03)
+text = "返回菜单"

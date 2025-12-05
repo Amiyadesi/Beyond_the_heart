@@ -28,6 +28,7 @@ func on_dialogue_end() -> void:
 		var tween = create_tween()
 		tween.tween_property(push_brick, "global_position:x", 2040, 2.0).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 		Global.player.can_pre_build = false
+		Global.player.freeze()
 		tween.tween_callback(func():
 			Global.player.velocity = Vector2.RIGHT * push_speed
 			current_npc.change_emotion(Npc.Emotion.MANIA)

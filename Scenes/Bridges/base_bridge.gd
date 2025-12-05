@@ -21,7 +21,7 @@ func _ready() -> void:
 func get_texture() -> Texture2D:
 	return texture
 
-func exit() -> void:
+func die() -> void:
 	var tween = create_tween()
 	tween.tween_property($Sprite2D.material,"shader_parameter/progress", 1.9,0.3).from(-1.3)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)

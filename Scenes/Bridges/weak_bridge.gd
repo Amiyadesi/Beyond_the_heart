@@ -2,7 +2,6 @@ extends BaseBridge
 
 @export var is_special:bool
 
-const DissloveShader := preload("res://resources/tres/card_dissolve.tres")
 
 func _ready() -> void:
 	if !is_special:
@@ -13,7 +12,7 @@ func _ready() -> void:
 		add_child(timer)
 		timer.timeout.connect(on_time_out)
 	else:
-		DialogHandler.dialogue_end.connect(exit.unbind(1))
+		DialogHandler.dialogue_end.connect(die.unbind(1))
 	$Sprite2D.material = DissolveShader.duplicate()
 	var shape = RectangleShape2D.new()
 	shape.size = BRIDGE_SIZE
@@ -22,13 +21,8 @@ func _ready() -> void:
 
 
 func on_time_out() -> void:
-	Global.player.current_energy += 1
-	exit()
+	die()
 
 func die() -> void:
-	exit()
-
-func exit() -> void:
-	var tween = create_tween()
-	tween.tween_property($Sprite2D.material,"shader_parameter/progress", 1.35,.5).from(.4)
-	tween.tween_callback(queue_free)
+	super.die()
+	Global.player.current_energy += 1

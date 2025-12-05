@@ -21,7 +21,8 @@ func _ready() -> void:
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
-	Global.player.is_dead = false
+	if Global.player.global_position == spawn_point.global_position:
+		Global.player.is_dead = false
 	
 	
 

@@ -406,7 +406,7 @@ offset_top = 300.0
 offset_right = 1496.0
 offset_bottom = 364.0
 theme_override_font_sizes/font_size = 46
-text = "按鼠标右键/L冲刺"
+text = "按Shift/L冲刺"
 script = ExtResource("23_01yud")
 
 [node name="Label3" parent="." instance=ExtResource("22_ydioa")]

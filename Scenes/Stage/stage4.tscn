@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=42 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
@@ -144,6 +144,12 @@ region = Rect2(384, 0, 80, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lodxs"]
 size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywx1g"]
+size = Vector2(2400, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_egeim"]
+size = Vector2(960, 10)
 
 [node name="Stage4" type="Node2D" node_paths=PackedStringArray("dialogue_area", "current_npc")]
 script = ExtResource("1_2gldb")
@@ -840,6 +846,29 @@ shape = SubResource("RectangleShape2D_lodxs")
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(1980, -1080)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1140, -5)
+shape = SubResource("RectangleShape2D_ywx1g")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(-360, -540)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-1140, -5)
+shape = SubResource("RectangleShape2D_ywx1g")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(2760, 480)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(-420, -5)
+shape = SubResource("RectangleShape2D_egeim")
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
 [connection signal="body_entered" from="CheckPointsParents/CheckPoint5" to="." method="_on_check_point_5_body_entered"]

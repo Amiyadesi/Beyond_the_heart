@@ -37,7 +37,8 @@ func on_stage_entered() -> void:
 				v_box_container.get_child(i).visible = true
 		"stage5":
 			v_box_container.get_child(15).visible = true
-			
+	if Global.current_setting.get("MODE",2)==0:
+		v_box_container.get_child(16).visible = true
 
 func exit() -> void:
 	var tween = create_tween()

@@ -172,9 +172,7 @@ func _input(event: InputEvent) -> void:
 				bridge.rotation_degrees = fack_bridge.rotation_degrees
 				MusicPlayer.play_sfx("BuildBridge")
 				add_child(bridge)
-				if Global.unlock_index != []:
-					Global.unlock_index.erase(current_npc.current_emotion as int)
-					ui.player_container.on_bridge_switched(Global.unlock_index.front() if !Global.unlock_index.is_empty() else current_npc.current_emotion as int)      
+				
 
 func divider_half() -> void:
 	divider_line.change_position()

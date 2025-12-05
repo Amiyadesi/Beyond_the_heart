@@ -26,11 +26,15 @@ func on_dialogue_end() -> void:
 	super.on_dialogue_end()
 	if current_count == 1:
 		current_enemy.start()
+	elif current_count == 2:
+		if $StaticBody2D3 != null:
+			$StaticBody2D3.queue_free()
 		
 
 
 func delete_dialogue_area(count: int) -> void:
 	super.delete_dialogue_area(count)
+	$StaticBody2D3.queue_free()
 	current_enemy.start()
 
 func on_chackpoint_entered() -> void:

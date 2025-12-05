@@ -17,6 +17,7 @@ func on_start_pressed() -> void:
 	var transition :Transition= transition_packed.instantiate()
 	transition.is_show_prograss = true
 	transition.next_scene_path = main_scene
+	Global.current_stage_name = ""
 	add_child(transition)
 
 

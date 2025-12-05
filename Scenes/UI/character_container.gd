@@ -30,7 +30,8 @@ func _on_set_character(new_character:Player) -> void:
 	character = new_character
 	new_character.energy_change.connect(_on_character_energy_change)
 	new_character.health_component.health_changed.connect(_on_health_changed)
-	new_character.input_handler.bridge_switch.connect(on_bridge_switched)
+	if Global.current_setting.get("MODE",2) == 0:
+		new_character.input_handler.bridge_switch.connect(on_bridge_switched)
 
 	_on_character_bridge_changed(0)
 	
@@ -86,8 +87,7 @@ func _on_character_bridge_changed(cur_index:int) -> void:
 	
 func on_bridge_switched(index:int) -> void:
 	#Global.main.current_npc = get_tree().get_first_node_in_group("npc")
-	if index in Global.unlock_index:
-		Global.main.current_npc.change_emotion(index as Npc.Emotion)
+	Global.main.current_npc.change_emotion(index as Npc.Emotion)
 
 func change_with_emotion(emo:Npc.Emotion) -> void:
 	for i in h_circular_container.get_children():
