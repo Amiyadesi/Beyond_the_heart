@@ -12,10 +12,10 @@
 [ext_resource type="Resource" uid="uid://ckkompxe2hnjf" path="res://dialogue/stage2.dialogue" id="10_xy0lw"]
 [ext_resource type="PackedScene" uid="uid://cmtlg5510rlxw" path="res://Scenes/Character/Enemy/enemy.tscn" id="13_hk2ub"]
 [ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="13_xy0lw"]
-[ext_resource type="PackedScene" uid="uid://b4a7riecuj4yk" path="res://Scenes/Bridges/dash_generate.tscn" id="14_6yc83"]
 [ext_resource type="PackedScene" uid="uid://xvj8dr1rtpp" path="res://Scenes/Stage/stage_organ/delusion.tscn" id="14_hk2ub"]
 [ext_resource type="Texture2D" uid="uid://l3ed5cibplmu" path="res://assets/tiles/dixing1.png" id="15_6yc83"]
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="15_ow2au"]
+[ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Stage/stage_organ/dash_generate.tscn" id="15_sis2g"]
 [ext_resource type="Texture2D" uid="uid://yfe4uyxjab00" path="res://assets/tiles/dixing2.png" id="16_3kgcl"]
 [ext_resource type="PackedScene" uid="uid://b3jrij1x2hg5n" path="res://Scenes/Bridges/weak_bridge.tscn" id="16_ufgim"]
 [ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="16_ycy0w"]
@@ -345,11 +345,17 @@ shape = SubResource("RectangleShape2D_sis2g")
 
 [node name="DashParents" type="Node2D" parent="."]
 
-[node name="DashGenerate" parent="DashParents" instance=ExtResource("14_6yc83")]
-position = Vector2(2520, 120)
+[node name="DashGenerate" parent="DashParents" instance=ExtResource("15_sis2g")]
+position = Vector2(2460, 120)
 
-[node name="DashGenerate2" parent="DashParents" instance=ExtResource("14_6yc83")]
-position = Vector2(3900, 365)
+[node name="DashGenerate2" parent="DashParents" instance=ExtResource("15_sis2g")]
+position = Vector2(3900, 420)
+
+[node name="DashGenerate3" parent="DashParents" instance=ExtResource("15_sis2g")]
+position = Vector2(3300, 0)
+
+[node name="DashGenerate4" parent="DashParents" instance=ExtResource("15_sis2g")]
+position = Vector2(3300, 180)
 
 [node name="DoorParents" type="Node2D" parent="."]
 
@@ -495,12 +501,6 @@ sprite_rotation = 90.0
 [node name="Spike" parent="MovePlatform3" instance=ExtResource("20_3kgcl")]
 position = Vector2(0, -30)
 scale = Vector2(1, 0.5)
-
-[node name="DashGenerate" parent="." instance=ExtResource("14_6yc83")]
-position = Vector2(3300, 180)
-
-[node name="DashGenerate2" parent="." instance=ExtResource("14_6yc83")]
-position = Vector2(3300, 0)
 
 [node name="Star" parent="." instance=ExtResource("23_sis2g")]
 position = Vector2(1020, 540)

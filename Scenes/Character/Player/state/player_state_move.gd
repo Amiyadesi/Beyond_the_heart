@@ -30,7 +30,7 @@ func enter(_data: Dictionary = {}) -> void:
 	input_handler = character.get_node("InputHandler") as InputHandler
 	if input_handler:
 		input_handler.movement_input.connect(_on_movement_input)
-		input_handler.jump_released.connect(_on_jump_released)
+		input_handler.jump_pressed.connect(_on_jump_pressed)
 
 func exit() -> void:
 	# 断开信号连接
@@ -38,8 +38,8 @@ func exit() -> void:
 	if input_handler:
 		if input_handler.movement_input.is_connected(_on_movement_input):
 			input_handler.movement_input.disconnect(_on_movement_input)
-		if input_handler.jump_released.is_connected(_on_jump_released):
-			input_handler.jump_released.disconnect(_on_jump_released)
+		if input_handler.jump_pressed.is_connected(_on_jump_pressed):
+			input_handler.jump_pressed.disconnect(_on_jump_pressed)
 
 	jump_press_time = 0
 
@@ -47,14 +47,7 @@ func update(delta: float) -> void:
 	_update_coyote_time(delta)
 	_check_fall_transition()
 	_update_animation()
-	if input_handler.is_jump_being_held() && _can_jump():
-		jump_press_time += delta
-		if jump_press_time > MIN_JUMP_TIME:
-			character.can_jump = false
-			character.velocity.y = -character.jump_speed
-			input_handler.consume_buffered_input("jump")
-			MusicPlayer.play_sfx("Jump")
-			change_state("jump")
+
 
 func physics_update(_delta: float) -> void:
 	# 物理更新在这里处理，但移动逻辑由输入处理器驱动
@@ -72,11 +65,11 @@ func _on_movement_input(direction: Vector2) -> void:
 		character.acceleation * get_physics_process_delta_time()
 	)
 
+
+
+
 # 处理跳跃按下
-
-
-# 处理跳跃释放
-func _on_jump_released() -> void:
+func _on_jump_pressed() -> void:
 	character.can_jump = false
 	character.velocity.y = -character.jump_speed
 	input_handler.consume_buffered_input("jump")
@@ -84,7 +77,7 @@ func _on_jump_released() -> void:
 	change_state("jump")
 	
 
-# 处理冲刺按下
+
 
 
 # 更新土狼时间

@@ -414,9 +414,11 @@ position = Vector2(6480, 300)
 [node name="SpikesParent" type="Node2D" parent="."]
 
 [node name="Spike" parent="SpikesParent" instance=ExtResource("19_c1cbb")]
+process_mode = 4
 position = Vector2(4860, 360)
 
 [node name="Spike2" parent="SpikesParent" instance=ExtResource("19_c1cbb")]
+process_mode = 4
 position = Vector2(4920, 360)
 
 [node name="ChecksPointParent" type="Node2D" parent="."]
@@ -432,6 +434,13 @@ shape = SubResource("RectangleShape2D_04r5n")
 position = Vector2(4500, 60)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChecksPointParent/CheckPoint2"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_04r5n")
+
+[node name="CheckPoint4" parent="ChecksPointParent" instance=ExtResource("18_ocuqe")]
+position = Vector2(4140, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChecksPointParent/CheckPoint4"]
 position = Vector2(0, -60)
 shape = SubResource("RectangleShape2D_04r5n")
 

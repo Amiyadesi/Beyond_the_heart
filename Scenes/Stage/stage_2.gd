@@ -6,6 +6,8 @@ const Staeg2_4Music := preload("res://assets/music/Stage2_4.mp3")
 
 @onready var push_brick: StaticBody2D = $PushBrick
 @onready var time_stop_area: Area2D = $TimeStopArea
+@onready var spike: Area2D = $SpikesParent/Spike
+@onready var spike_2: Area2D = $SpikesParent/Spike2
 
 func _ready() -> void:
 	fake_bg.visible = true
@@ -15,6 +17,8 @@ func _ready() -> void:
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
 	Global.player.is_dead = false
+	spike.process_mode = Node.PROCESS_MODE_INHERIT
+	spike_2.process_mode = Node.PROCESS_MODE_INHERIT
 	if MusicPlayer.bgm_player.stream != Staeg2_4Music:
 		MusicPlayer.play_bgm(stage_bgm)
 

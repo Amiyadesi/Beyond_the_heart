@@ -22,6 +22,8 @@ func _ready() -> void:
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
 	Global.player.is_dead = false
+	
+	
 
 
 

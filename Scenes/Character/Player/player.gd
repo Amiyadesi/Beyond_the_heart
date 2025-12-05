@@ -191,12 +191,12 @@ func on_load_game(save_data:SavedData) -> void:
 	
 
 func die() -> void:
-	if in_build:
-		on_pre_build_pressed()
-	var particles :Array = particles_manager.get_children()
-	for i in particles:
-		i.emitting = true
 	if !is_dead:
+		if in_build:
+			on_pre_build_pressed()
+		var particles :Array = particles_manager.get_children()
+		for i in particles:
+			i.emitting = true
 		GameEvents.player_died.emit()
 		MusicPlayer.play_sfx("Die")
 		is_dead = true
