@@ -515,9 +515,6 @@ position = Vector2(7320, 540)
 [node name="Button3" parent="." instance=ExtResource("6_pwohs")]
 position = Vector2(7080, 360)
 
-[node name="Button2" parent="." instance=ExtResource("6_pwohs")]
-position = Vector2(6420, 420)
-
 [node name="Star" parent="." instance=ExtResource("21_ipw0a")]
 position = Vector2(7020, -120)
 

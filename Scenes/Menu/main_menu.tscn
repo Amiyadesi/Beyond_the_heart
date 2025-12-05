@@ -12,9 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bn44y3f7lvvd1" path="res://assets/bg_and_tiles/menu_bg.png" id="7_4qbh4"]
 [ext_resource type="Theme" uid="uid://cgyyou5obo2l" path="res://resources/tres/main_theme.tres" id="10_w1xia"]
 [ext_resource type="AudioStream" uid="uid://dyyxwbucdpk8c" path="res://assets/music/title.mp3" id="11_nbh3q"]
-[ext_resource type="Script" uid="uid://cyathfj37burd" path="res://Scenes/Menu/choson.gd" id="13_3ko7u"]
 [ext_resource type="Theme" uid="uid://8u7g4ayxit8k" path="res://resources/tres/theme.tres" id="13_jqrnd"]
 [ext_resource type="Script" uid="uid://b6kxwjr2edqqx" path="res://Scenes/Menu/difficult.gd" id="14_jqrnd"]
+[ext_resource type="FontFile" uid="uid://it7bssqa4gjv" path="res://assets/ZLabsBitmap_12px_CN.ttf" id="15_2sy2r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ko7u"]
 shader = ExtResource("5_ab7fb")
@@ -154,8 +154,21 @@ layout_mode = 0
 scale = Vector2(2.2799988, 2.2799988)
 text = "模式调整"
 
+[node name="ChallengeButton" parent="Menu" instance=ExtResource("2_47vwc")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -67.99994
+offset_right = 81.0
+offset_bottom = -42.99994
+grow_vertical = 0
+scale = Vector2(2.475, 2.475)
+disabled = true
+text = "挑战关卡"
+
 [node name="Thanks" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -244,7 +257,9 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
 text = "[font_size={40}]Shader:[/font_size][url]https://godotshaders.com/[/url]       [font_size={40}]SFX:[/font_size][url]https://pixabay.com/sound-effects/[/url]
-[font_size={40}]Music:[/font_size][url]https://pixabay.com/[/url]"
+[font_size={40}]Music:[/font_size][url]https://pixabay.com/[/url]       [font_size={40}]Font:[/font_size][url]https://github.com/Astro-2539/ZLabs-Bitmap[/url]
+ [url]https://github.com/py-zhao/mplus_hzk_12[/url]"
+fit_content = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -281,83 +296,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "返回菜单"
 
-[node name="Choson" type="Control" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("13_3ko7u")
-transition_packed = ExtResource("2_fssr0")
-main_scene = "res://Scenes/Main/main.tscn"
-
-[node name="GuiTransition" type="Node" parent="Choson"]
-script = ExtResource("3_ab7fb")
-animation_enter = 7
-animation_leave = 7
-layout = NodePath("..")
-metadata/_custom_type_script = "uid://bimelmc1ce1b2"
-
-[node name="Panel" type="Panel" parent="Choson"]
-material = SubResource("ShaderMaterial_gpijq")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(640, 360)
-mouse_filter = 2
-
-[node name="Start" parent="Choson" instance=ExtResource("2_47vwc")]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 226.00002
-offset_top = -54.0
-offset_right = 305.0
-offset_bottom = -29.0
-grow_vertical = 2
-scale = Vector2(2.475, 2.475)
-text = "剧情模式"
-
-[node name="Challenge" parent="Choson" instance=ExtResource("2_47vwc")]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -481.0
-offset_top = -50.0
-offset_right = -402.0
-offset_bottom = -25.0
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2.475, 2.475)
-text = "挑战模式"
-
-[node name="Return" parent="Choson" instance=ExtResource("2_47vwc")]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -131.0
-offset_top = -90.0
-offset_right = -52.0
-offset_bottom = -65.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2.475, 2.475)
-text = "返回菜单
-"
-
 [node name="Difficult" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -390,12 +330,11 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 2.0
-offset_top = -323.0
-offset_right = 77.0
-offset_bottom = -101.0
+offset_top = -360.0
+offset_right = 418.0
+offset_bottom = -138.0
 grow_vertical = 2
 scale = Vector2(3.03, 3.03)
-theme_override_constants/separation = 40
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Difficult/VBoxContainer"]
 layout_mode = 2
@@ -403,15 +342,34 @@ layout_mode = 2
 [node name="EazyButton" type="Button" parent="Difficult/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("13_jqrnd")
 theme_type_variation = &"FlatButton"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_2sy2r")
 text = "宝宝模式"
 
-[node name="Label" type="Label" parent="Difficult/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Difficult/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "宝宝"
+
+[node name="Label" type="Label" parent="Difficult/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "适合单纯看剧情的玩家，基本不需要操作😃"
+
+[node name="Label2" type="Label" parent="Difficult/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(342, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+theme_override_colors/font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("15_2sy2r")
+theme_override_font_sizes/font_size = 12
+text = "在普通的基础上无惧刺杀，强化跳跃冲刺，同时可通过数字键切换当前桥梁，当之无愧的无敌"
+autowrap_mode = 3
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Difficult/VBoxContainer"]
 layout_mode = 2
@@ -419,6 +377,7 @@ layout_mode = 2
 [node name="NormalButton" type="Button" parent="Difficult/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("13_jqrnd")
 theme_type_variation = &"FlatButton"
 toggle_mode = true
@@ -426,9 +385,29 @@ button_pressed = true
 button_group = SubResource("ButtonGroup_2sy2r")
 text = "普通模式"
 
-[node name="Label2" type="Label" parent="Difficult/VBoxContainer/HBoxContainer2"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Difficult/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
-text = "普通"
+
+[node name="Label2" type="Label" parent="Difficult/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(335, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "适合想要正常结合平台跳跃游玩的玩家，需要一些操作😄"
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Difficult/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(342, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+theme_override_colors/font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("15_2sy2r")
+theme_override_font_sizes/font_size = 12
+text = "在地狱的基础上多了一格能量，提高了操作空间"
+autowrap_mode = 3
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="Difficult/VBoxContainer"]
 layout_mode = 2
@@ -436,24 +415,43 @@ layout_mode = 2
 [node name="DiffcultButton" type="Button" parent="Difficult/VBoxContainer/HBoxContainer3"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("13_jqrnd")
 theme_type_variation = &"FlatButton"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_2sy2r")
 text = "地狱模式"
 
-[node name="Label3" type="Label" parent="Difficult/VBoxContainer/HBoxContainer3"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Difficult/VBoxContainer/HBoxContainer3"]
 layout_mode = 2
-text = "困难"
+
+[node name="Label3" type="Label" parent="Difficult/VBoxContainer/HBoxContainer3/VBoxContainer"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_type_variation = &"ThanksLable"
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "其实最初只有这个模式，但是发现对于太多玩家反而太难了，故一跃而升至地狱😓"
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Difficult/VBoxContainer/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+theme_override_colors/font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("15_2sy2r")
+theme_override_font_sizes/font_size = 12
+text = "最极限的能量限制和跳跃冲刺限制"
 
 [node name="BabyStream" type="AudioStreamPlayer" parent="Difficult"]
 stream = ExtResource("2_1di0l")
 
 [node name="ReturnButton" parent="Difficult" instance=ExtResource("2_47vwc")]
 layout_mode = 0
-offset_left = 508.0
+offset_left = 494.99997
 offset_top = 625.0
-offset_right = 588.0
+offset_right = 575.0
 offset_bottom = 650.0
 scale = Vector2(3.03, 3.03)
 text = "返回菜单"

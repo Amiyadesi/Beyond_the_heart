@@ -14,6 +14,8 @@ extends Control
 @onready var setting_conpoment: Setting = $SettingConpoment
 @onready var mode_button: Button = %ModeButton
 @onready var bg_texture: TextureRect = $"../BgTexture"
+@onready var challenge_button: Button = %ChallengeButton
+
 
 
 
@@ -21,6 +23,9 @@ func _ready() -> void:
 	var tween = create_tween()
 	tween.tween_property(bg_texture,"modulate:a",1.0,.5).from(0).set_ease(Tween.EASE_OUT)
 	MusicPlayer.play_bgm(title)
+	if DialogHandler.star >= 3:
+		challenge_button.disabled = false
+	challenge_button.pressed.connect(on_challenge_pressed)
 	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)
 	start_button.pressed.connect(on_start_pressed)
@@ -30,7 +35,11 @@ func _ready() -> void:
 
 
 func on_start_pressed() -> void:
-	GuiTransitions.go_to("Choson")
+	var transition :Transition= transition_packed.instantiate()
+	transition.is_show_prograss = true
+	transition.next_scene_path = main_scene
+	Global.current_stage_name = ""
+	add_child(transition)
 	
 
 func on_setting_pressed() -> void:
@@ -56,3 +65,10 @@ func on_quit_pressed() -> void:
 	
 func on_thanks_pressed() -> void:
 	GuiTransitions.go_to("Thanks")
+
+func on_challenge_pressed() -> void:
+	Global.current_stage_name = "stage5"
+	var transition :Transition= transition_packed.instantiate()
+	transition.is_show_prograss = true
+	transition.next_scene_path = main_scene
+	add_child(transition)
