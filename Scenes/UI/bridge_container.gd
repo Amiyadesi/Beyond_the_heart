@@ -1,12 +1,9 @@
 extends HBoxContainer
 class_name CardContainer
 
-const CardCooldownShader := preload("uid://dr6rghucd20i3")
-const CardSpecialBalatro := preload("uid://b564eq6e6t4uy")
 
 @onready var bridge_image: TextureRect = $CardImage
-@onready var cooldown_visual: ColorRect = $CardImage/CooldownVisual
-@onready var color_special_visual: ColorRect = $CardImage/ColorSpecialVisual
+@onready var label: Label = $Label
 
 var cooldown_time := 0.0
 var cur_cooldown_duration := 0.0
@@ -20,17 +17,19 @@ func _ready() -> void:
 	timer.wait_time = 0.1
 	timer.timeout.connect(on_time_out)
 	add_child(timer)
-	var visual_shader = CardCooldownShader.duplicate()
-	cooldown_visual.material = visual_shader
 	origin_position = position
 
 func set_bridge(bridge:BaseBridge) -> void:
 	current_bridge = bridge
 	bridge_image.texture = bridge.get_texture()
-	color_special_visual.material = CardSpecialBalatro.duplicate()
-	change_visual_by_type(bridge)
+	label.text = bridge.birdge_name
 
-
+func _process(delta: float) -> void:
+	if Engine.get_process_frames() % 60 == 0:
+		if modulate.a < .8:
+			label.visible = false
+		else:
+			label.visible = true
 	
 	
 
@@ -50,23 +49,16 @@ func shake() -> void:
 	tween.tween_property(bridge_image,"scale", Vector2.ONE,0.1)
 	tween.tween_property(bridge_image,"rotation", 0,0.1)
 
-func change_visual_by_type(bridge:BaseBridge) -> void:
-	cooldown_visual.color = Color.WHITE
-	cooldown_visual.material.set_shader_parameter("burnColor", Color.WHITE)
-	color_special_visual.color.a = 0
+
 
 func set_cooldown(duration: float) -> void:
 	cur_cooldown_duration = duration
 	timer.start()
-	var visual_shader = cooldown_visual.material
-	visual_shader.set_shader_parameter("progress", remap(cur_cooldown_duration, 0, cooldown_time, 1.2, -1))  
 	
 
 func on_time_out() -> void:
 	if cur_cooldown_duration > 0:
 		cur_cooldown_duration -= 0.1
-		var visual_shader = cooldown_visual.material
-		visual_shader.set_shader_parameter("progress", remap(cur_cooldown_duration, 0, cooldown_time, 1.2, -1))  
 	else:
 		timer.stop()
 

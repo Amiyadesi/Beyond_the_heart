@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Character
 
-signal energy_change(percent:float)
+signal energy_change(cur_energy:int,max_energy:int)
 
 @export_group("Move")
 @export var jump_speed: float
@@ -13,7 +13,7 @@ signal energy_change(percent:float)
 @export var low_gravity: bool
 
 @export_group("Energy")
-@export var max_energy: float
+@export var max_energy: int
 
 @export_category("Prelode")
 @export var Canying: PackedScene
@@ -29,10 +29,10 @@ var can_dash: bool = true
 var can_move: bool = true
 var can_jump: bool = true
 ## Energy
-var current_energy := 0.0:
+var current_energy := 0:
 	set(v):
-		current_energy = clampf(v,0,max_energy)
-		energy_change.emit(current_energy/max_energy)
+		current_energy = clampi(v,0,max_energy)
+		energy_change.emit(current_energy, max_energy)
 
 
 

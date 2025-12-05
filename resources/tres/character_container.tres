@@ -1037,7 +1037,7 @@ corner_radius_bottom_left = 6
 corner_detail = 6
 
 [resource]
-ProgressBar/colors/font_color = Color(0.9499975, 0.9499975, 0.9499975, 0)
+ProgressBar/colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 0
 ProgressBar/font_sizes/font_size = 8

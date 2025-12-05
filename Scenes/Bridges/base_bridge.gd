@@ -8,6 +8,7 @@ const DissolveShader = preload("uid://chwuwneagkr2n")
 @onready var collider_area: Area2D = $ColliderArea
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @export var texture:Texture2D
+@export var birdge_name:String
 
 
 func _ready() -> void:

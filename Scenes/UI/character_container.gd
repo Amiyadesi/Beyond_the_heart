@@ -8,6 +8,7 @@ class_name PlayerContainer
 @onready var under_health_bar: ProgressBar = %UnderHealthBar
 @onready var energy_bar: ProgressBar = %EnergyBar
 @onready var h_circular_container: HCircularContainer = %HCircularContainer
+@onready var label: Label = %Label
 
 
 var character: Player:set = _on_set_character
@@ -48,10 +49,12 @@ func _on_health_changed(cur_percent: float) -> void:
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 
 
-func _on_character_energy_change(cur_percent:float) -> void:
+func _on_character_energy_change(cur_energy:int, max_energy:int) -> void:
+	energy_bar.max_value = max_energy
+	label.text = "%d/%d" % [cur_energy,max_energy]
 	var tween := create_tween()
 	tween.set_ignore_time_scale()
-	tween.tween_property(energy_bar,"value",cur_percent,0.2)\
+	tween.tween_property(energy_bar,"value",cur_energy,0.2)\
 	.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 
 

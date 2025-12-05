@@ -16,6 +16,7 @@ size = Vector2(60, 15)
 [node name="StaticBody2D" type="StaticBody2D"]
 script = ExtResource("1_c1m0n")
 texture = ExtResource("2_n3l4p")
+birdge_name = "冲动桥"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 material = ExtResource("3_r5e24")

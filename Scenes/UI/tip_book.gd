@@ -1,9 +1,11 @@
 extends Control
+class_name TipBook
 
 @onready var v_box_container: VBoxContainer = $MarginContainer/ScrollContainer/VBoxContainer
 
 
 func _ready() -> void:
+	Global.tip_book = self
 	GameEvents.stage_entered.connect(on_stage_entered)
 	GameEvents.unlock_tip.connect(func(index): v_box_container.get_child(index).visible = true)
 

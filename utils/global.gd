@@ -3,6 +3,7 @@ extends Node
 
 var player:Player
 var main:Main
+var tip_book:TipBook
 var camera:Camera2D
 
 var current_stage_name:String = ""

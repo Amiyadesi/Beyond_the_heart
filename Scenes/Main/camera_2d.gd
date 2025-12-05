@@ -55,8 +55,8 @@ func _process(delta):
 			var max_distance: float = 0.0
 			var distance = average_pos.distance_to(Vector2(center.x, get_viewport_rect().size.y))
 			
-#			print("Distance: ", distance)
-#			print("Max dist: ", max_dist)
+			#print("Distance: ", distance)
+			#print("Max dist: ", max_dist)
 			zoom = lerp(Vector2(0.975, 0.975), Vector2(1.025, 1.025), 1 - (distance/max_dist))
 	else:
 		pass

@@ -12,6 +12,7 @@ size = Vector2(60, 10)
 [node name="Bridge" type="StaticBody2D"]
 script = ExtResource("1_ylio4")
 texture = ExtResource("2_ylio4")
+birdge_name = "冷静桥"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)

@@ -104,16 +104,30 @@ max_value = 1.0
 step = 0.001
 value = 1.0
 
+[node name="Label" type="Label" parent="CharacterVisual/VBoxContainer/EnergyBar"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_right = 141.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 1, 0.2784314, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "1/2"
+horizontal_alignment = 1
+
 [node name="Control" type="Control" parent="."]
 layout_mode = 2
 
 [node name="HCircularContainer" type="Container" parent="Control"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 103.0
-offset_top = -4.0
-offset_right = 103.0
-offset_bottom = -4.0
+offset_left = 120.0
+offset_top = -3.0
+offset_right = 120.0
+offset_bottom = -3.0
 script = ExtResource("3_t367p")
 wraparound_radius = 30.0
 wraparound_height = 0.0
