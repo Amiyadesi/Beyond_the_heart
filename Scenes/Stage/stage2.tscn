@@ -228,17 +228,17 @@ stage_bgm = ExtResource("2_ocuqe")
 
 [node name="Label4" type="Label" parent="."]
 offset_left = 3540.0
-offset_top = -120.0
+offset_top = -90.0
 offset_right = 3644.0
-offset_bottom = 135.0
+offset_bottom = 165.0
 theme_override_font_sizes/font_size = 191
 text = "⬇"
 
 [node name="Label5" type="Label" parent="."]
-offset_left = 4800.0
-offset_top = -60.0
-offset_right = 4904.0
-offset_bottom = 195.0
+offset_left = 4743.0
+offset_top = 101.0
+offset_right = 4847.0
+offset_bottom = 356.0
 theme_override_font_sizes/font_size = 191
 text = "⬇"
 

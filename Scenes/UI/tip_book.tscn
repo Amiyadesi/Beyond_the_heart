@@ -156,7 +156,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "12.现在黑影出现在前方每3秒发射火球，但触碰能击退她，同时桥可以用来抵挡火球"
+text = "12.需要触碰黑影来不断击退她。现在脆弱桥可以抵挡黑影释放的火球"
 autowrap_mode = 3
 
 [node name="Tip14" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
