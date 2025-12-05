@@ -28,11 +28,14 @@ func on_eazy_pressed() -> void:
 	baby_stream.stream = baby_laugh
 	baby_stream.play()
 	Global.current_setting.set("MODE",0)
+	SaveManager.save_set()
 
 func on_normal_pressed() -> void:
 	Global.current_setting.set("MODE",1)
+	SaveManager.save_set()
 
 func on_difficult_pressed() -> void:
 	baby_stream.stream = baby_cry
 	baby_stream.play()
 	Global.current_setting.set("MODE",2)
+	SaveManager.save_set()

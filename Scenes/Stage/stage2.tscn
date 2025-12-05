@@ -333,6 +333,12 @@ rotation = -1.5707964
 generate_force = 20000.0
 generate_max_count = 99
 
+[node name="BrickGenerater2" parent="." instance=ExtResource("5_3sdc0")]
+position = Vector2(5940, 300)
+rotation = -1.5707964
+generate_force = 20000.0
+generate_max_count = 99
+
 [node name="PushBrick" type="StaticBody2D" parent="."]
 position = Vector2(780, 480)
 
@@ -474,6 +480,9 @@ position = Vector2(6360, 480)
 [node name="Button" parent="." instance=ExtResource("6_pwohs")]
 position = Vector2(6420, 420)
 
+[node name="Button2" parent="." instance=ExtResource("6_pwohs")]
+position = Vector2(6420, 420)
+
 [node name="Star" parent="." instance=ExtResource("21_ipw0a")]
 position = Vector2(6720, 0)
 
@@ -489,5 +498,10 @@ position = Vector2(6720, 420)
 [connection signal="pressed" from="Button" to="Door2" method="_on_button_pressed"]
 [connection signal="released" from="Button" to="Door" method="_on_button_released"]
 [connection signal="released" from="Button" to="Door2" method="_on_button_released"]
+[connection signal="pressed" from="Button2" to="BrickGenerater" method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="Door" method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="Door2" method="_on_button_pressed"]
+[connection signal="released" from="Button2" to="Door" method="_on_button_released"]
+[connection signal="released" from="Button2" to="Door2" method="_on_button_released"]
 
 [editable path="ParallaxBackground"]

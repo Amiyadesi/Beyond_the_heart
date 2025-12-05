@@ -71,7 +71,7 @@ func _ready() -> void:
 
 	state_machine.start("move")
 	
-	if Global.current_setting.get("MODE",2) <= 1:
+	if Global.current_setting.get("MODE",2) == 0:
 		jump_speed *= 1.1
 		dash_speed *= 1.1
 		max_energy += 1
@@ -94,7 +94,7 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor_only():
 		if current_dash_count < 1:
-			if Global.current_setting.get("MODE",2) == 0:
+			if Global.current_setting.get("MODE",2) > 0:
 				restore_dash(1)
 			else:
 				restore_dash(2)
