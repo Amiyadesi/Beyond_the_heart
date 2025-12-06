@@ -268,6 +268,22 @@ fit_content = true
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="RichTextLabel" type="RichTextLabel" parent="Thanks/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("10_w1xia")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7411765)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "[font_size={40}]Plugin:[/font_size][url]https://store-beta.godotengine.org/asset/nathanhoad/dialogue-manager/[/url]    （by Nathan Hoad ）      
+[url]https://store-beta.godotengine.org/asset/murikistudio/simple-gui-transitions/[/url]
+(by Muriki Game Studio)"
+fit_content = true
+
 [node name="HBoxContainer4" type="HBoxContainer" parent="Thanks/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3

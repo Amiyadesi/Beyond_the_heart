@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="Beyond_the_heart"
-run/main_scene="uid://ddso5ahhkhihv"
+run/main_scene="uid://dgup11r5g4nyn"
 config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.14117648, 0.14117648, 0.14117648, 0)
+boot_splash/show_image=false
+config/icon="uid://bf0bfxwb67o7c"
 
 [autoload]
 

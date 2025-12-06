@@ -93,7 +93,7 @@ func _add_heartbeat_line() -> void:
 	heartbeat_line.frequency = heartbeat_frequency
 	heartbeat_line.spike_count = heartbeat_spike_count
 	heartbeat_line.z_index = 1
-	bg_texture.add_child(heartbeat_line)
+	add_child(heartbeat_line)
 	_update_heartbeat_position()
 	_connect_heartbeat_resized()
 

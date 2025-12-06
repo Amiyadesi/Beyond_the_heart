@@ -1,17 +1,7 @@
-[gd_scene load_steps=5 format=4 uid="uid://ckub1o5e2viuh"]
+[gd_scene load_steps=3 format=3 uid="uid://ckub1o5e2viuh"]
 
 [ext_resource type="Script" uid="uid://bixsc2y2oxbsg" path="res://Scenes/UI/ui.gd" id="1_6m8c5"]
-[ext_resource type="Shader" uid="uid://djqbe5l8whxcq" path="res://resources/shader/drop_shadow.gdshader" id="2_l325p"]
 [ext_resource type="PackedScene" uid="uid://d1pgbj7duy606" path="res://Scenes/UI/character_container.tscn" id="2_t5iif"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rylrl"]
-shader = ExtResource("2_l325p")
-shader_parameter/center = Vector2(0.1, 0.3)
-shader_parameter/stripes = 30
-shader_parameter/speed = 0.050000002375
-shader_parameter/direction = 1
-shader_parameter/stripe_colors = PackedVector4Array(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/color_count = 2
 
 [node name="UI" type="CanvasLayer"]
 script = ExtResource("1_6m8c5")
@@ -23,15 +13,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="Control"]
-material = SubResource("ShaderMaterial_rylrl")
-layout_mode = 0
-offset_left = 14.0
-offset_top = 14.0
-offset_right = 211.0
-offset_bottom = 81.0
-scale = Vector2(1.71, 1.71)
 
 [node name="PlayerContainer" parent="Control" instance=ExtResource("2_t5iif")]
 layout_mode = 0
