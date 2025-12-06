@@ -438,7 +438,13 @@ position = Vector2(3119, -31)
 position = Vector2(5100, 540)
 
 [node name="DashGenerate5" parent="DashsPraent" instance=ExtResource("16_o5ury")]
-position = Vector2(6480, 300)
+position = Vector2(6660, 480)
+
+[node name="DashGenerate6" parent="DashsPraent" instance=ExtResource("16_o5ury")]
+position = Vector2(6660, 240)
+
+[node name="DashGenerate7" parent="DashsPraent" instance=ExtResource("16_o5ury")]
+position = Vector2(6660, 360)
 
 [node name="SpikesParent" type="Node2D" parent="."]
 

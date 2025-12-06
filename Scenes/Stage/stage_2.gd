@@ -16,11 +16,12 @@ func _ready() -> void:
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
-	Global.player.is_dead = false
 	spike.process_mode = Node.PROCESS_MODE_INHERIT
 	spike_2.process_mode = Node.PROCESS_MODE_INHERIT
 	if MusicPlayer.bgm_player.stream != Staeg2_4Music:
 		MusicPlayer.play_bgm(stage_bgm)
+	if Global.player.global_position == spawn_point.global_position:
+		Global.player.is_dead = false
 
 func on_dialogue_end() -> void:
 	super.on_dialogue_end()

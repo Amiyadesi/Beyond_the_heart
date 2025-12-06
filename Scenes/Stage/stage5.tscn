@@ -144,8 +144,9 @@ region = Rect2(384, 0, 80, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lodxs"]
 size = Vector2(20, 600)
 
-[node name="Stage4" type="Node2D"]
+[node name="Stage4" type="Node2D" node_paths=PackedStringArray("current_npc")]
 script = ExtResource("1_a7ccr")
+current_npc = NodePath("BlackPlayer")
 
 [node name="FakeBg" type="Node2D" parent="."]
 position = Vector2(1620, -720)

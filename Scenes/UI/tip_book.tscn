@@ -182,5 +182,5 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "bb. 宝宝温馨提示,宝宝不会被刺杀!(但是还是会死的)可以随便切换桥梁!常态下就可以二连冲!尽情欣赏剧情吧！"
+text = "bb. 宝宝温馨提示,宝宝不会被荆棘方块杀死!(但是还是会死的，而且会被地刺杀死)可以随便切换桥梁!常态下就可以二连冲!尽情欣赏剧情吧！"
 autowrap_mode = 3

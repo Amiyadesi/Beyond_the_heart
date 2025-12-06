@@ -169,6 +169,7 @@ disabled = true
 text = "挑战关卡"
 
 [node name="Thanks" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,7 +298,6 @@ size_flags_vertical = 4
 text = "返回菜单"
 
 [node name="Difficult" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -368,7 +368,7 @@ theme_override_colors/font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("15_2sy2r")
 theme_override_font_sizes/font_size = 12
-text = "在普通的基础上无惧刺杀，强化跳跃冲刺，同时可通过数字键切换当前桥梁，当之无愧的无敌"
+text = "在普通的基础上无惧荆棘，强化跳跃冲刺，同时可通过数字键切换当前桥梁，当之无愧的无敌"
 autowrap_mode = 3
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Difficult/VBoxContainer"]
