@@ -60,7 +60,6 @@ texture = ExtResource("7_4qbh4")
 expand_mode = 1
 
 [node name="Menu" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,6 +70,9 @@ script = ExtResource("2_pn3xf")
 title = ExtResource("11_nbh3q")
 main_scene = "res://Scenes/Main/main.tscn"
 transition_packed = ExtResource("2_fssr0")
+heartbeat_length = 400.0
+heartbeat_amplitude = 120.0
+heartbeat_frequency = 0.2
 
 [node name="GuiTransition" type="Node" parent="Menu"]
 script = ExtResource("3_ab7fb")
@@ -298,6 +300,7 @@ size_flags_vertical = 4
 text = "返回菜单"
 
 [node name="Difficult" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -1,10 +1,16 @@
 extends Control
 
+const HeartbeatLine := preload("res://Scenes/Menu/heartbeat_line.gd")
+
 @export var title:AudioStream
 
 
 @export var main_scene:String
 @export var transition_packed:PackedScene
+@export var heartbeat_length: float = 900.0
+@export var heartbeat_amplitude: float = 60.0
+@export var heartbeat_frequency: float = 0.6
+@export var heartbeat_spike_count: int = 1
 
 @onready var start_button: Button = %StartButton
 @onready var continue_button: Button = %ContinueButton
@@ -16,6 +22,8 @@ extends Control
 @onready var bg_texture: TextureRect = $"../BgTexture"
 @onready var challenge_button: Button = %ChallengeButton
 
+var heartbeat_line: Line2D
+
 
 
 
@@ -25,6 +33,8 @@ func _ready() -> void:
 	MusicPlayer.play_bgm(title)
 	if DialogHandler.star >= 3:
 		challenge_button.disabled = false
+	_add_heartbeat_line()
+		
 	challenge_button.pressed.connect(on_challenge_pressed)
 	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)
@@ -72,3 +82,30 @@ func on_challenge_pressed() -> void:
 	transition.is_show_prograss = true
 	transition.next_scene_path = main_scene
 	add_child(transition)
+
+
+func _add_heartbeat_line() -> void:
+	if heartbeat_line:
+		return
+	heartbeat_line = HeartbeatLine.new()
+	heartbeat_line.line_length = heartbeat_length
+	heartbeat_line.amplitude = heartbeat_amplitude
+	heartbeat_line.frequency = heartbeat_frequency
+	heartbeat_line.spike_count = heartbeat_spike_count
+	heartbeat_line.z_index = 1
+	bg_texture.add_child(heartbeat_line)
+	_update_heartbeat_position()
+	_connect_heartbeat_resized()
+
+func _update_heartbeat_position() -> void:
+	if heartbeat_line and is_instance_valid(bg_texture):
+		var target_size = bg_texture.size
+		heartbeat_line.position = Vector2((target_size.x - heartbeat_length) * 0.45, target_size.y * 0.8)
+
+
+func _connect_heartbeat_resized() -> void:
+	var callable = Callable(self, "_update_heartbeat_position")
+	if not resized.is_connected(callable):
+		resized.connect(callable)
+	if not bg_texture.resized.is_connected(callable):
+		bg_texture.resized.connect(callable)

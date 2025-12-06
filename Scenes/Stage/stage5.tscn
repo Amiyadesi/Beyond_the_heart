@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=4 uid="uid://c8nwg13lmubxm"]
+[gd_scene load_steps=35 format=4 uid="uid://c8nwg13lmubxm"]
 
 [ext_resource type="Script" uid="uid://bwlon61botrdr" path="res://Scenes/Stage/stage_5.gd" id="1_a7ccr"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="3_24amr"]
@@ -15,8 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://b3s12mm7cteui" path="res://assets/tiles/dixing3.png" id="14_iul4j"]
 [ext_resource type="Texture2D" uid="uid://n72ax7bgrkvd" path="res://assets/tiles/waijiao3.png" id="15_o6p5r"]
 [ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="16_nrd53"]
-[ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="17_edtrk"]
-[ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="18_lp46i"]
 [ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="19_oujko"]
 [ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="20_rn8o2"]
 [ext_resource type="Script" uid="uid://1awy2sd7r1ww" path="res://Scenes/Stage/buff.gd" id="21_80t7h"]
@@ -112,12 +110,6 @@ sources/0 = SubResource("TileSetAtlasSource_35u1p")
 sources/1 = SubResource("TileSetAtlasSource_42qt4")
 sources/2 = SubResource("TileSetAtlasSource_ywx1g")
 sources/3 = SubResource("TileSetAtlasSource_egeim")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u8cs"]
-size = Vector2(20, 300)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3o6fj"]
-size = Vector2(20, 600)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sebl8"]
 size = Vector2(60, 60)
@@ -546,72 +538,6 @@ position = Vector2(4380, -300)
 [node name="Node2D13" type="Node2D" parent="BossPath"]
 position = Vector2(6330, -150)
 
-[node name="CheckPointsParents" type="Node2D" parent="."]
-position = Vector2(0, -780)
-
-[node name="CheckPoint" parent="CheckPointsParents" instance=ExtResource("17_edtrk")]
-position = Vector2(1560, 30)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint"]
-shape = SubResource("RectangleShape2D_3u8cs")
-
-[node name="CheckPoint5" parent="CheckPointsParents" instance=ExtResource("17_edtrk")]
-position = Vector2(4680, -240)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint5"]
-shape = SubResource("RectangleShape2D_3u8cs")
-
-[node name="CheckPoint2" parent="CheckPointsParents" instance=ExtResource("17_edtrk")]
-position = Vector2(3540, 150)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint2"]
-shape = SubResource("RectangleShape2D_3u8cs")
-
-[node name="CheckPoint3" parent="CheckPointsParents" instance=ExtResource("17_edtrk")]
-position = Vector2(3900, 780)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint3"]
-shape = SubResource("RectangleShape2D_3u8cs")
-
-[node name="CheckPoint4" parent="CheckPointsParents" instance=ExtResource("17_edtrk")]
-position = Vector2(5880, -240)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPointsParents/CheckPoint4"]
-shape = SubResource("RectangleShape2D_3u8cs")
-
-[node name="DialogueParents" type="Node2D" parent="."]
-position = Vector2(0, -780)
-
-[node name="DialogueArea" parent="DialogueParents" instance=ExtResource("18_lp46i")]
-position = Vector2(1470, 30)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea"]
-shape = SubResource("RectangleShape2D_3o6fj")
-
-[node name="DialogueArea5" parent="DialogueParents" instance=ExtResource("18_lp46i")]
-position = Vector2(1080, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea5"]
-shape = SubResource("RectangleShape2D_3o6fj")
-
-[node name="DialogueArea2" parent="DialogueParents" instance=ExtResource("18_lp46i")]
-position = Vector2(3230, 180)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea2"]
-shape = SubResource("RectangleShape2D_3o6fj")
-
-[node name="DialogueArea3" parent="DialogueParents" instance=ExtResource("18_lp46i")]
-position = Vector2(3780, 780)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea3"]
-shape = SubResource("RectangleShape2D_3o6fj")
-
-[node name="DialogueArea4" parent="DialogueParents" instance=ExtResource("18_lp46i")]
-position = Vector2(5820, -240)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueParents/DialogueArea4"]
-shape = SubResource("RectangleShape2D_3o6fj")
-
 [node name="MovePlatform" parent="." instance=ExtResource("19_oujko")]
 position = Vector2(3000, 180)
 move_distance = 600.0
@@ -819,9 +745,6 @@ position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [connection signal="half_hp" from="BlackPlayer" to="." method="_on_black_player_half_hp"]
-[connection signal="body_entered" from="CheckPointsParents/CheckPoint2" to="." method="_on_check_point_2_body_entered"]
-[connection signal="body_entered" from="CheckPointsParents/CheckPoint3" to="." method="_on_check_point_3_body_entered"]
-[connection signal="body_entered" from="CheckPointsParents/CheckPoint4" to="." method="_on_check_point_4_body_entered"]
 [connection signal="body_entered" from="phase1/Buff" to="." method="_on_buff_body_entered"]
 [connection signal="body_entered" from="phase1/Buff2" to="." method="_on_buff_body_entered"]
 [connection signal="body_entered" from="phase1/Buff3" to="." method="_on_buff_body_entered"]

@@ -46,7 +46,6 @@ script = ExtResource("1_jjvhh")
 
 [node name="StageManager" type="Node2D" parent="."]
 script = ExtResource("2_b3802")
-debug = true
 debug_stage_name = "stage2"
 
 [node name="Entities" type="Node2D" parent="."]

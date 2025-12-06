@@ -174,7 +174,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "14. 你还想看啥？都选择挑战模式了，自己跑酷！"
+text = "14. 你还想看啥？都选择挑战关了，自己打Boss！"
 autowrap_mode = 3
 
 [node name="Tip16" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
