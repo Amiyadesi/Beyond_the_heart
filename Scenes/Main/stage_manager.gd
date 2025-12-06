@@ -123,5 +123,3 @@ func next_stage() -> void :
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("relode"):
 		relode_current_stage()
-	elif event.is_action_pressed("4"):
-		next_stage()

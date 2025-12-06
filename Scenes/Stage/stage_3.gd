@@ -12,7 +12,6 @@ func _ready() -> void:
 	DialogHandler.dialogue_end.connect(on_dialogue_end.unbind(1))
 	GameEvents.stage_entered.emit()
 	SaveManager.save_game()
-	Global.player.is_dead = false
 	if MusicPlayer.bgm_player.stream != HalfMusic:
 		MusicPlayer.play_bgm(stage_bgm)
 	$CheckPoints/CheckPoint3.body_entered.connect(on_chackpoint_entered.unbind(1))
@@ -21,6 +20,8 @@ func _ready() -> void:
 		current_npc.change_emotion(Npc.Emotion.MANIA)
 		MusicPlayer.play_bgm(HalfMusic)
 	)
+	if Global.player.global_position == spawn_point.global_position:
+		Global.player.is_dead = false
 
 func on_dialogue_end() -> void:
 	super.on_dialogue_end()

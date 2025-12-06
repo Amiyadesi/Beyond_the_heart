@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://rk52tk8ownd3"]
+[gd_scene load_steps=41 format=4 uid="uid://rk52tk8ownd3"]
 
 [ext_resource type="Script" uid="uid://bpww3y6ewehrj" path="res://Scenes/Stage/stage_4.gd" id="1_2gldb"]
 [ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="2_3eaiw"]
@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://cwvau8m2w76ep" path="res://conpoments/dialogue_area.tscn" id="14_sebl8"]
 [ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="15_185rm"]
 [ext_resource type="Texture2D" uid="uid://n72ax7bgrkvd" path="res://assets/tiles/waijiao3.png" id="15_lodxs"]
-[ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="17_185rm"]
 [ext_resource type="Script" uid="uid://1awy2sd7r1ww" path="res://Scenes/Stage/buff.gd" id="19_3o6fj"]
 [ext_resource type="Texture2D" uid="uid://bn1r0shoyxo5n" path="res://assets/player/zhujue_feiqi-Sheet.png" id="20_xh5vd"]
 [ext_resource type="Texture2D" uid="uid://d0hc34u3mvi6n" path="res://assets/player/zhujue_luodi-Sheet.png" id="21_407et"]
@@ -123,9 +122,9 @@ size = Vector2(20, 600)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sebl8"]
 size = Vector2(60, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3u8cs"]
-atlas = ExtResource("17_185rm")
-region = Rect2(80, 80, 80, 80)
+[sub_resource type="AtlasTexture" id="AtlasTexture_1d886"]
+atlas = ExtResource("14_1d886")
+region = Rect2(0, 80, 80, 80)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_185rm"]
 radius = 20.0
@@ -353,14 +352,12 @@ position = Vector2(5940, -960)
 rotation = 1.5707964
 
 [node name="Spike43" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-visible = false
-position = Vector2(5160, -900)
+position = Vector2(5940, -900)
 rotation = 1.5707964
 monitoring = false
 
 [node name="Spike44" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-visible = false
-position = Vector2(5160, -840)
+position = Vector2(5940, -840)
 rotation = 1.5707964
 monitoring = false
 
@@ -646,8 +643,7 @@ move_time = 5.5
 
 [node name="FakeBrick2" type="StaticBody2D" parent="."]
 process_mode = 4
-visible = false
-position = Vector2(5100, -1020)
+position = Vector2(5880, -1020)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick2"]
 position = Vector2(30, 30)
@@ -656,12 +652,11 @@ shape = SubResource("RectangleShape2D_sebl8")
 [node name="Sprite2D" type="Sprite2D" parent="FakeBrick2"]
 position = Vector2(30, 30)
 scale = Vector2(0.75, 0.75)
-texture = SubResource("AtlasTexture_3u8cs")
+texture = SubResource("AtlasTexture_1d886")
 
 [node name="FakeBrick" type="StaticBody2D" parent="."]
 process_mode = 4
-visible = false
-position = Vector2(5100, -1080)
+position = Vector2(5880, -1080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick"]
 position = Vector2(30, 30)
@@ -670,7 +665,7 @@ shape = SubResource("RectangleShape2D_sebl8")
 [node name="Sprite2D" type="Sprite2D" parent="FakeBrick"]
 position = Vector2(30, 30)
 scale = Vector2(0.75, 0.75)
-texture = SubResource("AtlasTexture_3u8cs")
+texture = SubResource("AtlasTexture_1d886")
 
 [node name="phase1" type="Node2D" parent="."]
 position = Vector2(0, -180)
