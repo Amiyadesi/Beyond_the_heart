@@ -12,9 +12,9 @@ if current_npc.current_count == 0:
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
 	do Global.main.divider_half()
-	Lucien: 你是……怎么来到这里的?
+	Lucien: 你是..怎么来到这里的?
 	旁白: 患者当前情绪平稳, 但内耗倾向严重.
-	Anchor: [do current_balloon.change_texture("O")]这个说来话长...
+	Anchor: [do current_balloon.change_texture("O")]这个说来话长..
 	Anchor: 但是不用担心!我是来帮助你的!
 	Anchor: 这里只有你和我,所以有什么想说的话,你尽管说就好啦
 	Lucien: [do current_balloon.change_texture("ZM")]...
@@ -23,11 +23,11 @@ elif current_npc.current_count == 1:
 	旁白: 祝你好运,Anchor.
 	do Global.main.divider_seven()
 elif current_npc.current_count == 2:
-	旁白: 患者内心的防御机制具象为了一些小机关,但可破解.
-	旁白: 踩上压力板可使发射器发射方块，压力板遇到方块即可打开大门。
-	旁白: 还有其他的小技巧，比如离地瞬间可以起跳、触碰水晶获得额外冲刺等等……
+	旁白: 患者内心的防御机制具象为了一些小机关,但可破解。
+	旁白: 踩上压力板可使发射器发射方块，压力板遇到方块即可打开大门..
+	旁白: 还有其他的小技巧，比如离地瞬间可以起跳、触碰水晶获得额外冲刺等等...
 	旁白: 不过这些你早就会了，对吧~
-	旁白: 哦对了，如果你没记住，随时按tab键看看提示笔记.
+	旁白: 哦对了，如果你没记住，随时按TAB键看看提示笔记..
 elif current_npc.current_count == 3:
 	do Global.main.divider_half()
 	Lucien: [wave amp=25 freq=5].还在吗...[/wave][next=auto]
