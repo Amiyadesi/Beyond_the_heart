@@ -12,8 +12,8 @@ if current_npc.current_count == 0:
 	Creep: [do current_balloon.change_texture("HAN")]离开..
 	do Global.main.divider_seven()
 elif current_npc.current_count == 1:
-	Anchor: 好疼...
-	旁白: Anchor，我逆向解析出了刚才在你脚下碎裂的结构，现在你可以随时按Q搭建临时踏板“脆弱桥”。
+	Anchor: 好疼.
+	旁白: Anchor，我逆向解析出了刚才在你脚下碎裂的结构，现在你可以随时按Q搭建临时踏板“脆弱桥”.
 	旁白: 脆弱桥在短时间后便会消散.但可以方便地回收再利用...
 	旁白: 不对，怎么突然有这么多的数据流..
 	旁白: Anchor，患者内心的幻听程度似乎比想象中更加严重.甚至可能波及到你自己！

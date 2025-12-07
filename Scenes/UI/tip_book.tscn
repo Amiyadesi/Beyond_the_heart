@@ -61,7 +61,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "1.空格键/K：跳跃，高度一格；鼠标右键/L：冲刺，固定为2格距离，设置：Esc游戏内进入与退出。"
+text = "1.空格键/K：跳跃，高度一格；鼠标右键/L：冲刺（八个方向）固定为2格距离。设置：ESC。"
 autowrap_mode = 3
 
 [node name="Tip3" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
@@ -69,7 +69,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "2.Shift/Q：进入建造模式，出现搭桥的网格。缓时的效果在需要微操的地方有奇效；鼠标左键：搭桥"
+text = "2.Shift/Q：进入建造模式，出现搭桥的网格。缓时效果在需要微操的地方有奇效；鼠标左键：搭桥"
 autowrap_mode = 3
 
 [node name="Tip4" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
