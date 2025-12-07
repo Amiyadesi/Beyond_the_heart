@@ -14,7 +14,7 @@ const FireBall := preload("res://Scenes/Character/Enemy/black_player/fire_ball.t
 
 @export var start_index:int
 @export var follow_points:Array[Node2D]
-@export var attack_cooldown:float = 3.0
+@export var attack_cooldown:float = 3
 @export var attack_speed:float = 800
 @export var max_hp:int
 
@@ -68,10 +68,11 @@ func _physics_process(delta: float) -> void:
 					attack_timer += delta
 					if attack_timer > attack_cooldown:
 						attack_timer = 0
-						var fire_ball := FireBall.instantiate()
-						fire_ball.global_position = global_position
-						fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
-						get_parent().add_child(fire_ball)
+						var tween = create_tween()
+						tween.tween_property(self,"modulate",Color(1.0, 0.0, 0.0, 1.0),.1)
+						tween.tween_property(self,"modulate",Color(1.0, 1.0, 1.0, 1.0),.1)
+						tween.tween_callback(attack)
+						
 				else:
 					global_position = global_position.lerp(next_point.global_position, delta * 6)
 					animated_sprite_2d.play("fly_dash")
@@ -87,6 +88,12 @@ func _physics_process(delta: float) -> void:
 				is_start = false
 				action()
 	
+
+func attack() -> void:
+	var fire_ball := FireBall.instantiate()
+	fire_ball.global_position = global_position-Vector2(0,60)
+	fire_ball.set_velocity(Global.player.global_position-Vector2(0,60), attack_speed)
+	get_parent().add_child(fire_ball)
 
 func hurt() -> void:
 	$AudioStreamPlayer2D.play()

@@ -1,9 +1,13 @@
-[gd_scene load_steps=27 format=4 uid="uid://c8nwg13lmubxm"]
+[gd_scene load_steps=30 format=4 uid="uid://c8nwg13lmubxm"]
 
 [ext_resource type="Script" uid="uid://bwlon61botrdr" path="res://Scenes/Stage/stage_5.gd" id="1_a7ccr"]
+[ext_resource type="PackedScene" uid="uid://dumskwuacrle3" path="res://Scenes/Character/Enemy/black_player/black_player.tscn" id="3_24amr"]
+[ext_resource type="SpriteFrames" uid="uid://18umy0t52u68" path="res://Scenes/Character/Enemy/black_player/black_player.tres" id="5_ktyaa"]
 [ext_resource type="PackedScene" uid="uid://gogquu14j015" path="res://Scenes/Stage/parallax_background.tscn" id="6_3nu8c"]
+[ext_resource type="PackedScene" uid="uid://v2nbujru06no" path="res://Scenes/Npc/npc.tscn" id="7_56sls"]
 [ext_resource type="Texture2D" uid="uid://bl1yui2p5otkl" path="res://assets/tiles/bg3 (1).png" id="7_wu7bk"]
 [ext_resource type="Texture2D" uid="uid://cn4qhw154jyvh" path="res://assets/tiles/bg3 (4).png" id="8_3raud"]
+[ext_resource type="SpriteFrames" uid="uid://2cdnefc1tfh8" path="res://Scenes/Npc/Lucien/Lucien.tres" id="8_55yvf"]
 [ext_resource type="Texture2D" uid="uid://dmneyu4bm2043" path="res://assets/tiles/bg3 (3).png" id="9_1rgso"]
 [ext_resource type="Texture2D" uid="uid://clyq4tw8syvpp" path="res://assets/tiles/bg3 (2).png" id="10_pioy2"]
 [ext_resource type="PackedScene" uid="uid://dk6ydwwv52y2h" path="res://Scenes/Stage/stage_organ/spike.tscn" id="11_v8ki8"]
@@ -12,12 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://b3s12mm7cteui" path="res://assets/tiles/dixing3.png" id="14_iul4j"]
 [ext_resource type="Texture2D" uid="uid://n72ax7bgrkvd" path="res://assets/tiles/waijiao3.png" id="15_o6p5r"]
 [ext_resource type="PackedScene" uid="uid://c3gwh66vr3ht7" path="res://Scenes/Stage/stage_organ/spike_block.tscn" id="16_nrd53"]
-[ext_resource type="PackedScene" uid="uid://c2h5tofdsx74h" path="res://Scenes/Stage/stage_organ/brick_generater.tscn" id="17_wslvh"]
-[ext_resource type="PackedScene" uid="uid://ddjqg01a5awfu" path="res://Scenes/Stage/stage_organ/button.tscn" id="18_56sls"]
+[ext_resource type="PackedScene" uid="uid://lt612gclkf5e" path="res://Scenes/Stage/stage_organ/change_with_dash_block.tscn" id="18_wslvh"]
+[ext_resource type="PackedScene" uid="uid://5rtpxtejelh8" path="res://Scenes/Stage/stage_organ/check_point.tscn" id="19_56sls"]
 [ext_resource type="PackedScene" uid="uid://443bswvsb510" path="res://Scenes/Stage/stage_organ/move_platform.tscn" id="19_oujko"]
-[ext_resource type="Texture2D" uid="uid://l56wv3t4q3pv" path="res://assets/bg_and_tiles/dixing2.png" id="20_rn8o2"]
-[ext_resource type="Script" uid="uid://1awy2sd7r1ww" path="res://Scenes/Stage/buff.gd" id="21_80t7h"]
-[ext_resource type="Texture2D" uid="uid://cdli6pnrlew5s" path="res://assets/white-circle.png" id="22_otxn7"]
+[ext_resource type="PackedScene" uid="uid://tufsqqtx0inr" path="res://Scenes/Stage/stage_organ/dash_generate.tscn" id="20_u16cw"]
+[ext_resource type="PackedScene" uid="uid://cmtlg5510rlxw" path="res://Scenes/Character/Enemy/enemy.tscn" id="21_pmeh2"]
+[ext_resource type="PackedScene" uid="uid://djgvtlok8phs7" path="res://Scenes/Stage/stage_organ/fly_label.tscn" id="22_ovlb2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_35u1p"]
 texture = ExtResource("12_sschx")
@@ -107,21 +111,16 @@ sources/1 = SubResource("TileSetAtlasSource_42qt4")
 sources/2 = SubResource("TileSetAtlasSource_ywx1g")
 sources/3 = SubResource("TileSetAtlasSource_egeim")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sebl8"]
-size = Vector2(60, 60)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wslvh"]
+size = Vector2(1560, 20)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3u8cs"]
-atlas = ExtResource("20_rn8o2")
-region = Rect2(80, 80, 80, 80)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_185rm"]
-radius = 20.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u16cw"]
+size = Vector2(20, 600)
 
 [node name="Stage5" type="Node2D" node_paths=PackedStringArray("current_npc")]
 script = ExtResource("1_a7ccr")
-dialogue_count = null
 start_emotion = 1
-current_npc = NodePath("")
+current_npc = NodePath("Npc")
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("6_3nu8c")]
 layer = -1
@@ -164,28 +163,17 @@ position = Vector2(0, -1440)
 position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
+[node name="Npc" parent="." instance=ExtResource("7_56sls")]
+position = Vector2(780, -840)
+sprite_frames = ExtResource("8_55yvf")
+
 [node name="SpawnPoint" type="Node2D" parent="."]
-position = Vector2(1085, -729)
-
-[node name="BossRoomSpike" type="Node2D" parent="."]
-position = Vector2(0, -180)
-
-[node name="Spike43" parent="BossRoomSpike" instance=ExtResource("11_v8ki8")]
-visible = false
-position = Vector2(5940, -900)
-rotation = 1.5707964
-monitoring = false
-
-[node name="Spike44" parent="BossRoomSpike" instance=ExtResource("11_v8ki8")]
-visible = false
-position = Vector2(5940, -840)
-rotation = 1.5707964
-monitoring = false
+position = Vector2(960, -780)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 position = Vector2(0, -780)
 scale = Vector2(0.75, 0.75)
-tile_map_data = PackedByteArray("AAAAAAAAAgABAAEAAAABAAAAAgABAAEAAAACAAAAAgABAAEAAAADAAAAAgABAAEAAAAEAAAAAgABAAEAAAAFAAAAAgABAAEAAAAGAAAAAgABAAEAAAAHAAAAAgABAAEAAAAIAAAAAgABAAEAAAAJAAAAAgABAAEAAAAKAAAAAgABAAEAAAAPAAAAAgABAAEAAAAOAAAAAgABAAEAAAANAAAAAgABAAEAAAAMAAAAAgABAAEAAAALAAAAAgABAAEAAAAQAAAAAgABAAEAAAARAAAAAgABAAEAAAASAAAAAgABAAEAAAATAAAAAgABAAEAAAAUAAAAAgABAAEAAAAVAAAAAgABAAEAAAAWAAAAAgABAAEAAAAXAAAAAgABAAEAAAAYAAAAAgABAAEAAAAZAAAAAgABAAEAAAAaAAAAAgABAAEAAAAbAAAAAgABAAEAAAAcAAAAAgABAAEAAAAdAAAAAgABAAEAAAAeAAAAAgABAAEAAAAfAAAAAgABAAEAAAAgAAAAAgABAAEAAAAhAAAAAgABAAEAAAAiAAAAAgABAAEAAAAjAAAAAgABAAEAAAAkAAAAAgABAAEAAAAlAAAAAgABAAEAAAAmAAAAAgABAAEAAAAnAAAAAgABAAEAAAAoAAAAAgABAAEAAAApAAAAAgABAAEAAAAqAAAAAgABAAEAAAArAAAAAgABAAEAAAAsAAAAAgACAAEAAAAtAAAAAgACAAEAAAAuAAAAAgACAAEAAAAvAAAAAgACAAEAAAAsAO3/AgACAAEAAAAsAO7/AgACAAEAAAAsAO//AgACAAEAAAAsAPD/AgACAAEAAAAsAPH/AgACAAEAAAAsAPL/AgACAAEAAAAsAPP/AgACAAEAAAAsAPT/AgACAAEAAAArAPT/AgACAAEAAAAqAPT/AgACAAEAAAApAPT/AgACAAEAAAAoAPT/AgACAAEAAAAnAPT/AgACAAEAAAAmAPT/AgACAAEAAAAlAPT/AgACAAEAAAAkAPT/AgACAAEAAAAjAPT/AgACAAEAAAAiAPT/AgACAAEAAAAhAPT/AgACAAEAAAAgAPT/AgACAAEAAAAfAPT/AgACAAEAAAAeAPT/AgACAAEAAAAdAPT/AgACAAEAAAAcAPT/AgACAAEAAAAbAPT/AgACAAEAAAAaAPT/AgACAAEAAAAsAPX/AgACAAEAAAAsAPb/AgACAAEAAAAsAPf/AgACAAEAAAAsAPj/AgACAAEAAAAsAPn/AgACAAEAAAAsAPr/AgACAAEAAAAsAPv/AgACAAEAAAAsAPz/AgACAAEAAAAwAAAAAgACAAEAAAAxAAAAAgACAAEAAAAxAP//AgACAAEAAAAxAP7/AgACAAEAAAAxAP3/AgACAAEAAAAxAPz/AgACAAEAAAAxAPv/AgACAAEAAAAxAPr/AgACAAEAAAAxAPn/AgACAAEAAAAxAPj/AgACAAEAAAAxAPf/AgACAAEAAAAxAPb/AgACAAEAAAAxAPX/AgACAAEAAAAxAPT/AgACAAEAAAAxAPP/AgACAAEAAAAxAPL/AgACAAEAAAAxAPH/AgACAAEAAAAxAPD/AgACAAEAAAAxAO//AgACAAEAAAAxAO7/AgACAAEAAAAxAO3/AgACAAEAAAAyAO3/AgACAAEAAAAzAO3/AgACAAEAAAA0AO3/AgACAAEAAAA1AO3/AgACAAEAAAA2AO3/AgACAAEAAAA3AO3/AgACAAEAAAAsAOz/AgACAAEAAAAsAOv/AgACAAEAAAAsAOr/AgACAAEAAAAsAOn/AgACAAEAAAAsAOj/AgACAAEAAAAsAOf/AgACAAEAAAAtAOf/AgACAAEAAAAuAOf/AgACAAEAAAAvAOf/AgACAAEAAAAwAOf/AgACAAEAAAAxAOf/AgACAAEAAAAyAOf/AgACAAEAAAAzAOf/AgACAAEAAAA0AOf/AgACAAEAAAA1AOf/AgACAAEAAAA2AOf/AgACAAEAAAA4AO3/AgACAAEAAAA4AO7/AgACAAEAAAA4AO//AgACAAEAAAA4APD/AgACAAEAAAA4APH/AgACAAEAAAA4APL/AgACAAEAAAA4APP/AgACAAEAAAA4APT/AgACAAEAAAA4APX/AgACAAEAAAA4APb/AgACAAEAAAA4APf/AgACAAEAAAA4APj/AgACAAEAAAA4APn/AgACAAEAAAA4AP3/AgACAAEAAAA4AP7/AgACAAEAAAA4AP//AgACAAEAAAA4APr/AgACAAEAAAA4APv/AgACAAEAAAA4APz/AgACAAEAAAA4AAAAAgACAAEAAAA3AOf/AgACAAEAAAA4AOf/AgACAAEAAAA5AOf/AgACAAEAAAA6AOf/AgACAAEAAAA7AOf/AgACAAEAAAA8AOf/AgACAAEAAAA9AOf/AgACAAEAAAA+AOf/AgACAAEAAAA/AOf/AgACAAEAAAA4AAEAAgACAAEAAAA4AAIAAgACAAEAAAA4AAMAAgACAAEAAAA4AAQAAgACAAEAAAA4AAUAAgACAAEAAAA4AAYAAgACAAEAAAA4AAcAAgACAAEAAAA4AAgAAgACAAEAAAA4AAkAAgACAAEAAAA4AAoAAgACAAEAAAA4AAsAAgACAAEAAAA4AAwAAgACAAEAAAA4AA0AAgACAAEAAAA/AOj/AgACAAEAAAA/AOn/AgACAAEAAAA/AOr/AgACAAEAAAA/AOv/AgACAAEAAAA/AOz/AgACAAEAAAA/AO3/AgACAAEAAAA/AO7/AgACAAEAAAA/AO//AgACAAEAAAA/APD/AgACAAEAAAA/APH/AgACAAEAAAA/APL/AgACAAEAAAA/APP/AgACAAEAAAA/APT/AgACAAEAAAA/APX/AgACAAEAAAA/APb/AgACAAEAAAA/APv/AgACAAEAAAA/APf/AgACAAEAAAA/APj/AgACAAEAAAA/APn/AgACAAEAAAA/APr/AgACAAEAAAA/APz/AgACAAEAAAA/AP3/AgACAAEAAAA/AP7/AgACAAEAAAA/AP//AgACAAEAAAA/AA0AAgACAAEAAAA/AAwAAgACAAEAAAA/AAsAAgACAAEAAAA/AAoAAgACAAEAAAA/AAkAAgACAAEAAAA/AAgAAgACAAEAAAA/AAcAAgACAAEAAAA/AAYAAgACAAEAAAA/AAUAAgACAAEAAAA/AAQAAgACAAEAAABAAP//AgACAAEAAABBAP//AgACAAEAAABAAAQAAgACAAEAAABBAAQAAgACAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAgABAAEAAAABAAAAAgABAAEAAAACAAAAAgABAAEAAAADAAAAAgABAAEAAAAEAAAAAgABAAEAAAAFAAAAAgABAAEAAAAGAAAAAgABAAEAAAAHAAAAAgABAAEAAAAIAAAAAgABAAEAAAAJAAAAAgABAAEAAAAKAAAAAgABAAEAAAAPAAAAAgABAAEAAAAOAAAAAgABAAEAAAANAAAAAgABAAEAAAAMAAAAAgABAAEAAAALAAAAAgABAAEAAAAQAAAAAgABAAEAAAARAAAAAgABAAEAAAASAAAAAgABAAEAAAATAAAAAgABAAEAAAAUAAAAAgABAAEAAAAVAAAAAgABAAEAAAAWAAAAAgABAAEAAAAXAAAAAgABAAEAAAAYAAAAAgABAAEAAAAZAAAAAgABAAEAAAAaAAAAAgABAAEAAAAbAAAAAgABAAEAAAApAPT/AgACAAEAAAAoAPT/AgACAAEAAAAnAPT/AgACAAEAAAAmAPT/AgACAAEAAAAlAPT/AgACAAEAAAAkAPT/AgACAAEAAAAjAPT/AgACAAEAAAAiAPT/AgACAAEAAAAhAPT/AgACAAEAAAAgAPT/AgACAAEAAAAfAPT/AgACAAEAAAAeAPT/AgACAAEAAAAdAPT/AgACAAEAAAAcAPT/AgACAAEAAAAbAPT/AgACAAEAAAAaAPT/AgACAAEAAAA4AAsAAgACAAEAAAA4AAwAAgACAAEAAAA4AA0AAgACAAEAAAA/AA0AAgACAAEAAAA/AAwAAgACAAEAAAA/AAsAAgACAAEAAAAdAN7/AgACAAEAAAAdAOr/AgABAAEAAAAeANH/AgACAAEAAAAeANL/AgACAAEAAAAeANP/AgACAAEAAAAeANT/AgACAAEAAAAeANX/AgACAAEAAAAeANb/AgACAAEAAAAeANf/AgACAAEAAAAeANj/AgACAAEAAAAeANn/AgACAAEAAAAeANr/AgACAAEAAAAeANv/AgACAAEAAAAeANz/AgACAAEAAAAeAN3/AgACAAEAAAAeAN7/AgACAAEAAAAeAN//AgACAAEAAAAeAOD/AgACAAEAAAAeAOH/AgACAAEAAAAeAOL/AgACAAEAAAAeAOP/AgACAAEAAAAeAOT/AgACAAEAAAAeAOX/AgACAAEAAAAeAOb/AgACAAEAAAAeAOr/AgACAAEAAAAfANH/AgACAAEAAAAfAOr/AgACAAEAAAAgANH/AgACAAEAAAAgAOr/AgACAAEAAAAhANH/AgACAAEAAAAhAOr/AgACAAEAAAAiANH/AgACAAEAAAAiAOr/AgACAAEAAAAjANH/AgACAAEAAAAjANf/AgACAAEAAAAjANj/AgACAAEAAAAjANn/AgACAAEAAAAjANr/AgACAAEAAAAjANv/AgACAAEAAAAjANz/AgACAAEAAAAjAN3/AgACAAEAAAAjAN7/AgACAAEAAAAjAN//AgACAAEAAAAjAOD/AgACAAEAAAAjAOH/AgACAAEAAAAjAOL/AgACAAEAAAAjAOP/AgACAAEAAAAjAOT/AgACAAEAAAAjAOX/AgACAAEAAAAjAOb/AgACAAEAAAAjAOf/AgACAAEAAAAjAOj/AgACAAEAAAAjAOn/AgACAAEAAAAjAOr/AgACAAEAAAAkANH/AgACAAEAAAAkANf/AgACAAEAAAAlANH/AgACAAEAAAAlANf/AgACAAEAAAAmANH/AgACAAEAAAAmANf/AgACAAEAAAAnANH/AgACAAEAAAAnANf/AgACAAEAAAAoANH/AgACAAEAAAAoANf/AgACAAEAAAApANH/AgACAAEAAAApANf/AgACAAEAAAAqANH/AgACAAEAAAAqANf/AgACAAEAAAAqANj/AgACAAEAAAAqANn/AgACAAEAAAAqANr/AgACAAEAAAAqANv/AgACAAEAAAAqANz/AgACAAEAAAAqAN3/AgACAAEAAAAqAN7/AgACAAEAAAAqAN//AgACAAEAAAAqAOD/AgACAAEAAAAqAOH/AgACAAEAAAAqAOL/AgACAAEAAAAqAOP/AgACAAEAAAAqAOT/AgACAAEAAAAqAOX/AgACAAEAAAAqAOb/AgACAAEAAAAqAOf/AgACAAEAAAAqAOj/AgACAAEAAAAqAOn/AgACAAEAAAAqAOr/AgACAAEAAAAqAOv/AgACAAEAAAAqAOz/AgACAAEAAAAqAO3/AgACAAEAAAAqAO7/AgACAAEAAAAqAO//AgACAAEAAAAqAPD/AgACAAEAAAAqAPH/AgACAAEAAAAqAPL/AgACAAEAAAAqAPP/AgACAAEAAAAqAPT/AgACAAEAAAArANH/AgACAAEAAAAsANH/AgACAAEAAAAtANH/AgACAAEAAAAuANH/AgACAAEAAAAvANH/AgACAAEAAAAwANH/AgACAAEAAAAxANH/AgACAAEAAAAxANL/AgACAAEAAAAxANP/AgACAAEAAAAxANT/AgACAAEAAAAxANX/AgACAAEAAAAxANb/AgACAAEAAAAxANf/AgACAAEAAAAxANj/AgACAAEAAAAxANn/AgACAAEAAAAxANr/AgACAAEAAAAxANv/AgACAAEAAAAxANz/AgACAAEAAAAxAN3/AgACAAEAAAAxAN7/AgACAAEAAAAxAN//AgACAAEAAAAxAOD/AgACAAEAAAAxAOH/AgACAAEAAAAxAOL/AgACAAEAAAAxAOP/AgACAAEAAAAxAOT/AgACAAEAAAAxAOX/AgACAAEAAAAxAOb/AgACAAEAAAAxAOf/AgACAAEAAAAxAOj/AgACAAEAAAAxAOn/AgACAAEAAAAxAO7/AgACAAEAAAAxAO//AgACAAEAAAAxAPD/AgACAAEAAAAxAPH/AgACAAEAAAAxAPL/AgACAAEAAAAxAPP/AgACAAEAAAAxAPT/AgACAAEAAAAyAOn/AgACAAEAAAAyAO7/AgACAAEAAAAzAOn/AgACAAEAAAAzAO7/AgACAAEAAAA=")
 tile_set = SubResource("TileSet_xh5vd")
 
 [node name="SpikeParents" type="Node2D" parent="."]
@@ -194,9 +182,6 @@ position = Vector2(60, -780)
 [node name="SpikeBlock" parent="SpikeParents" instance=ExtResource("16_nrd53")]
 position = Vector2(2151, -976)
 
-[node name="BossPath" type="Node2D" parent="."]
-position = Vector2(0, -780)
-
 [node name="MovePlatform" parent="." instance=ExtResource("19_oujko")]
 position = Vector2(3120, -1740)
 move_distance = 600.0
@@ -204,202 +189,897 @@ move_time = 4.5
 move_dir = Vector2(1, 0)
 sprite_rotation = 90.0
 
-[node name="FakeBrick2" type="StaticBody2D" parent="."]
-process_mode = 4
-visible = false
-position = Vector2(5880, -1020)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick2"]
-position = Vector2(30, 30)
-shape = SubResource("RectangleShape2D_sebl8")
-
-[node name="Sprite2D" type="Sprite2D" parent="FakeBrick2"]
-position = Vector2(30, 30)
-scale = Vector2(0.75, 0.75)
-texture = SubResource("AtlasTexture_3u8cs")
-
-[node name="FakeBrick" type="StaticBody2D" parent="."]
-process_mode = 4
-visible = false
-position = Vector2(5880, -1080)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick"]
-position = Vector2(30, 30)
-shape = SubResource("RectangleShape2D_sebl8")
-
-[node name="Sprite2D" type="Sprite2D" parent="FakeBrick"]
-position = Vector2(30, 30)
-scale = Vector2(0.75, 0.75)
-texture = SubResource("AtlasTexture_3u8cs")
-
-[node name="phase1" type="Node2D" parent="."]
-position = Vector2(0, -180)
-
-[node name="phase2" type="Node2D" parent="."]
-visible = false
-position = Vector2(6000, -960)
-
-[node name="Buff5" type="Area2D" parent="phase2"]
-position = Vector2(300, -300)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("21_80t7h")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff5"]
-position = Vector2(30, 30)
-shape = SubResource("CircleShape2D_185rm")
-
-[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff5"]
-position = Vector2(30, 30)
-scale = Vector2(2, 2)
-texture = ExtResource("22_otxn7")
-
-[node name="Buff6" type="Area2D" parent="phase2"]
-position = Vector2(600, 0)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("21_80t7h")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff6"]
-position = Vector2(30, 30)
-shape = SubResource("CircleShape2D_185rm")
-
-[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff6"]
-position = Vector2(30, 30)
-scale = Vector2(2, 2)
-texture = ExtResource("22_otxn7")
-
-[node name="Buff7" type="Area2D" parent="phase2"]
-position = Vector2(300, 300)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("21_80t7h")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff7"]
-position = Vector2(30, 30)
-shape = SubResource("CircleShape2D_185rm")
-
-[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff7"]
-position = Vector2(30, 30)
-scale = Vector2(2, 2)
-texture = ExtResource("22_otxn7")
-
-[node name="Buff8" type="Area2D" parent="phase2"]
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("21_80t7h")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="phase2/Buff8"]
-position = Vector2(30, 30)
-shape = SubResource("CircleShape2D_185rm")
-
-[node name="Sprite2D" type="Sprite2D" parent="phase2/Buff8"]
-position = Vector2(30, 30)
-scale = Vector2(2, 2)
-texture = ExtResource("22_otxn7")
-
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
-[node name="BrickGenerater" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(1680, -1440)
+[node name="FakeBg" type="Node2D" parent="."]
 
-[node name="Button" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(0, 600)
+[node name="Visible" type="Node2D" parent="."]
+position = Vector2(180, -240)
 
-[node name="Button2" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(60, 600)
+[node name="StaticBody2D" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(1740, -780)
 
-[node name="Button3" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(120, 600)
+[node name="StaticBody2D2" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(1860, -780)
 
-[node name="Button4" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(180, 600)
+[node name="StaticBody2D3" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(1980, -780)
 
-[node name="Button5" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(240, 600)
+[node name="StaticBody2D4" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(2100, -780)
 
-[node name="Button6" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(300, 600)
+[node name="StaticBody2D5" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(2220, -780)
 
-[node name="Button7" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(360, 600)
+[node name="StaticBody2D6" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(2340, -780)
 
-[node name="Button8" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(420, 600)
+[node name="StaticBody2D7" parent="Visible" instance=ExtResource("18_wslvh")]
+position = Vector2(2460, -780)
 
-[node name="Button9" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(480, 600)
+[node name="UnVisible" type="Node2D" parent="."]
+position = Vector2(2160, -4200)
+rotation = 1.5707964
 
-[node name="Button10" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(540, 600)
+[node name="StaticBody2D" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(1800, -780)
+current_state = 1
 
-[node name="Button11" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(600, 600)
+[node name="StaticBody2D2" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(1920, -780)
+current_state = 1
 
-[node name="Button12" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(660, 600)
+[node name="StaticBody2D3" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(2040, -780)
+current_state = 1
 
-[node name="Button13" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(720, 600)
+[node name="StaticBody2D4" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(2160, -780)
+current_state = 1
 
-[node name="Button14" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(780, 600)
+[node name="StaticBody2D5" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(2280, -780)
+current_state = 1
 
-[node name="Button15" parent="BrickGenerater" instance=ExtResource("18_56sls")]
-position = Vector2(840, 600)
+[node name="StaticBody2D6" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(2400, -780)
+current_state = 1
 
-[node name="BrickGenerater2" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(1740, -1440)
+[node name="StaticBody2D7" parent="UnVisible" instance=ExtResource("18_wslvh")]
+position = Vector2(2520, -780)
+current_state = 1
 
-[node name="BrickGenerater3" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(1800, -1440)
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(780, -1500)
 
-[node name="BrickGenerater4" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(1860, -1440)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_wslvh")
 
-[node name="BrickGenerater5" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(1920, -1440)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-780, 0)
+rotation = -1.5952309
+shape = SubResource("RectangleShape2D_wslvh")
 
-[node name="BrickGenerater6" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(1980, -1440)
+[node name="CheckPoints" type="Node2D" parent="."]
 
-[node name="BrickGenerater7" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2040, -1440)
+[node name="CheckPoint" parent="CheckPoints" instance=ExtResource("19_56sls")]
+position = Vector2(1140, -900)
 
-[node name="BrickGenerater8" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2100, -1440)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckPoints/CheckPoint"]
+shape = SubResource("RectangleShape2D_u16cw")
 
-[node name="BrickGenerater9" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2160, -1440)
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(2220, -1380)
 
-[node name="BrickGenerater10" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2220, -1440)
+[node name="Spike" parent="Node2D" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
 
-[node name="BrickGenerater11" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2280, -1440)
+[node name="Spike2" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
 
-[node name="BrickGenerater12" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2340, -1440)
+[node name="Spike3" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
 
-[node name="BrickGenerater13" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2400, -1440)
+[node name="Spike4" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
 
-[node name="BrickGenerater14" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2460, -1440)
+[node name="Spike5" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
 
-[node name="BrickGenerater15" parent="." instance=ExtResource("17_wslvh")]
-position = Vector2(2520, -1440)
+[node name="Spike6" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
 
-[connection signal="body_entered" from="phase2/Buff5" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="phase2/Buff6" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="phase2/Buff7" to="." method="_on_buff_body_entered"]
-[connection signal="body_entered" from="phase2/Buff8" to="." method="_on_buff_body_entered"]
-[connection signal="pressed" from="BrickGenerater/Button" to="BrickGenerater" method="_on_button_pressed"]
+[node name="Spike7" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D2" type="Node2D" parent="."]
+position = Vector2(2640, -1980)
+rotation = -1.5707964
+
+[node name="Spike" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D2" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D3" type="Node2D" parent="."]
+position = Vector2(2640, -2880)
+rotation = -1.5707964
+
+[node name="Spike" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D3" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D5" type="Node2D" parent="."]
+position = Vector2(2880, -2460)
+rotation = 1.5707964
+
+[node name="Spike" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D5" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D6" type="Node2D" parent="."]
+position = Vector2(2880, -1800)
+rotation = 1.5707964
+
+[node name="Spike" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D6" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D7" type="Node2D" parent="."]
+position = Vector2(2880, -3000)
+rotation = 1.5707964
+
+[node name="Spike" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D7" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D8" type="Node2D" parent="."]
+position = Vector2(2520, -3480)
+
+[node name="Spike" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D8" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D9" type="Node2D" parent="."]
+position = Vector2(2400, -3480)
+
+[node name="Spike" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+rotation = 3.1415927
+
+[node name="Spike2" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(60, 0)
+rotation = 3.1415927
+
+[node name="Spike3" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(120, 0)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike9" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(180, 0)
+rotation = 3.1415927
+
+[node name="Spike10" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(240, 0)
+rotation = 3.1415927
+
+[node name="Spike11" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(300, 0)
+rotation = 3.1415927
+
+[node name="Spike12" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(360, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D9" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D10" type="Node2D" parent="."]
+position = Vector2(2040, -3300)
+rotation = 3.1415927
+
+[node name="Spike4" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D10" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D11" type="Node2D" parent="."]
+position = Vector2(2040, -2700)
+rotation = 1.5707964
+
+[node name="Spike4" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D11" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D12" type="Node2D" parent="."]
+position = Vector2(1920, -3540)
+rotation = -1.5707964
+
+[node name="Spike4" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D12" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D13" type="Node2D" parent="."]
+position = Vector2(1920, -3060)
+rotation = -1.5707964
+
+[node name="Spike4" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D13" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D14" type="Node2D" parent="."]
+position = Vector2(1920, -2820)
+rotation = -1.5707964
+
+[node name="Spike4" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D14" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D15" type="Node2D" parent="."]
+position = Vector2(2040, -2220)
+rotation = 1.5707964
+
+[node name="Spike4" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D15" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="Node2D16" type="Node2D" parent="."]
+position = Vector2(2040, -2040)
+rotation = 1.5707964
+
+[node name="Spike4" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-120, 0)
+rotation = 3.1415927
+
+[node name="Spike5" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-300, 0)
+rotation = 3.1415927
+
+[node name="Spike6" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-60, 0)
+rotation = 3.1415927
+
+[node name="Spike7" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-240, 0)
+rotation = 3.1415927
+
+[node name="Spike8" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-180, 0)
+rotation = 3.1415927
+
+[node name="Spike13" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-360, 0)
+rotation = 3.1415927
+
+[node name="Spike14" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-420, 0)
+rotation = 3.1415927
+
+[node name="Spike15" parent="Node2D16" instance=ExtResource("11_v8ki8")]
+position = Vector2(-480, 0)
+rotation = 3.1415927
+
+[node name="DashGeneraters" type="Node2D" parent="."]
+
+[node name="DashGenerate" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(1740, -1020)
+
+[node name="DashGenerate3" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(1980, -1140)
+
+[node name="DashGenerate5" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2220, -1140)
+
+[node name="DashGenerate9" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2700, -1260)
+
+[node name="DashGenerate10" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2760, -1380)
+
+[node name="DashGenerate12" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2820, -1620)
+
+[node name="DashGenerate14" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2820, -1860)
+
+[node name="DashGenerate16" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2820, -2100)
+
+[node name="DashGenerate17" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2700, -2220)
+
+[node name="DashGenerate20" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2760, -2580)
+
+[node name="DashGenerate24" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2700, -3180)
+
+[node name="DashGenerate25" parent="DashGeneraters" instance=ExtResource("20_u16cw")]
+position = Vector2(2880, -3060)
+
+[node name="Character" parent="." instance=ExtResource("21_pmeh2")]
+position = Vector2(420, -780)
+ai_mode = 1
+
+[node name="BlackPlayer" parent="." node_paths=PackedStringArray("follow_points") instance=ExtResource("3_24amr")]
+position = Vector2(2160, -1740)
+follow_points = [NodePath("../Node2D4")]
+attack_cooldown = 1.0
+max_hp = 100
+sprite_frames = ExtResource("5_ktyaa")
+
+[node name="Node2D4" type="Node2D" parent="."]
+position = Vector2(2160, -1740)
+
+[node name="Label" parent="." instance=ExtResource("22_ovlb2")]
+offset_left = 960.0
+offset_top = -840.0
+offset_right = 1000.0
+offset_bottom = -817.0
+text = "未完成之关，若是你能够到boss的脚下则算作你的胜利"
 
 [editable path="ParallaxBackground"]

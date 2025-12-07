@@ -28,8 +28,8 @@ elif current_npc.current_count == 2:
 	Anchor: [do current_balloon.change_texture("JY")]复制我的路径，连我的缓时都被复制了.
 	Creep: [do current_balloon.change_texture("HJ")]对不起..对不起..
 	旁白: 她脑子里飘着很多无法沉淀的“思维”，其中有好的，也有坏的.
-	旁白: 辨认它们..把那些坏的幻觉干掉..别碰好的就行.
-	旁白: 别让我失望。
+	旁白: 辨认它们..把那些坏的幻觉干掉..别碰好的就行...
+	旁白: 别让我失望.
 	Anchor: [do current_balloon.change_texture("JY")]搭档到底怎么了……
 	do Global.main.divider_seven()
 elif current_npc.current_count == 3:

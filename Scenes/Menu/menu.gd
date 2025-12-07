@@ -31,7 +31,7 @@ func _ready() -> void:
 	var tween = create_tween()
 	tween.tween_property(bg_texture,"modulate:a",1.0,.5).from(0).set_ease(Tween.EASE_OUT)
 	MusicPlayer.play_bgm(title)
-	if DialogHandler.star >= 3 || Global.current_setting.get("UNLOCK",false):
+	if DialogHandler.star >= 4 || Global.current_setting.get("UNLOCK",false):
 		challenge_button.disabled = false
 		Global.current_setting.set("UNLOCK", true)
 		SaveManager.save_set()
