@@ -36,7 +36,6 @@ func _ready() -> void:
 		Global.current_setting.set("UNLOCK", true)
 		SaveManager.save_set()
 	_add_heartbeat_line()
-	challenge_button.disabled = false
 	challenge_button.pressed.connect(on_challenge_pressed)
 	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)
