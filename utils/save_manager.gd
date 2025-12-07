@@ -47,6 +47,7 @@ func load_set() -> void :
 			"SFX": 0.5, 
 			"SIZE": Vector2(1280,720),
 			"MODE": 1,
+			"UNLOCK": false,
 		}
 
 func load_stage() -> void:

@@ -136,8 +136,10 @@ region = Rect2(384, 0, 80, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lodxs"]
 size = Vector2(20, 600)
 
-[node name="Stage4" type="Node2D" node_paths=PackedStringArray("current_npc")]
+[node name="Stage5" type="Node2D" node_paths=PackedStringArray("current_npc")]
 script = ExtResource("1_a7ccr")
+dialogue_count = null
+start_emotion = 1
 current_npc = NodePath("BlackPlayer")
 
 [node name="FakeBg" type="Node2D" parent="."]
@@ -193,7 +195,7 @@ position = Vector2(0, 120)
 color = Color(0.84032553, 0.84032553, 0.8403255, 1)
 
 [node name="SpawnPoint" type="Node2D" parent="."]
-position = Vector2(1080, -720)
+position = Vector2(1085, -729)
 
 [node name="BossRoomSpike" type="Node2D" parent="."]
 position = Vector2(0, -180)
@@ -320,8 +322,8 @@ position = Vector2(6060, -1140)
 rotation = 3.1415927
 
 [node name="Spike38" parent="BossRoomSpike" instance=ExtResource("11_v8ki8")]
-position = Vector2(6000, -1140)
-rotation = 3.1415927
+position = Vector2(5940, -1080)
+rotation = 1.5707964
 
 [node name="Spike41" parent="BossRoomSpike" instance=ExtResource("11_v8ki8")]
 position = Vector2(5940, -1020)
@@ -333,13 +335,13 @@ rotation = 1.5707964
 
 [node name="Spike43" parent="BossRoomSpike" instance=ExtResource("11_v8ki8")]
 visible = false
-position = Vector2(5160, -900)
+position = Vector2(5940, -900)
 rotation = 1.5707964
 monitoring = false
 
 [node name="Spike44" parent="BossRoomSpike" instance=ExtResource("11_v8ki8")]
 visible = false
-position = Vector2(5160, -840)
+position = Vector2(5940, -840)
 rotation = 1.5707964
 monitoring = false
 
@@ -558,7 +560,7 @@ move_time = 5.5
 [node name="FakeBrick2" type="StaticBody2D" parent="."]
 process_mode = 4
 visible = false
-position = Vector2(5100, -1020)
+position = Vector2(5880, -1020)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick2"]
 position = Vector2(30, 30)
@@ -572,7 +574,7 @@ texture = SubResource("AtlasTexture_3u8cs")
 [node name="FakeBrick" type="StaticBody2D" parent="."]
 process_mode = 4
 visible = false
-position = Vector2(5100, -1080)
+position = Vector2(5880, -1080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick"]
 position = Vector2(30, 30)

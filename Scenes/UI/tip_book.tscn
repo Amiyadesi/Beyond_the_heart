@@ -61,7 +61,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "1.空格键/K：跳跃，高度一格；Shift/L：冲刺，固定为2格距离"
+text = "1.空格键/K：跳跃，高度一格；鼠标右键/L：冲刺，固定为2格距离，设置：Esc游戏内进入与退出。"
 autowrap_mode = 3
 
 [node name="Tip3" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
@@ -69,7 +69,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "2.鼠标右键/Q：进入建造模式，出现搭桥的网格。缓时的效果在需要微操的地方有奇效；鼠标左键：搭桥"
+text = "2.Shift/Q：进入建造模式，出现搭桥的网格。缓时的效果在需要微操的地方有奇效；鼠标左键：搭桥"
 autowrap_mode = 3
 
 [node name="Tip4" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
@@ -112,7 +112,7 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "7.“冲动桥”可以反弹外部物体的速度，遇到玩家会赋予其额外一段冲刺"
+text = "7.“冲动桥”可以反弹外部物体的速度，遇到玩家会赋予其额外一段冲刺和跳跃"
 autowrap_mode = 3
 
 [node name="Tip9" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
@@ -152,11 +152,12 @@ text = "11.移动平台会在附上“冲动桥”后按一定路径来回移动
 autowrap_mode = 3
 
 [node name="Tip13" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+visible = false
 custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "12.需要触碰黑影来不断击退她。现在脆弱桥可以抵挡黑影释放的火球"
+text = "12.需要触碰黑影来不断击退她。现在的桥可以抵挡黑影释放的火球，触碰黑影能够增加一段冲刺"
 autowrap_mode = 3
 
 [node name="Tip14" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
@@ -182,5 +183,5 @@ custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 theme_type_variation = &"ThanksLable"
 theme_override_constants/line_spacing = 18
-text = "bb. 宝宝温馨提示,宝宝不会被荆棘方块杀死!(但是还是会死的，而且会被地刺杀死)可以随便切换桥梁!常态下就可以二连冲!尽情欣赏剧情吧！"
+text = "bb. 宝宝温馨提示,宝宝不会被荆棘方块杀死!(但是还是会死的，而且会被地刺杀死)可以随便切换桥梁(包含一个废案桥)!常态下就可以二连冲!"
 autowrap_mode = 3

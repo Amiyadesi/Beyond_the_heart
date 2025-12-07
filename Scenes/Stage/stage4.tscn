@@ -339,12 +339,12 @@ rotation = 3.1415927
 position = Vector2(6060, -1140)
 rotation = 3.1415927
 
-[node name="Spike38" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
-position = Vector2(6000, -1140)
-rotation = 3.1415927
-
 [node name="Spike41" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
 position = Vector2(5940, -1020)
+rotation = 1.5707964
+
+[node name="Spike51" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+position = Vector2(5940, -1080)
 rotation = 1.5707964
 
 [node name="Spike42" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
@@ -352,11 +352,13 @@ position = Vector2(5940, -960)
 rotation = 1.5707964
 
 [node name="Spike43" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+visible = false
 position = Vector2(5940, -900)
 rotation = 1.5707964
 monitoring = false
 
 [node name="Spike44" parent="BossRoomSpike" instance=ExtResource("10_sebl8")]
+visible = false
 position = Vector2(5940, -840)
 rotation = 1.5707964
 monitoring = false
@@ -643,6 +645,7 @@ move_time = 5.5
 
 [node name="FakeBrick2" type="StaticBody2D" parent="."]
 process_mode = 4
+visible = false
 position = Vector2(5880, -1020)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick2"]
@@ -656,6 +659,7 @@ texture = SubResource("AtlasTexture_1d886")
 
 [node name="FakeBrick" type="StaticBody2D" parent="."]
 process_mode = 4
+visible = false
 position = Vector2(5880, -1080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FakeBrick"]

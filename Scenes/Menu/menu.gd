@@ -31,10 +31,12 @@ func _ready() -> void:
 	var tween = create_tween()
 	tween.tween_property(bg_texture,"modulate:a",1.0,.5).from(0).set_ease(Tween.EASE_OUT)
 	MusicPlayer.play_bgm(title)
-	if DialogHandler.star >= 3:
+	if DialogHandler.star >= 3 || Global.current_setting.get("UNLOCK",false):
 		challenge_button.disabled = false
+		Global.current_setting.set("UNLOCK", true)
+		SaveManager.save_set()
 	_add_heartbeat_line()
-		
+	challenge_button.disabled = false
 	challenge_button.pressed.connect(on_challenge_pressed)
 	mode_button.pressed.connect(on_mode_pressed)
 	setting_button.pressed.connect(on_setting_pressed)
@@ -42,6 +44,9 @@ func _ready() -> void:
 	continue_button.pressed.connect(on_continue_pressed)
 	quit_button.pressed.connect(on_quit_pressed)
 	thanks_button.pressed.connect(on_thanks_pressed)
+	if ResourceLoader.exists("user://savegame.tres") == false:
+		continue_button.disabled = true
+		continue_button.modulate.a = .2
 
 
 func on_start_pressed() -> void:
@@ -66,6 +71,7 @@ func on_continue_pressed() -> void:
 	transition.next_scene_path = main_scene
 	add_child(transition)
 	SaveManager.load_game()
+
 
 func on_mode_pressed() -> void:
 	GuiTransitions.go_to("Difficult")

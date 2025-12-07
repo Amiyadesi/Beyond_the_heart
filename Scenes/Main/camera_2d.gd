@@ -30,34 +30,37 @@ func _process(delta):
 	if target:
 		follow_target(delta)
 	elif dynamic_enabled and objects != null:
-		# Check if objects are not in tree and return
+		# Check if all objects are still in tree
 		var objects_are_in_tree: bool = true
 		for x in objects:
 			if x != null && not x.is_inside_tree():
 				objects_are_in_tree = false
 				break
 		
-		if objects_are_in_tree:
-			# Offset camera based on the ball position from the center
-			var center: Vector2 = get_viewport_rect().size / 2.0
-			var average_pos: Vector2 = Vector2.ZERO
+		if objects_are_in_tree and objects.size() > 0:
+			var min_pos := Vector2(INF, INF)
+			var max_pos := Vector2(-INF, -INF)
 			for x in objects:
-				if x != null:
-					average_pos += x.global_position
-			average_pos /= objects.size()
-			
-#			var dist_from_center = center.distance_to(average_pos)
-			var dist_from_center = (average_pos - center) / center
-			drag_horizontal_offset = dist_from_center.x * dynamic_factor
-			drag_vertical_offset = dist_from_center.y * dynamic_factor
-			
-			# Zoom in or out camera depending on players position
-			var max_distance: float = 0.0
-			var distance = average_pos.distance_to(Vector2(center.x, get_viewport_rect().size.y))
-			
-			#print("Distance: ", distance)
-			#print("Max dist: ", max_dist)
-			zoom = lerp(Vector2(0.975, 0.975), Vector2(1.025, 1.025), 1 - (distance/max_dist))
+				if x == null:
+					continue
+				var p = x.global_position
+				min_pos.x = min(min_pos.x, p.x)
+				min_pos.y = min(min_pos.y, p.y)
+				max_pos.x = max(max_pos.x, p.x)
+				max_pos.y = max(max_pos.y, p.y)
+			# Bounding box center and size
+			var bbox_size = max_pos - min_pos
+			var bbox_center = min_pos + bbox_size * 0.5
+			# Position camera to center of bbox (simple follow)
+			global_position = bbox_center
+			# Compute zoom to fit all objects into view with small padding
+			var viewport_size = get_viewport_rect().size
+			var pad := 80.0
+			var fit_x = viewport_size.x / max(bbox_size.x + pad, 1.0)
+			var fit_y = viewport_size.y / max(bbox_size.y + pad, 1.0)
+			var desired = min(fit_x, fit_y)
+			var clamped = clamp(desired, 0.4, 1.2)
+			zoom = Vector2(clamped, clamped)
 	else:
 		pass
 	

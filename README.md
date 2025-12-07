@@ -1,6 +1,6 @@
 # 心之彼方
 
-![](C:\Users\ASUS\Desktop\1A8571430F99CAFC437260A32A419AA0.png)
+![menu_bg.png](http://14.103.172.254:40027/i/2025/12/06/693432c915dcb.png)
 
 ## 游戏简介
 
