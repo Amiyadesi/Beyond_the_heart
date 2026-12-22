@@ -1,6 +1,6 @@
 # 心之彼方
 
-![menu_bg.png](http://14.103.172.254:40027/i/2025/12/06/693432c915dcb.png)
+![《心之彼方》主菜单背景](assets/bg_and_tiles/menu_bg.png)
 
 ## 游戏简介
 
